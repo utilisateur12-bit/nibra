@@ -1,0 +1,1482 @@
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nibra — Knowledge Feed</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --accent: #22c55e;
+      --accent-ink: #000000;
+      --bg: #000000;
+      --surface: #111111;
+      --surface-2: #1a1a1a;
+      --border: #262626;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+    }
+
+    body[data-theme="light"] {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #e5e7eb;
+      --border: #d1d5db;
+      --text: #111827;
+      --muted: #4b5563;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app { height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    @media (min-width: 640px) {
+      .topbar { justify-content: center; }
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .cat {
+      color: #e5e7eb;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      user-select: none;
+    }
+
+    .cat.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .feed {
+      flex: 1;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+    .feed::-webkit-scrollbar { display: none; }
+
+    .feed.trending-mode {
+      scroll-snap-type: none;
+      padding: 4.5rem 1rem 5.5rem;
+    }
+
+    .trending-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .trending-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .trending-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .trend-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    .trending-card h3 { font-size: 1rem; color: var(--text); }
+    .trending-card video {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .video-card {
+      position: relative;
+      height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .mute-btn {
+      position: absolute;
+      top: 72px;
+      inset-inline-end: 1rem;
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 86px;
+      inset-inline-end: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 5;
+    }
+
+    .action {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: #fff;
+      text-shadow: 0 1px 4px #000;
+      user-select: none;
+    }
+
+    .action .icon { font-size: 1.9rem; transition: transform 0.15s ease; }
+    .action.active .icon { transform: scale(1.12); color: var(--accent); }
+
+    .info {
+      position: absolute;
+      bottom: 86px;
+      inset-inline-start: 1rem;
+      inset-inline-end: 5rem;
+      color: #fff;
+      text-shadow: 0 1px 4px #000;
+      z-index: 5;
+    }
+
+    .info h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .info p { font-size: 0.85rem; opacity: 0.92; line-height: 1.35; }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .bottom-bar button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      cursor: pointer;
+    }
+
+    .bottom-bar .big {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.38rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75vh;
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-content {
+      background: var(--surface);
+      color: var(--text);
+      padding: 1.35rem;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .modal-content.live-studio-expanded {
+      max-width: 100vw;
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      border-radius: 0;
+      justify-content: space-between;
+    }
+
+    .modal-content h2 { text-align: center; font-size: 1.15rem; }
+
+    .session-badge {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 0.68rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .modal-content button {
+      padding: 0.72rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-content .secondary-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .modal-content .danger-btn {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .link-btn {
+      background: none !important;
+      color: var(--accent) !important;
+      text-decoration: underline;
+      padding: 0.3rem !important;
+      font-weight: 400 !important;
+      font-size: 0.85rem;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .comment-del-btn {
+      background: none !important;
+      color: var(--danger) !important;
+      padding: 0.1rem 0.3rem !important;
+      font-size: 0.8rem !important;
+      flex-shrink: 0;
+    }
+
+    /* Live Stage & Layouts */
+    .live-stage {
+      position: relative;
+      flex: 1;
+      min-height: 240px;
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 0.35rem;
+      padding: 0.35rem;
+    }
+
+    .live-tile {
+      position: relative;
+      background: #09090b;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+    }
+
+    .live-tile.is-host {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .live-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .live-tile video.mirrored { transform: scaleX(-1); }
+
+    .live-guest-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .live-tag {
+      position: absolute;
+      bottom: 0.45rem;
+      inset-inline-start: 0.45rem;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .live-stage.layout-spotlight {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+    }
+    .live-stage.layout-spotlight .live-tile.is-host {
+      min-height: 220px;
+    }
+    .live-stage.layout-spotlight .live-guests-strip {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      max-height: 105px;
+    }
+    .live-stage.layout-spotlight .live-guests-strip .live-tile {
+      min-width: 120px;
+      flex: 0 0 auto;
+    }
+
+    .live-stage.layout-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+    .live-stage.layout-grid .live-guests-strip {
+      display: contents;
+    }
+
+    .live-stage.layout-pip {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+    .live-stage.layout-pip .live-guests-strip {
+      width: 100%;
+      height: 100%;
+    }
+    .live-stage.layout-pip .live-guests-strip .live-tile {
+      width: 100%;
+      height: 100%;
+    }
+    .live-stage.layout-pip .live-tile.is-host {
+      position: absolute;
+      width: 132px;
+      height: 176px;
+      bottom: 0.7rem;
+      inset-inline-end: 0.7rem;
+      z-index: 6;
+      min-height: 0;
+    }
+
+    .live-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+
+    .live-controls .secondary-btn {
+      padding: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .invite-box {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .invite-box input { flex: 1; }
+    .invite-box button { width: auto; padding: 0 0.9rem; }
+
+    .participants-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+
+    .participant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .participant-actions {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .participant-actions button {
+      padding: 0.28rem 0.5rem !important;
+      font-size: 0.74rem !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show { opacity: 1; }
+    .toast.success { background: var(--accent); color: var(--accent-ink); }
+    .toast.error { background: var(--danger); color: #ffffff; }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <div class="topbar" id="categoryBar"></div>
+
+    <div class="feed" id="feed">
+      <div class="empty">Loading videos...</div>
+    </div>
+
+    <div class="bottom-bar">
+      <button type="button" onclick="openLiveModal()">
+        <span>🔴</span><span data-i18n="live">Live</span>
+      </button>
+      <button type="button" onclick="openUploadModal('long')">
+        <span>🎬</span><span data-i18n="longVideo">Long Video</span>
+      </button>
+      <button type="button" class="big" onclick="openUploadModal('short')">+</button>
+      <button type="button" onclick="openAuthModal()">
+        <span>👤</span><span data-i18n="account">Account</span>
+      </button>
+      <button type="button" onclick="openSettingsModal()">
+        <span>⚙️</span><span data-i18n="settings">Settings</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <h2 data-i18n="authTitle">Sign In / Sign Up</h2>
+      <div class="session-badge" id="sessionStatus">Checking session...</div>
+      <input id="emailInput" type="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
+      <input id="passwordInput" type="password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
+      <button type="button" onclick="signIn()" data-i18n="signIn">Sign In</button>
+      <button type="button" onclick="signUp()" data-i18n="signUp">Create Account</button>
+      <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;" data-i18n="signOut">Sign Out</button>
+      <button type="button" class="link-btn" onclick="resetPassword()" data-i18n="forgotPassword">Forgot password?</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('authModal')" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-content">
+      <h2 id="uploadModalTitle" data-i18n="uploadTitle">Upload Video</h2>
+      <input id="videoTitle" data-i18n-placeholder="titlePlaceholder" placeholder="Video title" />
+      <textarea id="videoDescription" data-i18n-placeholder="descPlaceholder" placeholder="Video description"></textarea>
+      <select id="videoCategory"></select>
+      <input id="videoFile" type="file" accept="video/*" />
+      <button type="button" id="uploadSubmitBtn" onclick="uploadVideo()" data-i18n="upload">Upload</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('uploadModal')" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div class="modal" id="commentsModal">
+    <div class="modal-content">
+      <h2 data-i18n="commentsTitle">Comments</h2>
+      <div class="comments-list" id="commentsList"></div>
+      <input id="commentInput" data-i18n-placeholder="commentPlaceholder" placeholder="Write a comment..." />
+      <button type="button" onclick="submitComment()" data-i18n="postComment">Post Comment</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('commentsModal')" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Live Studio Modal -->
+  <div class="modal" id="liveModal">
+    <div class="modal-content" id="liveModalCard">
+      <h2 data-i18n="liveTitle">Live Studio</h2>
+      <input id="liveTitleInput" data-i18n-placeholder="liveTitlePlaceholder" placeholder="Stream title" />
+
+      <div class="row">
+        <label for="liveLayoutSelect" data-i18n="screenLayout">Screen Layout</label>
+        <select id="liveLayoutSelect" onchange="setLiveLayout(this.value)">
+          <option value="spotlight" data-i18n="layoutSpotlight">Spotlight (Host Focus)</option>
+          <option value="grid" data-i18n="layoutGrid">Split Grid</option>
+          <option value="pip" data-i18n="layoutPip">Picture-in-Picture</option>
+        </select>
+      </div>
+
+      <div class="live-stage layout-spotlight" id="liveStage">
+        <div class="live-tile is-host" id="hostTile">
+          <video class="mirrored" id="livePreview" autoplay playsinline muted></video>
+          <div class="live-tag" id="hostTag">👑 Host</div>
+        </div>
+        <div class="live-guests-strip" id="liveGuestsStrip"></div>
+      </div>
+
+      <div class="live-controls">
+        <button type="button" class="secondary-btn" id="switchCamBtn" onclick="switchCamera()">🔄 Camera</button>
+        <button type="button" class="secondary-btn" id="micToggleBtn" onclick="toggleMic()">🎤 Mic On</button>
+        <button type="button" class="secondary-btn" id="mirrorToggleBtn" onclick="toggleMirror()">🪞 Mirror</button>
+        <button type="button" class="secondary-btn" id="expandLiveBtn" onclick="toggleLiveFullscreen()">⛶ Fullscreen</button>
+      </div>
+
+      <div class="invite-box">
+        <input id="guestNameInput" data-i18n-placeholder="guestPlaceholder" placeholder="Invite user (name or email)" />
+        <button type="button" onclick="inviteGuest()" data-i18n="invite">Invite</button>
+      </div>
+
+      <div class="participants-list" id="participantsList"></div>
+
+      <div class="session-badge" id="liveStatus" data-i18n="liveOffline">Status: Offline</div>
+      <button type="button" id="liveToggleBtn" onclick="toggleLiveStream()" data-i18n="startLive">Start Live</button>
+      <button type="button" class="secondary-btn" onclick="closeLiveModal()" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-content">
+      <h2 data-i18n="settings">Settings</h2>
+
+      <div class="row">
+        <label for="langSelect" data-i18n="language">Language</label>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="fr">Français (French)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="tr">Türkçe (Turkish)</option>
+          <option value="ru">Русский (Russian)</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="fa">فارسی (Persian)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="themeSelect" data-i18n="theme">Interface Theme</label>
+        <select id="themeSelect">
+          <option value="dark" data-i18n="themeDark">Dark</option>
+          <option value="light" data-i18n="themeLight">Light</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="accentSelect" data-i18n="accentColor">Accent Color</label>
+        <select id="accentSelect">
+          <option value="#22c55e" data-i18n="colorGreen">Green</option>
+          <option value="#3b82f6" data-i18n="colorBlue">Blue</option>
+          <option value="#f59e0b" data-i18n="colorAmber">Amber</option>
+          <option value="#ec4899" data-i18n="colorRose">Rose</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="soundDefaultCheckbox" data-i18n="unmuteByDefault">Unmute videos on play</label>
+        <input id="soundDefaultCheckbox" type="checkbox" style="width:auto;" />
+      </div>
+
+      <button type="button" onclick="saveSettings()" data-i18n="saveSettings">Save Settings</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('settingsModal')" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
+    const PREFS_STORAGE_KEY = "nibra_preferences_v2";
+    const SAVED_STORAGE_KEY = "nibra_saved_videos_v2";
+    const LIKED_STORAGE_KEY = "nibra_liked_videos_v2";
+    const COMMENTS_STORAGE_KEY = "nibra_comments_v2";
+
+    const RTL_LANGS = new Set(["ar", "fa", "ur"]);
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const feedEl = document.getElementById("feed");
+
+    const CATEGORIES = [
+      { id: "all", labels: { en: "All", ar: "الكل", fr: "Tout", es: "Todo", de: "Alle", tr: "Tümü", ru: "Все", zh: "全部", hi: "सभी", fa: "همه" } },
+      { id: "trending", labels: { en: "Trending", ar: "الرائج", fr: "Tendances", es: "Tendencias", de: "Trend", tr: "Trendler", ru: "В тренде", zh: "热门", hi: "ट्रेंडिंग", fa: "داغ‌ترین‌ها" } },
+      { id: "languages", labels: { en: "Languages", ar: "لغات", fr: "Langues", es: "Idiomas", de: "Sprachen", tr: "Diller", ru: "Языки", zh: "语言", hi: "भाषाएँ", fa: "زبان‌ها" } },
+      { id: "skills", labels: { en: "Skills", ar: "مهارات", fr: "Compétences", es: "Habilidades", de: "Fähigkeiten", tr: "Beceriler", ru: "Навыки", zh: "技能", hi: "कौशल", fa: "مهارت‌ها" } },
+      { id: "talents", labels: { en: "Talents", ar: "مواهب", fr: "Talents", es: "Talentos", de: "Talente", tr: "Yetenekler", ru: "Таланты", zh: "才艺", hi: "प्रतिभा", fa: "استعدادها" } },
+      { id: "tips", labels: { en: "Tips", ar: "نصائح", fr: "Conseils", es: "Consejos", de: "Tipps", tr: "İpuçları", ru: "Советы", zh: "技巧", hi: "सुझाव", fa: "نکات" } }
+    ];
+
+    const BASE_EN = {
+      appTitle: "Nibra — Knowledge Feed",
+      loading: "Loading videos...",
+      empty: "No videos yet.<br>Be the first to upload!",
+      emptyTrending: "No trending items yet.<br>Add licensed clips or topic trends to public.trending_items.",
+      live: "Live",
+      longVideo: "Long Video",
+      account: "Account",
+      settings: "Settings",
+      authTitle: "Sign In / Sign Up",
+      signedInAs: "Signed in as: ",
+      notSignedIn: "Not signed in",
+      emailPlaceholder: "Email",
+      passwordPlaceholder: "Password",
+      signIn: "Sign In",
+      signUp: "Create Account",
+      signOut: "Sign Out",
+      forgotPassword: "Forgot password?",
+      uploadTitle: "Upload Video",
+      uploadLongTitle: "Upload Long Video",
+      titlePlaceholder: "Video title",
+      descPlaceholder: "Video description",
+      upload: "Upload",
+      uploadingBtn: "Uploading...",
+      close: "Close",
+      language: "Language",
+      theme: "Interface Theme",
+      themeDark: "Dark",
+      themeLight: "Light",
+      accentColor: "Accent Color",
+      colorGreen: "Green",
+      colorBlue: "Blue",
+      colorAmber: "Amber",
+      colorRose: "Rose",
+      unmuteByDefault: "Unmute videos on play",
+      saveSettings: "Save Settings",
+      save: "Save",
+      saved: "Saved",
+      commentsTitle: "Comments",
+      commentPlaceholder: "Write a comment...",
+      postComment: "Post Comment",
+      delete: "Delete",
+      commentDeleted: "Comment deleted",
+      noComments: "No comments yet.",
+      commentPosted: "Comment posted",
+      commentRequired: "Write a comment first",
+      liveTitle: "Live Studio",
+      liveTitlePlaceholder: "Stream title",
+      screenLayout: "Screen Layout",
+      layoutSpotlight: "Spotlight (Host Focus)",
+      layoutGrid: "Split Grid",
+      layoutPip: "Picture-in-Picture",
+      guestPlaceholder: "Invite user (name or email)",
+      invite: "Invite",
+      liveOffline: "Status: Offline",
+      liveOnline: "Status: Live now",
+      startLive: "Start Live",
+      stopLive: "Stop Live",
+      hostBadge: "Host",
+      makeHost: "Make Host",
+      muteGuest: "Mute",
+      unmuteGuest: "Unmute",
+      removeGuest: "Remove",
+      guestAdded: "Guest added to stage",
+      hostChanged: "Host updated",
+      guestRequired: "Enter a guest name or email",
+      cameraError: "Camera access denied; preview mode active",
+      loginRequiredLike: "Sign in to like videos",
+      liked: "Liked!",
+      unliked: "Like removed",
+      savedToast: "Saved to bookmarks",
+      unsavedToast: "Removed from bookmarks",
+      loginRequiredUpload: "Sign in first to upload a video",
+      missingCredentials: "Enter email and password",
+      shortPassword: "Password must be at least 6 characters",
+      signedIn: "Signed in",
+      signedOut: "Signed out",
+      accountCreated: "Account created! You can sign in now",
+      enterEmailFirst: "Enter your email first",
+      resetSent: "Reset link sent to your email",
+      titleAndFileRequired: "Title and video file are required",
+      uploading: "Uploading video...",
+      uploadError: "Upload error: ",
+      saveError: "Save error: ",
+      uploadSuccess: "Video uploaded successfully!",
+      settingsSaved: "Settings saved",
+      invalidCredentials: "Invalid login credentials",
+      emailExists: "Email is already registered",
+      invalidEmail: "Invalid email address",
+      emailNotConfirmed: "Please confirm your email address",
+      scoreLabel: "Score"
+    };
+
+    const I18N = {
+      en: BASE_EN,
+      ar: {
+        ...BASE_EN,
+        appTitle: "Nibra — نور المعرفة",
+        loading: "جارٍ تحميل الفيديوهات...",
+        empty: "لا توجد فيديوهات بعد.<br>كن أول من يرفع فيديو!",
+        emptyTrending: "لا توجد عناصر رائجة بعد.<br>أضف مقاطع مرخصة ومؤشرات موضوعات في جدول trending_items.",
+        live: "بث مباشر",
+        longVideo: "فيديو طويل",
+        account: "حسابي",
+        settings: "الإعدادات",
+        authTitle: "تسجيل الدخول / إنشاء حساب",
+        signedInAs: "مسجّل الدخول باسم: ",
+        notSignedIn: "غير مسجّل الدخول",
+        emailPlaceholder: "البريد الإلكتروني",
+        passwordPlaceholder: "كلمة المرور",
+        signIn: "تسجيل الدخول",
+        signUp: "إنشاء حساب جديد",
+        signOut: "تسجيل الخروج",
+        forgotPassword: "نسيت كلمة المرور؟",
+        uploadTitle: "رفع فيديو جديد",
+        uploadLongTitle: "رفع فيديو طويل",
+        titlePlaceholder: "عنوان الفيديو",
+        descPlaceholder: "وصف الفيديو",
+        upload: "رفع",
+        uploadingBtn: "جارٍ الرفع...",
+        close: "إغلاق",
+        language: "اللغة",
+        theme: "مظهر الواجهة",
+        themeDark: "داكن",
+        themeLight: "فاتح",
+        accentColor: "لون التمييز",
+        colorGreen: "أخضر",
+        colorBlue: "أزرق",
+        colorAmber: "عنبري",
+        colorRose: "وردي",
+        unmuteByDefault: "تشغيل الصوت تلقائياً",
+        saveSettings: "حفظ الإعدادات",
+        save: "حفظ",
+        saved: "محفوظ",
+        commentsTitle: "التعليقات",
+        commentPlaceholder: "اكتب تعليقاً...",
+        postComment: "نشر التعليق",
+        delete: "حذف",
+        commentDeleted: "تم حذف التعليق",
+        noComments: "لا توجد تعليقات بعد.",
+        commentPosted: "تم نشر التعليق",
+        commentRequired: "اكتب تعليقاً أولاً",
+        liveTitle: "استوديو البث المباشر",
+        liveTitlePlaceholder: "عنوان البث",
+        screenLayout: "تنسيق الشاشة",
+        layoutSpotlight: "إبراز المستضيف",
+        layoutGrid: "تقسيم شبكي",
+        layoutPip: "صورة داخل صورة",
+        guestPlaceholder: "دعوة مستخدم (اسم أو بريد)",
+        invite: "دعوة",
+        liveOffline: "الحالة: متوقف",
+        liveOnline: "الحالة: مباشر الآن",
+        startLive: "بدء البث",
+        stopLive: "إيقاف البث",
+        hostBadge: "المستضيف",
+        makeHost: "تعيين مستضيف",
+        muteGuest: "كتم",
+        unmuteGuest: "فتح الصوت",
+        removeGuest: "إزالة",
+        guestAdded: "تمت إضافة الضيف للبث",
+        hostChanged: "تم تحديث المستضيف",
+        guestRequired: "أدخل اسم المستخدم أو بريده",
+        scoreLabel: "النقاط"
+      },
+      fr: { ...BASE_EN, liveTitle: "Studio Direct", screenLayout: "Disposition", invite: "Inviter" },
+      es: { ...BASE_EN, liveTitle: "Estudio en vivo", screenLayout: "Diseño", invite: "Invitar" },
+      de: { ...BASE_EN, liveTitle: "Live-Studio", screenLayout: "Layout", invite: "Einladen" },
+      tr: { ...BASE_EN, liveTitle: "Canlı Stüdyo", screenLayout: "Ekran Düzeni", invite: "Davet Et" },
+      ru: { ...BASE_EN, liveTitle: "Студия эфира", screenLayout: "Макет экрана", invite: "Пригласить" },
+      zh: { ...BASE_EN, liveTitle: "直播工作室", screenLayout: "屏幕布局", invite: "邀请" },
+      hi: { ...BASE_EN, liveTitle: "लाइव स्टूडियो", screenLayout: "स्क्रीन लेआउट", invite: "आमंत्रित करें" },
+      fa: { ...BASE_EN, liveTitle: "استودیو زنده", screenLayout: "چیدمان صفحه", invite: "دعوت" }
+    };
+
+    const DEFAULT_PREFS = { lang: "en", theme: "dark", accent: "#22c55e", unmuteByDefault: false };
+
+    let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS);
+    let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, []));
+    let likedIds = new Set(loadJson(LIKED_STORAGE_KEY, []));
+    let localComments = loadJson(COMMENTS_STORAGE_KEY, {});
+    let currentCategory = "all";
+    let currentUploadKind = "short";
+    let activeCommentVideoId = null;
+    let currentUser = null;
+    let sessionMuted = !prefs.unmuteByDefault;
+    let isUploading = false;
+
+    // Live Studio state
+    let liveStream = null;
+    let isLiveActive = false;
+    let liveFacingMode = "user";
+    let liveMicMuted = false;
+    let liveLayout = "spotlight";
+    let liveParticipants = [
+      { id: "host", name: "Host", isHost: true, muted: false }
+    ];
+
+    function loadJson(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "null");
+        if (parsed === null) return Array.isArray(fallback) ? [] : { ...fallback };
+        return Array.isArray(fallback) ? parsed : { ...fallback, ...parsed };
+      } catch {
+        return Array.isArray(fallback) ? [] : { ...fallback };
+      }
+    }
+
+    function persistSets() {
+      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds]));
+      localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds]));
+    }
+
+    function t(key) { return (I18N[prefs.lang] && I18N[prefs.lang][key]) || BASE_EN[key] || key; }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function applyPreferences() {
+      document.documentElement.lang = prefs.lang;
+      document.documentElement.dir = RTL_LANGS.has(prefs.lang) ? "rtl" : "ltr";
+      document.title = t("appTitle");
+      document.body.dataset.theme = prefs.theme;
+      document.documentElement.style.setProperty("--accent", prefs.accent);
+      document.documentElement.style.setProperty("--accent-ink", "#000000");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+
+      const uploadTitleEl = document.getElementById("uploadModalTitle");
+      if (uploadTitleEl) uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
+
+      const uploadBtn = document.getElementById("uploadSubmitBtn");
+      if (uploadBtn) uploadBtn.textContent = isUploading ? t("uploadingBtn") : t("upload");
+
+      const liveBtn = document.getElementById("liveToggleBtn");
+      const liveStatus = document.getElementById("liveStatus");
+      if (liveBtn) liveBtn.textContent = isLiveActive ? t("stopLive") : t("startLive");
+      if (liveStatus) liveStatus.textContent = isLiveActive ? t("liveOnline") : t("liveOffline");
+
+      renderCategories();
+      renderUploadCategoryOptions();
+      refreshSessionBadge();
+      updateFeedLabels();
+      renderLiveStage();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const div = document.createElement("div");
+        div.className = "cat" + (cat.id === currentCategory ? " active" : "");
+        div.textContent = cat.labels[prefs.lang] || cat.labels.en;
+        div.addEventListener("click", () => { currentCategory = cat.id; renderCategories(); loadFeed(currentCategory); });
+        bar.appendChild(div);
+      });
+    }
+
+    function renderUploadCategoryOptions() {
+      const select = document.getElementById("videoCategory");
+      const prev = select.value || "languages";
+      select.innerHTML = CATEGORIES.filter((c) => c.id !== "all" && c.id !== "trending")
+        .map((c) => `<option value="${c.id}">${c.labels[prefs.lang] || c.labels.en}</option>`).join("");
+      select.value = prev;
+    }
+
+    function showToast(keyOrMessage, type = "success") {
+      const toast = document.getElementById("toast");
+      toast.textContent = Object.prototype.hasOwnProperty.call(BASE_EN, keyOrMessage) ? t(keyOrMessage) : keyOrMessage;
+      toast.className = "toast show " + type;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { toast.className = "toast"; }, 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("show"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+
+    async function refreshSessionBadge() {
+      const badge = document.getElementById("sessionStatus");
+      const signOutBtn = document.getElementById("signOutBtn");
+      const { data: { user } } = await db.auth.getUser();
+      currentUser = user || null;
+      if (!badge || !signOutBtn) return;
+      if (currentUser) {
+        badge.textContent = t("signedInAs") + (currentUser.email || currentUser.id);
+        signOutBtn.style.display = "block";
+        const host = liveParticipants.find((p) => p.id === "host");
+        if (host && currentUser.email) host.name = currentUser.email.split("@")[0];
+      } else {
+        badge.textContent = t("notSignedIn");
+        signOutBtn.style.display = "none";
+      }
+    }
+
+    async function openAuthModal() { await refreshSessionBadge(); openModal("authModal"); }
+
+    function openSettingsModal() {
+      document.getElementById("langSelect").value = prefs.lang;
+      document.getElementById("themeSelect").value = prefs.theme;
+      document.getElementById("accentSelect").value = prefs.accent;
+      document.getElementById("soundDefaultCheckbox").checked = prefs.unmuteByDefault;
+      openModal("settingsModal");
+    }
+
+    function saveSettings() {
+      prefs = {
+        lang: document.getElementById("langSelect").value,
+        theme: document.getElementById("themeSelect").value,
+        accent: document.getElementById("accentSelect").value,
+        unmuteByDefault: document.getElementById("soundDefaultCheckbox").checked
+      };
+      sessionMuted = !prefs.unmuteByDefault;
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+      applyPreferences();
+      syncFeedMuteState();
+      closeModal("settingsModal");
+      showToast("settingsSaved");
+    }
+
+    function syncFeedMuteState() {
+      document.querySelectorAll(".video-card").forEach((card) => {
+        const vid = card.querySelector("video");
+        const btn = card.querySelector(".mute-btn");
+        if (vid) vid.muted = sessionMuted;
+        if (btn) btn.textContent = sessionMuted ? "🔇" : "🔊";
+      });
+    }
+
+    function updateFeedLabels() {
+      document.querySelectorAll(".video-card").forEach((card) => {
+        const vidId = card.dataset.videoId;
+        const likeBtn = card.querySelector(".like-btn");
+        const saveBtn = card.querySelector(".save-btn");
+        if (likeBtn) likeBtn.classList.toggle("active", likedIds.has(vidId));
+        if (saveBtn) {
+          const isSaved = savedIds.has(vidId);
+          saveBtn.classList.toggle("active", isSaved);
+          const label = saveBtn.querySelector(".save-label");
+          if (label) label.textContent = isSaved ? t("saved") : t("save");
+        }
+      });
+    }
+
+    async function loadFeed(category) {
+      if (category === "trending") await loadTrending();
+      else await loadVideos(category);
+    }
+
+    async function loadTrending() {
+      feedEl.classList.add("trending-mode");
+      feedEl.innerHTML = `<div class="empty">${t("loading")}</div>`;
+      const { data, error } = await db.from("trending_items").select("*").eq("is_active", true).order("trend_score", { ascending: false }).limit(30);
+      if (error || !data || data.length === 0) {
+        feedEl.innerHTML = `<div class="empty">${t("emptyTrending")}</div>`;
+        return;
+      }
+      const grid = document.createElement("div");
+      grid.className = "trending-grid";
+      data.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "trending-card";
+        card.innerHTML = `
+          <div class="trending-meta">
+            <span class="trend-badge">#${escapeHtml(item.topic_tag || "trend")}</span>
+            <span>${t("scoreLabel")}: ${Number(item.trend_score || 0)}</span>
+          </div>
+          <h3>${escapeHtml(item.title || "")}</h3>
+          <div class="trending-meta"><span>${escapeHtml(item.source_name || "")}</span><span>${escapeHtml(item.license_note || "")}</span></div>
+          ${item.video_url ? `<video src="${escapeHtml(item.video_url)}" controls preload="metadata" playsinline></video>` : ""}
+        `;
+        grid.appendChild(card);
+      });
+      feedEl.innerHTML = "";
+      feedEl.appendChild(grid);
+    }
+
+    async function loadVideos(category) {
+      feedEl.classList.remove("trending-mode");
+      feedEl.innerHTML = `<div class="empty">${t("loading")}</div>`;
+      let query = db.from("videos").select("*").order("created_at", { ascending: false }).limit(20);
+      if (category !== "all") query = query.eq("category", category);
+      const { data, error } = await query;
+      if (error) { feedEl.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; return; }
+      if (!data || data.length === 0) { feedEl.innerHTML = `<div class="empty">${t("empty")}</div>`; return; }
+      feedEl.innerHTML = "";
+      data.forEach((video) => feedEl.appendChild(createVideoCard(video)));
+      updateFeedLabels();
+    }
+
+    function createVideoCard(video) {
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.dataset.videoId = String(video.id);
+      const isLiked = likedIds.has(String(video.id));
+      const isSaved = savedIds.has(String(video.id));
+      card.innerHTML = `
+        <video src="${escapeHtml(video.video_url)}" playsinline loop ${sessionMuted ? "muted" : ""}></video>
+        <button class="mute-btn" type="button" aria-label="Toggle sound">${sessionMuted ? "🔇" : "🔊"}</button>
+        <div class="overlay">
+          <button type="button" class="action like-btn ${isLiked ? "active" : ""}" onclick="toggleLike('${video.id}', this)">
+            <span class="icon">❤️</span><span class="like-count">${Number(video.likes_count || 0)}</span>
+          </button>
+          <button type="button" class="action comment-btn" onclick="openCommentsModal('${video.id}')">
+            <span class="icon">💬</span><span class="comment-count">${Number(video.comments_count || (localComments[video.id]?.length || 0))}</span>
+          </button>
+          <button type="button" class="action save-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${video.id}', this)">
+            <span class="icon">🔖</span><span class="save-label">${isSaved ? t("saved") : t("save")}</span>
+          </button>
+        </div>
+        <div class="info"><h3>${escapeHtml(video.title || "")}</h3><p>${escapeHtml(video.description || "")}</p></div>
+      `;
+      const vid = card.querySelector("video");
+      const muteBtn = card.querySelector(".mute-btn");
+      muteBtn.addEventListener("click", (e) => { e.stopPropagation(); sessionMuted = !sessionMuted; syncFeedMuteState(); if (!sessionMuted) vid.play().catch(() => {}); });
+      vid.addEventListener("click", () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { vid.muted = sessionMuted; vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); }
+          else vid.pause();
+        });
+      }, { threshold: 0.6 });
+      observer.observe(card);
+      return card;
+    }
+
+    async function toggleLike(videoId, btn) {
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) { showToast("loginRequiredLike", "error"); return; }
+      const idStr = String(videoId);
+      const countEl = btn.querySelector(".like-count");
+      const count = Number(countEl.textContent || 0);
+      if (likedIds.has(idStr)) {
+        const { error } = await db.from("likes").delete().eq("user_id", user.id).eq("video_id", videoId);
+        if (error) { showToast(error.message, "error"); return; }
+        likedIds.delete(idStr); btn.classList.remove("active"); countEl.textContent = Math.max(0, count - 1);
+        persistSets(); showToast("unliked"); return;
+      }
+      const { error } = await db.from("likes").insert({ user_id: user.id, video_id: videoId });
+      if (error && !String(error.message).toLowerCase().includes("duplicate")) { showToast(error.message, "error"); return; }
+      likedIds.add(idStr); btn.classList.add("active"); countEl.textContent = count + 1;
+      persistSets(); showToast("liked");
+    }
+
+    function toggleSave(videoId, btn) {
+      const idStr = String(videoId);
+      const labelEl = btn.querySelector(".save-label");
+      if (savedIds.has(idStr)) { savedIds.delete(idStr); btn.classList.remove("active"); labelEl.textContent = t("save"); showToast("unsavedToast"); }
+      else { savedIds.add(idStr); btn.classList.add("active"); labelEl.textContent = t("saved"); showToast("savedToast"); }
+      persistSets();
+    }
+
+    async function openCommentsModal(videoId) { activeCommentVideoId = String(videoId); document.getElementById("commentInput").value = ""; openModal("commentsModal"); await renderComments(); }
+
+    async function renderComments() {
+      const list = document.getElementById("commentsList");
+      list.innerHTML = `<div class="comment-item"><span>${t("loading")}</span></div>`;
+      const { data, error } = await db.from("comments").select("id, user_id, content, created_at").eq("video_id", activeCommentVideoId).order("created_at", { ascending: false }).limit(40);
+      if (!error && Array.isArray(data)) {
+        if (data.length === 0) { list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`; return; }
+        list.innerHTML = data.map((row) => {
+          const canDelete = currentUser && row.user_id === currentUser.id;
+          return `<div class="comment-item"><span>${escapeHtml(row.content)}</span>${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${row.id}')">${t("delete")}</button>` : ""}</div>`;
+        }).join("");
+        return;
+      }
+      const fallbackRows = localComments[activeCommentVideoId] || [];
+      list.innerHTML = fallbackRows.length ? fallbackRows.map((text) => `<div class="comment-item"><span>${escapeHtml(text)}</span></div>`).join("") : `<div class="comment-item"><span>${t("noComments")}</span></div>`;
+    }
+
+    async function submitComment() {
+      const input = document.getElementById("commentInput");
+      const content = input.value.trim();
+      if (!content) { showToast("commentRequired", "error"); return; }
+      const { data: { user } } = await db.auth.getUser();
+      if (user) {
+        const { error } = await db.from("comments").insert({ video_id: activeCommentVideoId, user_id: user.id, content });
+        if (error) pushLocalComment(activeCommentVideoId, content);
+      } else pushLocalComment(activeCommentVideoId, content);
+      input.value = "";
+      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
+      if (countEl) countEl.textContent = Number(countEl.textContent || 0) + 1;
+      await renderComments(); showToast("commentPosted");
+    }
+
+    async function deleteComment(commentId) {
+      const { error } = await db.from("comments").delete().eq("id", commentId);
+      if (error) { showToast(error.message, "error"); return; }
+      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
+      if (countEl) countEl.textContent = Math.max(0, Number(countEl.textContent || 0) - 1);
+      await renderComments(); showToast("commentDeleted");
+    }
+
+    function pushLocalComment(videoId, content) {
+      if (!localComments[videoId]) localComments[videoId] = [];
+      localComments[videoId].unshift(content);
+      localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments));
+    }
+
+    // Live Studio functions
+    async function openLiveModal() { await refreshSessionBadge(); openModal("liveModal"); applyPreferences(); }
+
+    function setLiveLayout(layout) {
+      liveLayout = layout;
+      renderLiveStage();
+    }
+
+    function inviteGuest() {
+      const input = document.getElementById("guestNameInput");
+      const raw = input.value.trim();
+      if (!raw) { showToast("guestRequired", "error"); return; }
+      liveParticipants.push({
+        id: "guest_" + Date.now(),
+        name: raw,
+        isHost: false,
+        muted: false
+      });
+      input.value = "";
+      renderLiveStage();
+      showToast("guestAdded");
+    }
+
+    function promoteGuestToHost(id) {
+      liveParticipants = liveParticipants.map((p) => ({ ...p, isHost: p.id === id }));
+      renderLiveStage();
+      showToast("hostChanged");
+    }
+
+    function toggleGuestMute(id) {
+      const target = liveParticipants.find((p) => p.id === id);
+      if (!target) return;
+      target.muted = !target.muted;
+      renderLiveStage();
+    }
+
+    function removeGuest(id) {
+      if (id === "host") return;
+      const wasHost = liveParticipants.find((p) => p.id === id)?.isHost;
+      liveParticipants = liveParticipants.filter((p) => p.id !== id);
+      if (wasHost && liveParticipants[0]) liveParticipants[0].isHost = true;
+      renderLiveStage();
+    }
+
+    function renderLiveStage() {
+      const stage = document.getElementById("liveStage");
+      const hostTile = document.getElementById("hostTile");
+      const hostTag = document.getElementById("hostTag");
+      const strip = document.getElementById("liveGuestsStrip");
+      const list = document.getElementById("participantsList");
+      if (!stage || !hostTile || !strip || !list) return;
+
+      stage.className = "live-stage layout-" + liveLayout;
+      const host = liveParticipants.find((p) => p.isHost) || liveParticipants[0];
+      if (hostTag) hostTag.textContent = `👑 ${host.name} (${t("hostBadge")})`;
+
+      strip.innerHTML = liveParticipants
+        .filter((p) => p.id !== host.id)
+        .map((p) => {
+          const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase());
+          return `
+            <div class="live-tile">
+              <div class="live-guest-avatar">${initial}</div>
+              <div class="live-tag">${p.muted ? "🔇" : "🎙️"} ${escapeHtml(p.name)}</div>
+            </div>
+          `;
+        }).join("");
+
+      list.innerHTML = liveParticipants.map((p) => `
+        <div class="participant-row">
+          <span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
+          <div class="participant-actions">
+            ${!p.isHost ? `<button type="button" onclick="promoteGuestToHost('${p.id}')">${t("makeHost")}</button>` : ""}
+            <button type="button" class="secondary-btn" onclick="toggleGuestMute('${p.id}')">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
+            ${p.id !== "host" ? `<button type="button" class="danger-btn" onclick="removeGuest('${p.id}')">${t("removeGuest")}</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function startLiveMedia() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Camera API is not supported in this browser", "error");
+        return false;
+      }
+      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
+      try {
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: true });
+      } catch {
+        try {
+          liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: false });
+          showToast("Microphone blocked; video preview active", "success");
+        } catch (err) {
+          showToast(!window.isSecureContext ? "HTTPS is required for camera access" : (err?.message || "Camera permission denied"), "error");
+          return false;
+        }
+      }
+      liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
+      document.getElementById("livePreview").srcObject = liveStream;
+      return true;
+    }
+
+    async function toggleLiveStream() {
+      if (!isLiveActive) {
+        const ok = await startLiveMedia();
+        if (!ok) return;
+        isLiveActive = true;
+      } else stopLiveStream();
+      applyPreferences();
+    }
+
+    async function switchCamera() {
+      liveFacingMode = liveFacingMode === "user" ? "environment" : "user";
+      document.getElementById("livePreview")?.classList.toggle("mirrored", liveFacingMode === "user");
+      if (isLiveActive) await startLiveMedia();
+    }
+
+    function toggleMic() {
+      liveMicMuted = !liveMicMuted;
+      if (liveStream) liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
+      const btn = document.getElementById("micToggleBtn");
+      if (btn) btn.textContent = liveMicMuted ? "🔇 Mic Off" : "🎤 Mic On";
+    }
+
+    function toggleMirror() { document.getElementById("livePreview")?.classList.toggle("mirrored"); }
+
+    function toggleLiveFullscreen() {
+      const card = document.getElementById("liveModalCard");
+      const btn = document.getElementById("expandLiveBtn");
+      if (!card) return;
+      const expanded = card.classList.toggle("live-studio-expanded");
+      if (btn) btn.textContent = expanded ? "🗗 Compact" : "⛶ Fullscreen";
+    }
+
+    function stopLiveStream() {
+      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
+      const preview = document.getElementById("livePreview");
+      if (preview) preview.srcObject = null;
+      document.getElementById("liveModalCard")?.classList.remove("live-studio-expanded");
+      const btn = document.getElementById("expandLiveBtn");
+      if (btn) btn.textContent = "⛶ Fullscreen";
+      isLiveActive = false;
+    }
+
+    function closeLiveModal() { stopLiveStream(); applyPreferences(); closeModal("liveModal"); }
+
+    // Auth & Upload
+    function translateAuthError(msg) {
+      if (msg.includes("Invalid login credentials")) return t("invalidCredentials");
+      if (msg.includes("User already registered")) return t("emailExists");
+      if (msg.includes("Password should be at least")) return t("shortPassword");
+      if (msg.includes("Unable to validate email")) return t("invalidEmail");
+      if (msg.includes("Email not confirmed")) return t("emailNotConfirmed");
+      return msg;
+    }
+
+    async function signIn() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) { showToast("missingCredentials", "error"); return; }
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) showToast(translateAuthError(error.message), "error");
+      else { await refreshSessionBadge(); showToast("signedIn"); closeModal("authModal"); }
+    }
+
+    async function signUp() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) { showToast("missingCredentials", "error"); return; }
+      if (password.length < 6) { showToast("shortPassword", "error"); return; }
+      const { error } = await db.auth.signUp({ email, password });
+      if (error) showToast(translateAuthError(error.message), "error");
+      else { await refreshSessionBadge(); showToast("accountCreated"); }
+    }
+
+    async function signOut() {
+      const { error } = await db.auth.signOut();
+      if (error) showToast(error.message, "error");
+      else { await refreshSessionBadge(); showToast("signedOut"); }
+    }
+
+    async function resetPassword() {
+      const email = document.getElementById("emailInput").value.trim();
+      if (!email) { showToast("enterEmailFirst", "error"); return; }
+      const { error } = await db.auth.resetPasswordForEmail(email);
+      if (error) showToast(translateAuthError(error.message), "error");
+      else showToast("resetSent");
+    }
+
+    async function openUploadModal(kind = "short") {
+      currentUploadKind = kind; applyPreferences();
+      const { data } = await db.auth.getUser();
+      if (!data.user) { showToast("loginRequiredUpload", "error"); await openAuthModal(); }
+      else openModal("uploadModal");
+    }
+
+    async function uploadVideo() {
+      if (isUploading) return;
+      const title = document.getElementById("videoTitle").value.trim();
+      const description = document.getElementById("videoDescription").value.trim();
+      const category = document.getElementById("videoCategory").value;
+      const file = document.getElementById("videoFile").files[0];
+      if (!title || !file) { showToast("titleAndFileRequired", "error"); return; }
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) { showToast("loginRequiredUpload", "error"); return; }
+
+      isUploading = true;
+      const uploadBtn = document.getElementById("uploadSubmitBtn");
+      uploadBtn.disabled = true; uploadBtn.textContent = t("uploadingBtn");
+      showToast("uploading");
+      try {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const prefix = currentUploadKind === "long" ? "long_" : "";
+        const fileName = `${Date.now()}_${prefix}${safeName}`;
+        const { error: uploadError } = await db.storage.from("videos").upload(fileName, file);
+        if (uploadError) { showToast(t("uploadError") + uploadError.message, "error"); return; }
+        const { data: urlData } = db.storage.from("videos").getPublicUrl(fileName);
+        const { error: dbError } = await db.from("videos").insert({ title, description, category, video_url: urlData.publicUrl, user_id: user.id });
+        if (dbError) { showToast(t("saveError") + dbError.message, "error"); return; }
+        document.getElementById("videoTitle").value = "";
+        document.getElementById("videoDescription").value = "";
+        document.getElementById("videoFile").value = "";
+        showToast("uploadSuccess");
+        closeModal("uploadModal");
+        loadFeed(currentCategory === "trending" ? "all" : currentCategory);
+      } finally {
+        isUploading = false; uploadBtn.disabled = false; uploadBtn.textContent = t("upload");
+      }
+    }
+
+    db.auth.onAuthStateChange(() => { refreshSessionBadge(); });
+    applyPreferences();
+    loadFeed(currentCategory);
+  </script>
+</body>
+</html>
+
