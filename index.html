@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -1124,7 +1125,7 @@
     async function loadVideos(category) {
       feedEl.classList.remove("trending-mode");
       feedEl.innerHTML = `<div class="empty">${t("loading")}</div>`;
-      let query = db.from("videos").select("*").order("created_at", { ascending: false }).limit(20);
+      let query = db.from("videos").select("*").order("created_at", { ascending: false });
       if (category !== "all") query = query.eq("category", category);
       const { data, error } = await query;
       if (error) { feedEl.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; return; }
@@ -1479,4 +1480,3 @@
   </script>
 </body>
 </html>
-
