@@ -44,9 +44,7 @@
     /* ===== TOP BAR ===== */
     .topbar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 10;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 35%, transparent);
       padding: 0.85rem 0.9rem 0.4rem;
@@ -102,8 +100,7 @@
       content: "";
       position: absolute;
       bottom: -2px;
-      left: 25%;
-      right: 25%;
+      left: 25%; right: 25%;
       height: 3px;
       border-radius: 2px;
       background: var(--tiktok-red);
@@ -142,15 +139,12 @@
       position: absolute;
       top: 80px;
       inset-inline-end: 1rem;
-      width: 42px;
-      height: 42px;
+      width: 42px; height: 42px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.1rem;
       z-index: 6;
       cursor: pointer;
@@ -162,17 +156,14 @@
       top: 130px;
       inset-inline-end: 1rem;
       z-index: 6;
-      width: 42px;
-      height: 42px;
+      width: 42px; height: 42px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: rgba(0, 0, 0, 0.55);
       color: #fff;
       font-size: 1.1rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       backdrop-filter: blur(6px);
     }
 
@@ -190,33 +181,26 @@
 
     .avatar-action { position: relative; width: 52px; height: 52px; margin-bottom: 0.3rem; }
     .avatar-action .avatar-circle {
-      width: 52px;
-      height: 52px;
+      width: 52px; height: 52px;
       border-radius: 999px;
       background: linear-gradient(135deg, #9ca3af, #4b5563);
       border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       font-size: 1.3rem;
       font-weight: 800;
     }
     .avatar-action .avatar-plus {
       position: absolute;
-      bottom: -6px;
-      left: 50%;
+      bottom: -6px; left: 50%;
       transform: translateX(-50%);
-      width: 22px;
-      height: 22px;
+      width: 22px; height: 22px;
       border-radius: 999px;
       background: var(--tiktok-red);
       color: #fff;
       font-size: 0.95rem;
       font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       border: 2px solid #000;
       cursor: pointer;
     }
@@ -242,14 +226,11 @@
     .action .like-count, .action .comment-count, .action .save-label, .action .share-label { font-size: 0.72rem; font-weight: 700; color: #fff; }
 
     .sound-disc {
-      width: 46px;
-      height: 46px;
+      width: 46px; height: 46px;
       border-radius: 999px;
       background: conic-gradient(#111, #333, #111, #333, #111);
       border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       font-size: 1.2rem;
       margin-top: 0.3rem;
@@ -275,7 +256,6 @@
     .info .description { font-size: 0.9rem; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .info .ad-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; background: rgba(255, 255, 255, 0.2); padding: 0.15rem 0.45rem; border-radius: 6px; margin-top: 0.2rem; width: fit-content; }
 
-    /* Admin badge on card */
     .admin-card-badge {
       position: absolute;
       top: 80px;
@@ -287,14 +267,13 @@
       font-size: 0.72rem;
       font-weight: 800;
       z-index: 6;
+      cursor: pointer;
     }
 
     /* ===== BOTTOM BAR ===== */
     .bottom-bar {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: #000;
       display: flex;
       justify-content: space-around;
@@ -322,10 +301,8 @@
     .bottom-bar button.notif-dot::after {
       content: "";
       position: absolute;
-      top: 0;
-      inset-inline-end: 12px;
-      width: 8px;
-      height: 8px;
+      top: 0; inset-inline-end: 12px;
+      width: 8px; height: 8px;
       border-radius: 999px;
       background: var(--tiktok-red);
       border: 2px solid #000;
@@ -333,29 +310,22 @@
     .bottom-bar button.badge-count::after {
       content: attr(data-badge);
       position: absolute;
-      top: -2px;
-      inset-inline-end: 6px;
-      min-width: 18px;
-      height: 18px;
+      top: -2px; inset-inline-end: 6px;
+      min-width: 18px; height: 18px;
       border-radius: 999px;
       background: var(--tiktok-red);
       color: #fff;
       font-size: 0.65rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       padding: 0 4px;
       border: 2px solid #000;
     }
     .bottom-bar .big {
       background: transparent;
-      width: 66px;
-      height: 42px;
+      width: 66px; height: 42px;
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       position: relative;
       padding: 0;
       min-width: 66px;
@@ -465,8 +435,7 @@
     /* ===== ADMIN PANEL ===== */
     .admin-modal .modal-content { max-width: 640px; }
     .admin-tabs {
-      display: flex;
-      gap: 0.4rem;
+      display: flex; gap: 0.4rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.5rem;
       overflow-x: auto;
@@ -485,27 +454,18 @@
       border: 1px solid var(--border);
     }
     .admin-tab.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
     .admin-section { display: none; flex-direction: column; gap: 0.6rem; }
     .admin-section.show { display: flex; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
     .stat-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      display: flex; flex-direction: column; gap: 0.25rem;
     }
     .stat-card .stat-value { font-size: 1.8rem; font-weight: 900; color: var(--accent); }
     .stat-card .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-
     .admin-list { display: flex; flex-direction: column; gap: 0.45rem; max-height: 340px; overflow-y: auto; }
     .admin-item {
       background: var(--surface-2);
@@ -513,9 +473,7 @@
       border-radius: 8px;
       padding: 0.6rem 0.75rem;
       font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       gap: 0.5rem;
     }
     .admin-item .item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
@@ -526,18 +484,12 @@
     .admin-item .role-badge { padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
     .role-badge.admin { background: var(--tiktok-red); color: #fff; }
     .role-badge.user { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
-
-    .admin-search {
-      display: flex;
-      gap: 0.4rem;
-      margin-bottom: 0.3rem;
-    }
+    .admin-search { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; }
     .admin-search input { flex: 1; }
 
     .toast {
       position: fixed;
-      top: 1rem;
-      left: 50%;
+      top: 1rem; left: 50%;
       transform: translateX(-50%);
       padding: 0.75rem 1.4rem;
       border-radius: 10px;
@@ -556,9 +508,7 @@
     .toast.error { background: var(--danger); color: #fff; }
 
     .empty {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       min-height: 75vh;
       color: var(--muted);
       text-align: center;
@@ -597,7 +547,7 @@
     </div>
   </div>
 
-  <!-- Admin Panel Modal (hidden by default) -->
+  <!-- Admin Panel Modal -->
   <div class="modal admin-modal" id="adminModal">
     <div class="modal-content">
       <h2>🛡️ لوحة المشرف</h2>
@@ -608,7 +558,6 @@
         <div class="admin-tab" data-tab="users" onclick="switchAdminTab('users')">👥 مستخدمين</div>
       </div>
 
-      <!-- Stats -->
       <div class="admin-section show" id="adminSection-stats">
         <div class="stats-grid" id="adminStatsGrid">
           <div class="stat-card"><span class="stat-value">—</span><span class="stat-label">فيديوهات</span></div>
@@ -618,7 +567,6 @@
         </div>
       </div>
 
-      <!-- Videos -->
       <div class="admin-section" id="adminSection-videos">
         <div class="admin-search">
           <input id="adminVideoSearch" placeholder="ابحث بعنوان الفيديو..." oninput="renderAdminVideos()" />
@@ -627,7 +575,6 @@
         <div class="admin-list" id="adminVideosList"></div>
       </div>
 
-      <!-- Comments -->
       <div class="admin-section" id="adminSection-comments">
         <div class="admin-search">
           <input id="adminCommentSearch" placeholder="ابحث في التعليقات..." oninput="renderAdminComments()" />
@@ -636,7 +583,6 @@
         <div class="admin-list" id="adminCommentsList"></div>
       </div>
 
-      <!-- Users -->
       <div class="admin-section" id="adminSection-users">
         <div class="admin-search">
           <input id="adminUserSearch" placeholder="ابحث بالبريد..." oninput="renderAdminUsers()" />
@@ -661,6 +607,17 @@
       <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;">تسجيل الخروج</button>
       <button type="button" class="link-btn" onclick="resetPassword()">نسيت كلمة المرور؟</button>
       <button type="button" class="secondary-btn" onclick="closeModal('authModal')">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div class="modal" id="resetPasswordModal">
+    <div class="modal-content">
+      <h2>تعيين كلمة مرور جديدة</h2>
+      <input id="newPasswordInput" type="password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" />
+      <input id="confirmPasswordInput" type="password" placeholder="تأكيد كلمة المرور" />
+      <button type="button" onclick="submitNewPassword()">حفظ كلمة المرور</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('resetPasswordModal')">إلغاء</button>
     </div>
   </div>
 
@@ -797,10 +754,10 @@
 
     const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
-    const PREFS_STORAGE_KEY = "nibra_preferences_v4";
-    const SAVED_STORAGE_KEY = "nibra_saved_videos_v4";
-    const LIKED_STORAGE_KEY = "nibra_liked_videos_v4";
-    const COMMENTS_STORAGE_KEY = "nibra_comments_v4";
+    const PREFS_STORAGE_KEY = "nibra_preferences_v5";
+    const SAVED_STORAGE_KEY = "nibra_saved_videos_v5";
+    const LIKED_STORAGE_KEY = "nibra_liked_videos_v5";
+    const COMMENTS_STORAGE_KEY = "nibra_comments_v5";
     const MAX_UPLOAD_MB = 200;
     const RTL_LANGS = new Set(["ar", "fa", "ur"]);
 
@@ -841,7 +798,6 @@
     let liveMirrored = true;
     let liveParticipants = [{ id: "host", name: "Host", isHost: true, muted: false }];
 
-    // Admin panel data cache
     let adminVideosCache = [];
     let adminCommentsCache = [];
     let adminUsersCache = [];
@@ -968,7 +924,6 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.id = "adminPanelBtn";
-        btn.className = "notif-dot";
         btn.style.cssText = "position:fixed; top:1rem; left:1rem; z-index:15; background:var(--tiktok-red); color:#fff; border:none; border-radius:999px; padding:0.5rem 0.9rem; font-weight:800; font-size:0.8rem; box-shadow:0 4px 12px rgba(254,44,85,0.45); cursor:pointer;";
         btn.textContent = "🛡️ لوحة المشرف";
         btn.onclick = openAdminPanel;
@@ -1008,9 +963,37 @@
     async function resetPassword() {
       const email = document.getElementById("emailInput").value.trim();
       if (!email) { showToast("أدخل بريدك أولاً", "error"); return; }
-      const { error } = await db.auth.resetPasswordForEmail(email);
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
       if (error) showToast(error.message, "error");
-      else showToast("تم إرسال رابط إعادة التعيين", "success");
+      else showToast("تم إرسال رابط إعادة التعيين إلى بريدك", "success");
+    }
+
+    /* ===== RESET PASSWORD HANDLER ===== */
+    async function submitNewPassword() {
+      const p1 = document.getElementById("newPasswordInput").value;
+      const p2 = document.getElementById("confirmPasswordInput").value;
+      if (!p1 || p1.length < 6) { showToast("كلمة المرور 6 أحرف على الأقل", "error"); return; }
+      if (p1 !== p2) { showToast("كلمتا المرور غير متطابقتين", "error"); return; }
+      const { error } = await db.auth.updateUser({ password: p1 });
+      if (error) { showToast(error.message, "error"); return; }
+      showToast("تم تغيير كلمة المرور بنجاح! سجّل الدخول الآن", "success");
+      closeModal("resetPasswordModal");
+      await db.auth.signOut();
+      openModal("authModal");
+    }
+
+    function checkRecoveryLink() {
+      const hash = window.location.hash || "";
+      const query = window.location.search || "";
+      const hasRecovery = hash.includes("type=recovery") || hash.includes("access_token=") || query.includes("code=");
+      if (hasRecovery) {
+        setTimeout(() => {
+          openModal("resetPasswordModal");
+          history.replaceState(null, "", window.location.pathname);
+        }, 700);
+      }
     }
 
     /* ===== SETTINGS ===== */
@@ -1624,9 +1607,15 @@
       });
     });
 
-    db.auth.onAuthStateChange(() => { refreshSessionBadge(); });
+    db.auth.onAuthStateChange((event) => {
+      refreshSessionBadge();
+      if (event === "PASSWORD_RECOVERY") {
+        openModal("resetPasswordModal");
+      }
+    });
 
     applyPreferences();
+    checkRecoveryLink();
     refreshSessionBadge().then(() => loadFeed(currentCategory));
   </script>
 </body>
