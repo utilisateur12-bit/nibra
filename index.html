@@ -28,7 +28,7 @@
       --accent-ink: #ffffff;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -40,19 +40,21 @@
 
     .app { height: 100vh; display: flex; flex-direction: column; }
 
+    /* ===== Top Bar (TikTok Style) ===== */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 10;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
-      padding: 0.8rem 0.9rem;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 40%, transparent);
+      padding: 0.9rem 0.9rem 0.5rem;
       display: flex;
       justify-content: flex-start;
-      gap: 0.55rem;
+      gap: 0.85rem;
       overflow-x: auto;
       scrollbar-width: none;
+      align-items: center;
     }
     @media (min-width: 640px) {
       .topbar { justify-content: center; }
@@ -60,23 +62,33 @@
     .topbar::-webkit-scrollbar { display: none; }
 
     .cat {
-      color: #e5e7eb;
-      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
-      padding: 0.36rem 0.82rem;
-      border-radius: 999px;
+      padding: 0.35rem 0.2rem;
       white-space: nowrap;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      border: none;
       user-select: none;
-      transition: background 0.15s ease, color 0.15s ease;
+      position: relative;
+      transition: color 0.2s ease;
     }
 
     .cat.active {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .cat.active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      border-radius: 2px;
       background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      border-color: transparent;
     }
 
     .feed {
@@ -90,6 +102,7 @@
     .feed.trending-mode {
       scroll-snap-type: none;
       padding: 4.5rem 1rem 5.5rem;
+      background: var(--bg);
     }
 
     .trending-grid {
@@ -136,6 +149,7 @@
       background: #000;
     }
 
+    /* ===== Video Card ===== */
     .video-card {
       position: relative;
       height: 100vh;
@@ -152,28 +166,37 @@
       object-fit: contain;
     }
 
+    /* Mute Button */
     .mute-btn {
       position: absolute;
-      top: 72px;
+      top: 80px;
       inset-inline-end: 1rem;
-      z-index: 5;
-      width: 44px;
-      height: 44px;
+      z-index: 6;
+      width: 46px;
+      height: 46px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
     }
+    .mute-btn:active { transform: scale(0.92); }
 
+    /* ===== Right Side Overlay ===== */
     .overlay {
       position: absolute;
-      bottom: 86px;
-      inset-inline-end: 1rem;
+      bottom: 96px;
+      inset-inline-end: 0.7rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      align-items: center;
+      gap: 1.1rem;
       z-index: 5;
     }
 
@@ -183,29 +206,73 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       color: #fff;
-      text-shadow: 0 1px 4px #000;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       user-select: none;
+      gap: 0.25rem;
+      min-width: 56px;
+      padding: 0;
+      transition: transform 0.15s ease;
+    }
+    .action:active { transform: scale(0.92); }
+
+    .action .icon {
+      font-size: 2.5rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+    .action.active .icon {
+      transform: scale(1.15);
+      color: var(--accent);
+      filter: drop-shadow(0 0 10px var(--accent));
     }
 
-    .action .icon { font-size: 1.9rem; transition: transform 0.15s ease; }
-    .action.active .icon { transform: scale(1.12); color: var(--accent); }
+    .action .like-count,
+    .action .comment-count,
+    .action .save-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
 
+    /* ===== Bottom Info ===== */
     .info {
       position: absolute;
-      bottom: 86px;
+      bottom: 96px;
       inset-inline-start: 1rem;
-      inset-inline-end: 5rem;
+      inset-inline-end: 5.2rem;
       color: #fff;
-      text-shadow: 0 1px 4px #000;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
-    .info h3 { font-size: 1rem; margin-bottom: 0.25rem; }
-    .info p { font-size: 0.85rem; opacity: 0.92; line-height: 1.35; }
+    .info h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .info p {
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.95;
+      line-height: 1.4;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
+    /* ===== Bottom Bar ===== */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -215,31 +282,74 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 0.55rem 0;
+      padding: 0.55rem 0.4rem 0.7rem;
       border-top: 1px solid var(--border);
       z-index: 10;
+      backdrop-filter: blur(10px);
     }
 
     .bottom-bar button {
       background: none;
       border: none;
-      color: var(--text);
+      color: rgba(255, 255, 255, 0.85);
       font-size: 0.72rem;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.2rem;
+      gap: 0.25rem;
       cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      min-width: 58px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .bottom-bar button:active { transform: scale(0.92); }
+
+    .bottom-bar button span:first-child {
+      font-size: 1.55rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .bottom-bar .big {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #16a34a);
       color: var(--accent-ink);
-      padding: 0.38rem 1rem;
-      border-radius: 10px;
+      padding: 0;
+      border-radius: 14px;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.9rem;
+      line-height: 1;
+      width: 62px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45);
+      position: relative;
+      overflow: hidden;
     }
+
+    .bottom-bar .big::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: #ffffff;
+      border-radius: 11px;
+      z-index: 0;
+    }
+    .bottom-bar .big::after {
+      content: "+";
+      position: relative;
+      z-index: 1;
+      color: #000;
+      font-weight: 900;
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-top: -3px;
+    }
+    .bottom-bar .big span { display: none; }
 
     .empty {
       display: flex;
@@ -252,6 +362,7 @@
       line-height: 1.6;
     }
 
+    /* ===== Modals ===== */
     .modal {
       position: fixed;
       inset: 0;
@@ -319,6 +430,7 @@
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
+      font-size: 0.92rem;
     }
 
     .modal-content button {
@@ -329,6 +441,7 @@
       color: var(--accent-ink);
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.92rem;
     }
 
     .modal-content .secondary-btn {
@@ -380,7 +493,7 @@
       flex-shrink: 0;
     }
 
-    /* Live Stage & Layouts */
+    /* Live Stage */
     .live-stage {
       position: relative;
       flex: 1;
@@ -452,9 +565,7 @@
       grid-template-columns: 1fr;
       grid-template-rows: 1fr auto;
     }
-    .live-stage.layout-spotlight .live-tile.is-host {
-      min-height: 220px;
-    }
+    .live-stage.layout-spotlight .live-tile.is-host { min-height: 220px; }
     .live-stage.layout-spotlight .live-guests-strip {
       display: flex;
       gap: 0.35rem;
@@ -470,9 +581,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
     }
-    .live-stage.layout-grid .live-guests-strip {
-      display: contents;
-    }
+    .live-stage.layout-grid .live-guests-strip { display: contents; }
 
     .live-stage.layout-pip {
       grid-template-columns: 1fr;
@@ -538,7 +647,6 @@
     .participant-actions {
       display: flex;
       gap: 0.3rem;
-      flex-wrap: wrap;
     }
 
     .participant-actions button {
@@ -578,17 +686,17 @@
     </div>
 
     <div class="bottom-bar">
-      <button type="button" data-action="open-live">
+      <button type="button" onclick="openLiveModal()">
         <span>🔴</span><span data-i18n="live">Live</span>
       </button>
-      <button type="button" data-action="upload-long">
+      <button type="button" onclick="openUploadModal('long')">
         <span>🎬</span><span data-i18n="longVideo">Long Video</span>
       </button>
-      <button type="button" class="big" data-action="upload-short">+</button>
-      <button type="button" data-action="open-auth">
+      <button type="button" class="big" onclick="openUploadModal('short')">+</button>
+      <button type="button" onclick="openAuthModal()">
         <span>👤</span><span data-i18n="account">Account</span>
       </button>
-      <button type="button" data-action="open-settings">
+      <button type="button" onclick="openSettingsModal()">
         <span>⚙️</span><span data-i18n="settings">Settings</span>
       </button>
     </div>
@@ -599,13 +707,13 @@
     <div class="modal-content">
       <h2 data-i18n="authTitle">Sign In / Sign Up</h2>
       <div class="session-badge" id="sessionStatus">Checking session...</div>
-      <input id="emailInput" type="email" autocomplete="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
-      <input id="passwordInput" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
-      <button type="button" data-action="sign-in" data-i18n="signIn">Sign In</button>
-      <button type="button" data-action="sign-up" data-i18n="signUp">Create Account</button>
-      <button type="button" class="danger-btn" id="signOutBtn" data-action="sign-out" style="display:none;" data-i18n="signOut">Sign Out</button>
-      <button type="button" class="link-btn" data-action="reset-password" data-i18n="forgotPassword">Forgot password?</button>
-      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="authModal" data-i18n="close">Close</button>
+      <input id="emailInput" type="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
+      <input id="passwordInput" type="password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
+      <button type="button" onclick="signIn()" data-i18n="signIn">Sign In</button>
+      <button type="button" onclick="signUp()" data-i18n="signUp">Create Account</button>
+      <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;" data-i18n="signOut">Sign Out</button>
+      <button type="button" class="link-btn" onclick="resetPassword()" data-i18n="forgotPassword">Forgot password?</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('authModal')" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -615,10 +723,10 @@
       <h2 id="uploadModalTitle" data-i18n="uploadTitle">Upload Video</h2>
       <input id="videoTitle" maxlength="120" data-i18n-placeholder="titlePlaceholder" placeholder="Video title" />
       <textarea id="videoDescription" maxlength="500" rows="3" data-i18n-placeholder="descPlaceholder" placeholder="Video description"></textarea>
-      <select id="videoCategory" aria-label="Category"></select>
+      <select id="videoCategory"></select>
       <input id="videoFile" type="file" accept="video/*" />
-      <button type="button" id="uploadSubmitBtn" data-action="upload" data-i18n="upload">Upload</button>
-      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="uploadModal" data-i18n="close">Close</button>
+      <button type="button" id="uploadSubmitBtn" onclick="uploadVideo()" data-i18n="upload">Upload</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('uploadModal')" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -628,8 +736,8 @@
       <h2 data-i18n="commentsTitle">Comments</h2>
       <div class="comments-list" id="commentsList"></div>
       <input id="commentInput" maxlength="500" data-i18n-placeholder="commentPlaceholder" placeholder="Write a comment..." />
-      <button type="button" data-action="submit-comment" data-i18n="postComment">Post Comment</button>
-      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="commentsModal" data-i18n="close">Close</button>
+      <button type="button" onclick="submitComment()" data-i18n="postComment">Post Comment</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('commentsModal')" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -641,7 +749,7 @@
 
       <div class="row">
         <label for="liveLayoutSelect" data-i18n="screenLayout">Screen Layout</label>
-        <select id="liveLayoutSelect" data-action="set-layout">
+        <select id="liveLayoutSelect" onchange="setLiveLayout(this.value)">
           <option value="spotlight" data-i18n="layoutSpotlight">Spotlight (Host Focus)</option>
           <option value="grid" data-i18n="layoutGrid">Split Grid</option>
           <option value="pip" data-i18n="layoutPip">Picture-in-Picture</option>
@@ -657,22 +765,22 @@
       </div>
 
       <div class="live-controls">
-        <button type="button" class="secondary-btn" id="switchCamBtn" data-action="switch-camera">🔄 Camera</button>
-        <button type="button" class="secondary-btn" id="micToggleBtn" data-action="toggle-mic">🎤 Mic On</button>
-        <button type="button" class="secondary-btn" id="mirrorToggleBtn" data-action="toggle-mirror">🪞 Mirror</button>
-        <button type="button" class="secondary-btn" id="expandLiveBtn" data-action="toggle-live-fullscreen">⛶ Fullscreen</button>
+        <button type="button" class="secondary-btn" id="switchCamBtn" onclick="switchCamera()">🔄 Camera</button>
+        <button type="button" class="secondary-btn" id="micToggleBtn" onclick="toggleMic()">🎤 Mic On</button>
+        <button type="button" class="secondary-btn" id="mirrorToggleBtn" onclick="toggleMirror()">🪞 Mirror</button>
+        <button type="button" class="secondary-btn" id="expandLiveBtn" onclick="toggleLiveFullscreen()">⛶ Fullscreen</button>
       </div>
 
       <div class="invite-box">
         <input id="guestNameInput" maxlength="60" data-i18n-placeholder="guestPlaceholder" placeholder="Invite user (name or email)" />
-        <button type="button" data-action="invite-guest" data-i18n="invite">Invite</button>
+        <button type="button" onclick="inviteGuest()" data-i18n="invite">Invite</button>
       </div>
 
       <div class="participants-list" id="participantsList"></div>
 
       <div class="session-badge" id="liveStatus" data-i18n="liveOffline">Status: Offline</div>
-      <button type="button" id="liveToggleBtn" data-action="toggle-live" data-i18n="startLive">Start Live</button>
-      <button type="button" class="secondary-btn" data-action="close-live-modal" data-i18n="close">Close</button>
+      <button type="button" id="liveToggleBtn" onclick="toggleLiveStream()" data-i18n="startLive">Start Live</button>
+      <button type="button" class="secondary-btn" onclick="closeLiveModal()" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -720,18 +828,18 @@
         <input id="soundDefaultCheckbox" type="checkbox" style="width:auto;" />
       </div>
 
-      <button type="button" data-action="save-settings" data-i18n="saveSettings">Save Settings</button>
-      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="settingsModal" data-i18n="close">Close</button>
+      <button type="button" onclick="saveSettings()" data-i18n="saveSettings">Save Settings</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('settingsModal')" data-i18n="close">Close</button>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
     "use strict";
 
     /* ============================================================
-     *  CONSTANTS
+     * CONSTANTS
      * ============================================================ */
     const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
@@ -748,9 +856,6 @@
     const feedEl = document.getElementById("feed");
     const toastEl = document.getElementById("toast");
 
-    /* ============================================================
-     *  CATEGORIES + I18N
-     * ============================================================ */
     const CATEGORIES = [
       { id: "all", labels: { en: "All", ar: "الكل", fr: "Tout", es: "Todo", de: "Alle", tr: "Tümü", ru: "Все", zh: "全部", hi: "सभी", fa: "همه" } },
       { id: "trending", labels: { en: "Trending", ar: "الرائج", fr: "Tendances", es: "Tendencias", de: "Trend", tr: "Trendler", ru: "В тренде", zh: "热门", hi: "ट्रेंडिंग", fa: "داغ‌ترین‌ها" } },
@@ -975,7 +1080,7 @@
     const DEFAULT_PREFS = { lang: "en", theme: "dark", accent: "#22c55e", unmuteByDefault: false };
 
     /* ============================================================
-     *  STATE
+     * STATE
      * ============================================================ */
     let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS, true);
     let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, [], false));
@@ -991,7 +1096,6 @@
     const activeObservers = new Set();
     let feedAbortController = null;
 
-    // Live Studio state
     let liveStream = null;
     let isLiveActive = false;
     let liveFacingMode = "user";
@@ -1001,7 +1105,7 @@
     let liveParticipants = [{ id: "host", name: "Host", isHost: true, muted: false }];
 
     /* ============================================================
-     *  UTILITIES
+     * UTILITIES
      * ============================================================ */
     function loadJson(key, fallback, isObject) {
       try {
@@ -1021,9 +1125,7 @@
       try {
         localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
         localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
-      } catch {
-        // Quota exceeded — ignore
-      }
+      } catch {}
     }
 
     function t(key) {
@@ -1070,7 +1172,7 @@
     }
 
     /* ============================================================
-     *  PREFERENCES / I18N APPLY
+     * PREFERENCES
      * ============================================================ */
     function applyPreferences() {
       document.documentElement.lang = prefs.lang;
@@ -1078,10 +1180,7 @@
       document.title = t("appTitle");
       document.body.dataset.theme = prefs.theme;
       document.documentElement.style.setProperty("--accent", prefs.accent);
-      document.documentElement.style.setProperty(
-        "--accent-ink",
-        prefs.theme === "light" ? "#ffffff" : "#000000"
-      );
+      document.documentElement.style.setProperty("--accent-ink", prefs.theme === "light" ? "#ffffff" : "#000000");
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         el.textContent = t(el.dataset.i18n);
@@ -1150,7 +1249,7 @@
     }
 
     /* ============================================================
-     *  AUTH / SESSION
+     * AUTH
      * ============================================================ */
     async function refreshSessionBadge() {
       const badge = document.getElementById("sessionStatus");
@@ -1159,9 +1258,7 @@
       try {
         const { data } = await db.auth.getUser();
         user = data?.user || null;
-      } catch {
-        user = null;
-      }
+      } catch {}
       currentUser = user;
       if (!badge || !signOutBtn) return;
       if (currentUser) {
@@ -1198,9 +1295,8 @@
         return;
       }
       const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        showToast(translateAuthError(error.message), "error");
-      } else {
+      if (error) showToast(translateAuthError(error.message), "error");
+      else {
         await refreshSessionBadge();
         showToast("signedIn");
         closeModal("authModal");
@@ -1219,9 +1315,8 @@
         return;
       }
       const { error } = await db.auth.signUp({ email, password });
-      if (error) {
-        showToast(translateAuthError(error.message), "error");
-      } else {
+      if (error) showToast(translateAuthError(error.message), "error");
+      else {
         await refreshSessionBadge();
         showToast("accountCreated");
       }
@@ -1248,7 +1343,7 @@
     }
 
     /* ============================================================
-     *  SETTINGS
+     * SETTINGS
      * ============================================================ */
     function openSettingsModal() {
       document.getElementById("langSelect").value = prefs.lang;
@@ -1300,7 +1395,7 @@
     }
 
     /* ============================================================
-     *  FEED LOADING
+     * FEED LOADING
      * ============================================================ */
     async function loadFeed(category) {
       if (feedAbortController) feedAbortController.abort();
@@ -1385,13 +1480,13 @@
         <video src="${escapeHtml(video.video_url || "")}" playsinline loop ${sessionMuted ? "muted" : ""} preload="metadata"></video>
         <button class="mute-btn" type="button" aria-label="Toggle sound">${sessionMuted ? "🔇" : "🔊"}</button>
         <div class="overlay">
-          <button type="button" class="action like-btn ${isLiked ? "active" : ""}" data-video-id="${safeId}" data-action="like">
+          <button type="button" class="action like-btn ${isLiked ? "active" : ""}" onclick="toggleLike('${safeId}', this)">
             <span class="icon">❤️</span><span class="like-count">${Number(video.likes_count || 0)}</span>
           </button>
-          <button type="button" class="action comment-btn" data-video-id="${safeId}" data-action="comment">
+          <button type="button" class="action comment-btn" onclick="openCommentsModal('${safeId}')">
             <span class="icon">💬</span><span class="comment-count">${Number(video.comments_count || (localComments[idStr]?.length || 0))}</span>
           </button>
-          <button type="button" class="action save-btn ${isSaved ? "active" : ""}" data-video-id="${safeId}" data-action="save">
+          <button type="button" class="action save-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${safeId}', this)">
             <span class="icon">🔖</span><span class="save-label">${isSaved ? t("saved") : t("save")}</span>
           </button>
         </div>
@@ -1435,7 +1530,7 @@
     }
 
     /* ============================================================
-     *  LIKE / SAVE / COMMENTS
+     * LIKE / SAVE / COMMENTS
      * ============================================================ */
     async function toggleLike(videoId, btn) {
       if (!currentUser) {
@@ -1532,7 +1627,7 @@
           const safeRowId = escapeHtml(String(row.id));
           return `<div class="comment-item">
             <span>${escapeHtml(row.content)}</span>
-            ${canDelete ? `<button type="button" class="comment-del-btn" data-action="delete-comment" data-comment-id="${safeRowId}">${t("delete")}</button>` : ""}
+            ${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${safeRowId}')">${t("delete")}</button>` : ""}
           </div>`;
         }).join("");
         return;
@@ -1607,7 +1702,7 @@
     }
 
     /* ============================================================
-     *  LIVE STUDIO
+     * LIVE STUDIO
      * ============================================================ */
     async function openLiveModal() {
       await refreshSessionBadge();
@@ -1663,12 +1758,8 @@
       if (id === "host") return;
       const removed = liveParticipants.find((p) => p.id === id);
       liveParticipants = liveParticipants.filter((p) => p.id !== id);
-      if (removed?.isHost && liveParticipants[0]) {
-        liveParticipants[0].isHost = true;
-      }
-      if (!liveParticipants.some((p) => p.isHost) && liveParticipants[0]) {
-        liveParticipants[0].isHost = true;
-      }
+      if (removed?.isHost && liveParticipants[0]) liveParticipants[0].isHost = true;
+      if (!liveParticipants.some((p) => p.isHost) && liveParticipants[0]) liveParticipants[0].isHost = true;
       renderLiveStage();
     }
 
@@ -1704,9 +1795,9 @@
           <div class="participant-row">
             <span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
             <div class="participant-actions">
-              ${!p.isHost ? `<button type="button" class="secondary-btn" data-action="promote-host" data-participant-id="${safePid}">${t("makeHost")}</button>` : ""}
-              <button type="button" class="secondary-btn" data-action="toggle-guest-mute" data-participant-id="${safePid}">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
-              ${p.id !== "host" ? `<button type="button" class="danger-btn" data-action="remove-guest" data-participant-id="${safePid}">${t("removeGuest")}</button>` : ""}
+              ${!p.isHost ? `<button type="button" class="secondary-btn" onclick="promoteGuestToHost('${safePid}')">${t("makeHost")}</button>` : ""}
+              <button type="button" class="secondary-btn" onclick="toggleGuestMute('${safePid}')">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
+              ${p.id !== "host" ? `<button type="button" class="danger-btn" onclick="removeGuest('${safePid}')">${t("removeGuest")}</button>` : ""}
             </div>
           </div>
         `;
@@ -1820,7 +1911,7 @@
     }
 
     /* ============================================================
-     *  UPLOAD
+     * UPLOAD
      * ============================================================ */
     async function openUploadModal(kind = "short") {
       currentUploadKind = kind;
@@ -1929,65 +2020,8 @@
     }
 
     /* ============================================================
-     *  EVENT DELEGATION
+     * MODAL BACKDROP CLOSE
      * ============================================================ */
-    document.addEventListener("click", (e) => {
-      const target = e.target.closest("[data-action]");
-      if (!target) return;
-      const action = target.dataset.action;
-
-      switch (action) {
-        case "open-live": openLiveModal(); break;
-        case "upload-long": openUploadModal("long"); break;
-        case "upload-short": openUploadModal("short"); break;
-        case "open-auth": openAuthModal(); break;
-        case "open-settings": openSettingsModal(); break;
-        case "sign-in": signIn(); break;
-        case "sign-up": signUp(); break;
-        case "sign-out": signOut(); break;
-        case "reset-password": resetPassword(); break;
-        case "close-modal":
-          if (target.dataset.modal) closeModal(target.dataset.modal);
-          break;
-        case "upload": uploadVideo(); break;
-        case "submit-comment": submitComment(); break;
-        case "save-settings": saveSettings(); break;
-        case "like":
-          if (target.dataset.videoId) toggleLike(target.dataset.videoId, target);
-          break;
-        case "comment":
-          if (target.dataset.videoId) openCommentsModal(target.dataset.videoId);
-          break;
-        case "save":
-          if (target.dataset.videoId) toggleSave(target.dataset.videoId, target);
-          break;
-        case "delete-comment":
-          if (target.dataset.commentId) deleteComment(target.dataset.commentId);
-          break;
-        case "switch-camera": switchCamera(); break;
-        case "toggle-mic": toggleMic(); break;
-        case "toggle-mirror": toggleMirror(); break;
-        case "toggle-live-fullscreen": toggleLiveFullscreen(); break;
-        case "invite-guest": inviteGuest(); break;
-        case "toggle-live": toggleLiveStream(); break;
-        case "close-live-modal": closeLiveModal(); break;
-        case "promote-host":
-          if (target.dataset.participantId) promoteGuestToHost(target.dataset.participantId);
-          break;
-        case "toggle-guest-mute":
-          if (target.dataset.participantId) toggleGuestMute(target.dataset.participantId);
-          break;
-        case "remove-guest":
-          if (target.dataset.participantId) removeGuest(target.dataset.participantId);
-          break;
-      }
-    });
-
-    document.getElementById("liveLayoutSelect")?.addEventListener("change", (e) => {
-      setLiveLayout(e.target.value);
-    });
-
-    // Close modal when clicking backdrop
     document.querySelectorAll(".modal").forEach((modal) => {
       modal.addEventListener("click", (e) => {
         if (e.target === modal && modal.id !== "liveModal") {
@@ -1997,7 +2031,7 @@
     });
 
     /* ============================================================
-     *  INIT
+     * INIT
      * ============================================================ */
     db.auth.onAuthStateChange(() => {
       refreshSessionBadge();
