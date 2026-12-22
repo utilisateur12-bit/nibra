@@ -25,6 +25,7 @@
       --border: #d1d5db;
       --text: #111827;
       --muted: #4b5563;
+      --accent-ink: #ffffff;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -68,6 +69,7 @@
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.14);
       user-select: none;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .cat.active {
@@ -536,6 +538,7 @@
     .participant-actions {
       display: flex;
       gap: 0.3rem;
+      flex-wrap: wrap;
     }
 
     .participant-actions button {
@@ -575,17 +578,17 @@
     </div>
 
     <div class="bottom-bar">
-      <button type="button" onclick="openLiveModal()">
+      <button type="button" data-action="open-live">
         <span>🔴</span><span data-i18n="live">Live</span>
       </button>
-      <button type="button" onclick="openUploadModal('long')">
+      <button type="button" data-action="upload-long">
         <span>🎬</span><span data-i18n="longVideo">Long Video</span>
       </button>
-      <button type="button" class="big" onclick="openUploadModal('short')">+</button>
-      <button type="button" onclick="openAuthModal()">
+      <button type="button" class="big" data-action="upload-short">+</button>
+      <button type="button" data-action="open-auth">
         <span>👤</span><span data-i18n="account">Account</span>
       </button>
-      <button type="button" onclick="openSettingsModal()">
+      <button type="button" data-action="open-settings">
         <span>⚙️</span><span data-i18n="settings">Settings</span>
       </button>
     </div>
@@ -596,13 +599,13 @@
     <div class="modal-content">
       <h2 data-i18n="authTitle">Sign In / Sign Up</h2>
       <div class="session-badge" id="sessionStatus">Checking session...</div>
-      <input id="emailInput" type="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
-      <input id="passwordInput" type="password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
-      <button type="button" onclick="signIn()" data-i18n="signIn">Sign In</button>
-      <button type="button" onclick="signUp()" data-i18n="signUp">Create Account</button>
-      <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;" data-i18n="signOut">Sign Out</button>
-      <button type="button" class="link-btn" onclick="resetPassword()" data-i18n="forgotPassword">Forgot password?</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('authModal')" data-i18n="close">Close</button>
+      <input id="emailInput" type="email" autocomplete="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
+      <input id="passwordInput" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
+      <button type="button" data-action="sign-in" data-i18n="signIn">Sign In</button>
+      <button type="button" data-action="sign-up" data-i18n="signUp">Create Account</button>
+      <button type="button" class="danger-btn" id="signOutBtn" data-action="sign-out" style="display:none;" data-i18n="signOut">Sign Out</button>
+      <button type="button" class="link-btn" data-action="reset-password" data-i18n="forgotPassword">Forgot password?</button>
+      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="authModal" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -610,12 +613,12 @@
   <div class="modal" id="uploadModal">
     <div class="modal-content">
       <h2 id="uploadModalTitle" data-i18n="uploadTitle">Upload Video</h2>
-      <input id="videoTitle" data-i18n-placeholder="titlePlaceholder" placeholder="Video title" />
-      <textarea id="videoDescription" data-i18n-placeholder="descPlaceholder" placeholder="Video description"></textarea>
-      <select id="videoCategory"></select>
+      <input id="videoTitle" maxlength="120" data-i18n-placeholder="titlePlaceholder" placeholder="Video title" />
+      <textarea id="videoDescription" maxlength="500" rows="3" data-i18n-placeholder="descPlaceholder" placeholder="Video description"></textarea>
+      <select id="videoCategory" aria-label="Category"></select>
       <input id="videoFile" type="file" accept="video/*" />
-      <button type="button" id="uploadSubmitBtn" onclick="uploadVideo()" data-i18n="upload">Upload</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('uploadModal')" data-i18n="close">Close</button>
+      <button type="button" id="uploadSubmitBtn" data-action="upload" data-i18n="upload">Upload</button>
+      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="uploadModal" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -624,9 +627,9 @@
     <div class="modal-content">
       <h2 data-i18n="commentsTitle">Comments</h2>
       <div class="comments-list" id="commentsList"></div>
-      <input id="commentInput" data-i18n-placeholder="commentPlaceholder" placeholder="Write a comment..." />
-      <button type="button" onclick="submitComment()" data-i18n="postComment">Post Comment</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('commentsModal')" data-i18n="close">Close</button>
+      <input id="commentInput" maxlength="500" data-i18n-placeholder="commentPlaceholder" placeholder="Write a comment..." />
+      <button type="button" data-action="submit-comment" data-i18n="postComment">Post Comment</button>
+      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="commentsModal" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -634,11 +637,11 @@
   <div class="modal" id="liveModal">
     <div class="modal-content" id="liveModalCard">
       <h2 data-i18n="liveTitle">Live Studio</h2>
-      <input id="liveTitleInput" data-i18n-placeholder="liveTitlePlaceholder" placeholder="Stream title" />
+      <input id="liveTitleInput" maxlength="120" data-i18n-placeholder="liveTitlePlaceholder" placeholder="Stream title" />
 
       <div class="row">
         <label for="liveLayoutSelect" data-i18n="screenLayout">Screen Layout</label>
-        <select id="liveLayoutSelect" onchange="setLiveLayout(this.value)">
+        <select id="liveLayoutSelect" data-action="set-layout">
           <option value="spotlight" data-i18n="layoutSpotlight">Spotlight (Host Focus)</option>
           <option value="grid" data-i18n="layoutGrid">Split Grid</option>
           <option value="pip" data-i18n="layoutPip">Picture-in-Picture</option>
@@ -654,22 +657,22 @@
       </div>
 
       <div class="live-controls">
-        <button type="button" class="secondary-btn" id="switchCamBtn" onclick="switchCamera()">🔄 Camera</button>
-        <button type="button" class="secondary-btn" id="micToggleBtn" onclick="toggleMic()">🎤 Mic On</button>
-        <button type="button" class="secondary-btn" id="mirrorToggleBtn" onclick="toggleMirror()">🪞 Mirror</button>
-        <button type="button" class="secondary-btn" id="expandLiveBtn" onclick="toggleLiveFullscreen()">⛶ Fullscreen</button>
+        <button type="button" class="secondary-btn" id="switchCamBtn" data-action="switch-camera">🔄 Camera</button>
+        <button type="button" class="secondary-btn" id="micToggleBtn" data-action="toggle-mic">🎤 Mic On</button>
+        <button type="button" class="secondary-btn" id="mirrorToggleBtn" data-action="toggle-mirror">🪞 Mirror</button>
+        <button type="button" class="secondary-btn" id="expandLiveBtn" data-action="toggle-live-fullscreen">⛶ Fullscreen</button>
       </div>
 
       <div class="invite-box">
-        <input id="guestNameInput" data-i18n-placeholder="guestPlaceholder" placeholder="Invite user (name or email)" />
-        <button type="button" onclick="inviteGuest()" data-i18n="invite">Invite</button>
+        <input id="guestNameInput" maxlength="60" data-i18n-placeholder="guestPlaceholder" placeholder="Invite user (name or email)" />
+        <button type="button" data-action="invite-guest" data-i18n="invite">Invite</button>
       </div>
 
       <div class="participants-list" id="participantsList"></div>
 
       <div class="session-badge" id="liveStatus" data-i18n="liveOffline">Status: Offline</div>
-      <button type="button" id="liveToggleBtn" onclick="toggleLiveStream()" data-i18n="startLive">Start Live</button>
-      <button type="button" class="secondary-btn" onclick="closeLiveModal()" data-i18n="close">Close</button>
+      <button type="button" id="liveToggleBtn" data-action="toggle-live" data-i18n="startLive">Start Live</button>
+      <button type="button" class="secondary-btn" data-action="close-live-modal" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -717,25 +720,37 @@
         <input id="soundDefaultCheckbox" type="checkbox" style="width:auto;" />
       </div>
 
-      <button type="button" onclick="saveSettings()" data-i18n="saveSettings">Save Settings</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('settingsModal')" data-i18n="close">Close</button>
+      <button type="button" data-action="save-settings" data-i18n="saveSettings">Save Settings</button>
+      <button type="button" class="secondary-btn" data-action="close-modal" data-modal="settingsModal" data-i18n="close">Close</button>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    "use strict";
+
+    /* ============================================================
+     *  CONSTANTS
+     * ============================================================ */
     const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
     const PREFS_STORAGE_KEY = "nibra_preferences_v2";
     const SAVED_STORAGE_KEY = "nibra_saved_videos_v2";
     const LIKED_STORAGE_KEY = "nibra_liked_videos_v2";
     const COMMENTS_STORAGE_KEY = "nibra_comments_v2";
-
+    const MAX_UPLOAD_MB = 200;
+    const MAX_LOCAL_COMMENTS = 100;
+    const MAX_LOCAL_VIDEO_IDS = 500;
     const RTL_LANGS = new Set(["ar", "fa", "ur"]);
+
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const feedEl = document.getElementById("feed");
+    const toastEl = document.getElementById("toast");
 
+    /* ============================================================
+     *  CATEGORIES + I18N
+     * ============================================================ */
     const CATEGORIES = [
       { id: "all", labels: { en: "All", ar: "الكل", fr: "Tout", es: "Todo", de: "Alle", tr: "Tümü", ru: "Все", zh: "全部", hi: "सभी", fa: "همه" } },
       { id: "trending", labels: { en: "Trending", ar: "الرائج", fr: "Tendances", es: "Tendencias", de: "Trend", tr: "Trendler", ru: "В тренде", zh: "热门", hi: "ट्रेंडिंग", fa: "داغ‌ترین‌ها" } },
@@ -750,6 +765,7 @@
       loading: "Loading videos...",
       empty: "No videos yet.<br>Be the first to upload!",
       emptyTrending: "No trending items yet.<br>Add licensed clips or topic trends to public.trending_items.",
+      loadError: "Failed to load content. Please try again.",
       live: "Live",
       longVideo: "Long Video",
       account: "Account",
@@ -811,7 +827,11 @@
       guestAdded: "Guest added to stage",
       hostChanged: "Host updated",
       guestRequired: "Enter a guest name or email",
-      cameraError: "Camera access denied; preview mode active",
+      guestDuplicate: "Guest already added",
+      cameraUnsupported: "Camera API is not supported in this browser",
+      cameraInsecure: "HTTPS is required for camera access",
+      cameraDenied: "Camera permission denied",
+      micBlocked: "Microphone blocked; video preview active",
       loginRequiredLike: "Sign in to like videos",
       liked: "Liked!",
       unliked: "Like removed",
@@ -826,6 +846,8 @@
       enterEmailFirst: "Enter your email first",
       resetSent: "Reset link sent to your email",
       titleAndFileRequired: "Title and video file are required",
+      invalidFileType: "Please select a valid video file",
+      fileTooLarge: "File exceeds the maximum size (200 MB)",
       uploading: "Uploading video...",
       uploadError: "Upload error: ",
       saveError: "Save error: ",
@@ -846,6 +868,7 @@
         loading: "جارٍ تحميل الفيديوهات...",
         empty: "لا توجد فيديوهات بعد.<br>كن أول من يرفع فيديو!",
         emptyTrending: "لا توجد عناصر رائجة بعد.<br>أضف مقاطع مرخصة ومؤشرات موضوعات في جدول trending_items.",
+        loadError: "فشل تحميل المحتوى. حاول مرة أخرى.",
         live: "بث مباشر",
         longVideo: "فيديو طويل",
         account: "حسابي",
@@ -907,6 +930,36 @@
         guestAdded: "تمت إضافة الضيف للبث",
         hostChanged: "تم تحديث المستضيف",
         guestRequired: "أدخل اسم المستخدم أو بريده",
+        guestDuplicate: "الضيف مضاف مسبقاً",
+        cameraUnsupported: "واجهة الكاميرا غير مدعومة في هذا المتصفح",
+        cameraInsecure: "يتطلب HTTPS للوصول إلى الكاميرا",
+        cameraDenied: "تم رفض إذن الكاميرا",
+        micBlocked: "الميكروفون محجوب؛ معاينة الفيديو فقط",
+        loginRequiredLike: "سجّل الدخول للإعجاب بالفيديوهات",
+        liked: "أعجبك!",
+        unliked: "تم إلغاء الإعجاب",
+        savedToast: "تم الحفظ في الإشارات المرجعية",
+        unsavedToast: "تمت الإزالة من الإشارات المرجعية",
+        loginRequiredUpload: "سجّل الدخول أولاً لرفع فيديو",
+        missingCredentials: "أدخل البريد وكلمة المرور",
+        shortPassword: "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+        signedIn: "تم تسجيل الدخول",
+        signedOut: "تم تسجيل الخروج",
+        accountCreated: "تم إنشاء الحساب! يمكنك تسجيل الدخول الآن",
+        enterEmailFirst: "أدخل بريدك أولاً",
+        resetSent: "تم إرسال رابط إعادة التعيين إلى بريدك",
+        titleAndFileRequired: "العنوان وملف الفيديو مطلوبان",
+        invalidFileType: "اختر ملف فيديو صالحاً",
+        fileTooLarge: "الملف يتجاوز الحجم الأقصى (200 ميجابايت)",
+        uploading: "جارٍ رفع الفيديو...",
+        uploadError: "خطأ في الرفع: ",
+        saveError: "خطأ في الحفظ: ",
+        uploadSuccess: "تم رفع الفيديو بنجاح!",
+        settingsSaved: "تم حفظ الإعدادات",
+        invalidCredentials: "بيانات الدخول غير صحيحة",
+        emailExists: "البريد مسجّل مسبقاً",
+        invalidEmail: "بريد إلكتروني غير صالح",
+        emailNotConfirmed: "يرجى تأكيد بريدك الإلكتروني",
         scoreLabel: "النقاط"
       },
       fr: { ...BASE_EN, liveTitle: "Studio Direct", screenLayout: "Disposition", invite: "Inviter" },
@@ -921,10 +974,13 @@
 
     const DEFAULT_PREFS = { lang: "en", theme: "dark", accent: "#22c55e", unmuteByDefault: false };
 
-    let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS);
-    let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, []));
-    let likedIds = new Set(loadJson(LIKED_STORAGE_KEY, []));
-    let localComments = loadJson(COMMENTS_STORAGE_KEY, {});
+    /* ============================================================
+     *  STATE
+     * ============================================================ */
+    let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS, true);
+    let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, [], false));
+    let likedIds = new Set(loadJson(LIKED_STORAGE_KEY, [], false));
+    let localComments = loadJson(COMMENTS_STORAGE_KEY, {}, true);
     let currentCategory = "all";
     let currentUploadKind = "short";
     let activeCommentVideoId = null;
@@ -932,50 +988,112 @@
     let sessionMuted = !prefs.unmuteByDefault;
     let isUploading = false;
 
+    const activeObservers = new Set();
+    let feedAbortController = null;
+
     // Live Studio state
     let liveStream = null;
     let isLiveActive = false;
     let liveFacingMode = "user";
     let liveMicMuted = false;
     let liveLayout = "spotlight";
-    let liveParticipants = [
-      { id: "host", name: "Host", isHost: true, muted: false }
-    ];
+    let liveMirrored = true;
+    let liveParticipants = [{ id: "host", name: "Host", isHost: true, muted: false }];
 
-    function loadJson(key, fallback) {
+    /* ============================================================
+     *  UTILITIES
+     * ============================================================ */
+    function loadJson(key, fallback, isObject) {
       try {
         const parsed = JSON.parse(localStorage.getItem(key) || "null");
-        if (parsed === null) return Array.isArray(fallback) ? [] : { ...fallback };
-        return Array.isArray(fallback) ? parsed : { ...fallback, ...parsed };
+        if (parsed === null) return isObject ? { ...fallback } : (Array.isArray(fallback) ? [] : fallback);
+        if (isObject) {
+          if (typeof parsed !== "object" || Array.isArray(parsed)) return { ...fallback };
+          return { ...fallback, ...parsed };
+        }
+        return Array.isArray(parsed) ? parsed : (Array.isArray(fallback) ? [] : fallback);
       } catch {
-        return Array.isArray(fallback) ? [] : { ...fallback };
+        return isObject ? { ...fallback } : (Array.isArray(fallback) ? [] : fallback);
       }
     }
 
     function persistSets() {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds]));
-      localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds]));
+      try {
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
+        localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
+      } catch {
+        // Quota exceeded — ignore
+      }
     }
 
-    function t(key) { return (I18N[prefs.lang] && I18N[prefs.lang][key]) || BASE_EN[key] || key; }
+    function t(key) {
+      const dict = I18N[prefs.lang];
+      if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+      if (Object.prototype.hasOwnProperty.call(BASE_EN, key)) return BASE_EN[key];
+      return key;
+    }
 
     function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
+    function cleanupObservers() {
+      activeObservers.forEach((obs) => {
+        try { obs.disconnect(); } catch {}
+      });
+      activeObservers.clear();
+    }
+
+    function showToast(keyOrMessage, type = "success") {
+      const dict = I18N[prefs.lang] || BASE_EN;
+      const isKey = Object.prototype.hasOwnProperty.call(dict, keyOrMessage)
+        || Object.prototype.hasOwnProperty.call(BASE_EN, keyOrMessage);
+      toastEl.textContent = isKey ? t(keyOrMessage) : String(keyOrMessage);
+      toastEl.className = "toast show " + type;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { toastEl.className = "toast"; }, 3000);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("show");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("show");
+    }
+
+    /* ============================================================
+     *  PREFERENCES / I18N APPLY
+     * ============================================================ */
     function applyPreferences() {
       document.documentElement.lang = prefs.lang;
       document.documentElement.dir = RTL_LANGS.has(prefs.lang) ? "rtl" : "ltr";
       document.title = t("appTitle");
       document.body.dataset.theme = prefs.theme;
       document.documentElement.style.setProperty("--accent", prefs.accent);
-      document.documentElement.style.setProperty("--accent-ink", "#000000");
+      document.documentElement.style.setProperty(
+        "--accent-ink",
+        prefs.theme === "light" ? "#ffffff" : "#000000"
+      );
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
 
       const uploadTitleEl = document.getElementById("uploadModalTitle");
-      if (uploadTitleEl) uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
+      if (uploadTitleEl) {
+        uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
+      }
 
       const uploadBtn = document.getElementById("uploadSubmitBtn");
       if (uploadBtn) uploadBtn.textContent = isUploading ? t("uploadingBtn") : t("upload");
@@ -994,40 +1112,57 @@
 
     function renderCategories() {
       const bar = document.getElementById("categoryBar");
+      if (!bar) return;
       bar.innerHTML = "";
+      const fragment = document.createDocumentFragment();
       CATEGORIES.forEach((cat) => {
         const div = document.createElement("div");
         div.className = "cat" + (cat.id === currentCategory ? " active" : "");
         div.textContent = cat.labels[prefs.lang] || cat.labels.en;
-        div.addEventListener("click", () => { currentCategory = cat.id; renderCategories(); loadFeed(currentCategory); });
-        bar.appendChild(div);
+        div.setAttribute("role", "button");
+        div.setAttribute("tabindex", "0");
+        div.addEventListener("click", () => {
+          if (currentCategory === cat.id) return;
+          currentCategory = cat.id;
+          renderCategories();
+          loadFeed(currentCategory);
+        });
+        div.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            div.click();
+          }
+        });
+        fragment.appendChild(div);
       });
+      bar.appendChild(fragment);
     }
 
     function renderUploadCategoryOptions() {
       const select = document.getElementById("videoCategory");
+      if (!select) return;
       const prev = select.value || "languages";
-      select.innerHTML = CATEGORIES.filter((c) => c.id !== "all" && c.id !== "trending")
-        .map((c) => `<option value="${c.id}">${c.labels[prefs.lang] || c.labels.en}</option>`).join("");
-      select.value = prev;
+      select.innerHTML = CATEGORIES
+        .filter((c) => c.id !== "all" && c.id !== "trending")
+        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.labels[prefs.lang] || c.labels.en)}</option>`)
+        .join("");
+      if ([...select.options].some((o) => o.value === prev)) select.value = prev;
     }
 
-    function showToast(keyOrMessage, type = "success") {
-      const toast = document.getElementById("toast");
-      toast.textContent = Object.prototype.hasOwnProperty.call(BASE_EN, keyOrMessage) ? t(keyOrMessage) : keyOrMessage;
-      toast.className = "toast show " + type;
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => { toast.className = "toast"; }, 3000);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("show"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-
+    /* ============================================================
+     *  AUTH / SESSION
+     * ============================================================ */
     async function refreshSessionBadge() {
       const badge = document.getElementById("sessionStatus");
       const signOutBtn = document.getElementById("signOutBtn");
-      const { data: { user } } = await db.auth.getUser();
-      currentUser = user || null;
+      let user = null;
+      try {
+        const { data } = await db.auth.getUser();
+        user = data?.user || null;
+      } catch {
+        user = null;
+      }
+      currentUser = user;
       if (!badge || !signOutBtn) return;
       if (currentUser) {
         badge.textContent = t("signedInAs") + (currentUser.email || currentUser.id);
@@ -1040,8 +1175,81 @@
       }
     }
 
-    async function openAuthModal() { await refreshSessionBadge(); openModal("authModal"); }
+    async function openAuthModal() {
+      await refreshSessionBadge();
+      openModal("authModal");
+    }
 
+    function translateAuthError(msg) {
+      const m = String(msg || "");
+      if (m.includes("Invalid login credentials")) return t("invalidCredentials");
+      if (m.includes("User already registered")) return t("emailExists");
+      if (m.includes("Password should be at least")) return t("shortPassword");
+      if (m.includes("Unable to validate email")) return t("invalidEmail");
+      if (m.includes("Email not confirmed")) return t("emailNotConfirmed");
+      return m;
+    }
+
+    async function signIn() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) {
+        showToast("missingCredentials", "error");
+        return;
+      }
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        showToast(translateAuthError(error.message), "error");
+      } else {
+        await refreshSessionBadge();
+        showToast("signedIn");
+        closeModal("authModal");
+      }
+    }
+
+    async function signUp() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) {
+        showToast("missingCredentials", "error");
+        return;
+      }
+      if (password.length < 6) {
+        showToast("shortPassword", "error");
+        return;
+      }
+      const { error } = await db.auth.signUp({ email, password });
+      if (error) {
+        showToast(translateAuthError(error.message), "error");
+      } else {
+        await refreshSessionBadge();
+        showToast("accountCreated");
+      }
+    }
+
+    async function signOut() {
+      const { error } = await db.auth.signOut();
+      if (error) showToast(error.message, "error");
+      else {
+        await refreshSessionBadge();
+        showToast("signedOut");
+      }
+    }
+
+    async function resetPassword() {
+      const email = document.getElementById("emailInput").value.trim();
+      if (!email) {
+        showToast("enterEmailFirst", "error");
+        return;
+      }
+      const { error } = await db.auth.resetPasswordForEmail(email);
+      if (error) showToast(translateAuthError(error.message), "error");
+      else showToast("resetSent");
+    }
+
+    /* ============================================================
+     *  SETTINGS
+     * ============================================================ */
     function openSettingsModal() {
       document.getElementById("langSelect").value = prefs.lang;
       document.getElementById("themeSelect").value = prefs.theme;
@@ -1058,7 +1266,9 @@
         unmuteByDefault: document.getElementById("soundDefaultCheckbox").checked
       };
       sessionMuted = !prefs.unmuteByDefault;
-      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+      try {
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+      } catch {}
       applyPreferences();
       syncFeedMuteState();
       closeModal("settingsModal");
@@ -1089,15 +1299,28 @@
       });
     }
 
+    /* ============================================================
+     *  FEED LOADING
+     * ============================================================ */
     async function loadFeed(category) {
-      if (category === "trending") await loadTrending();
-      else await loadVideos(category);
+      if (feedAbortController) feedAbortController.abort();
+      feedAbortController = new AbortController();
+      const signal = feedAbortController.signal;
+      if (category === "trending") await loadTrending(signal);
+      else await loadVideos(category, signal);
     }
 
-    async function loadTrending() {
+    async function loadTrending(signal) {
+      cleanupObservers();
       feedEl.classList.add("trending-mode");
-      feedEl.innerHTML = `<div class="empty">${t("loading")}</div>`;
-      const { data, error } = await db.from("trending_items").select("*").eq("is_active", true).order("trend_score", { ascending: false }).limit(30);
+      feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loading"))}</div>`;
+      const { data, error } = await db
+        .from("trending_items")
+        .select("*")
+        .eq("is_active", true)
+        .order("trend_score", { ascending: false })
+        .limit(30);
+      if (signal?.aborted) return;
       if (error || !data || data.length === 0) {
         feedEl.innerHTML = `<div class="empty">${t("emptyTrending")}</div>`;
         return;
@@ -1110,154 +1333,308 @@
         card.innerHTML = `
           <div class="trending-meta">
             <span class="trend-badge">#${escapeHtml(item.topic_tag || "trend")}</span>
-            <span>${t("scoreLabel")}: ${Number(item.trend_score || 0)}</span>
+            <span>${escapeHtml(t("scoreLabel"))}: ${Number(item.trend_score || 0)}</span>
           </div>
           <h3>${escapeHtml(item.title || "")}</h3>
-          <div class="trending-meta"><span>${escapeHtml(item.source_name || "")}</span><span>${escapeHtml(item.license_note || "")}</span></div>
+          <div class="trending-meta">
+            <span>${escapeHtml(item.source_name || "")}</span>
+            <span>${escapeHtml(item.license_note || "")}</span>
+          </div>
           ${item.video_url ? `<video src="${escapeHtml(item.video_url)}" controls preload="metadata" playsinline></video>` : ""}
         `;
         grid.appendChild(card);
       });
+      if (signal?.aborted) return;
       feedEl.innerHTML = "";
       feedEl.appendChild(grid);
     }
 
-    async function loadVideos(category) {
+    async function loadVideos(category, signal) {
+      cleanupObservers();
       feedEl.classList.remove("trending-mode");
-      feedEl.innerHTML = `<div class="empty">${t("loading")}</div>`;
+      feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loading"))}</div>`;
       let query = db.from("videos").select("*").order("created_at", { ascending: false });
       if (category !== "all") query = query.eq("category", category);
       const { data, error } = await query;
-      if (error) { feedEl.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; return; }
-      if (!data || data.length === 0) { feedEl.innerHTML = `<div class="empty">${t("empty")}</div>`; return; }
+      if (signal?.aborted) return;
+      if (error) {
+        feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loadError"))}</div>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        feedEl.innerHTML = `<div class="empty">${t("empty")}</div>`;
+        return;
+      }
       feedEl.innerHTML = "";
-      data.forEach((video) => feedEl.appendChild(createVideoCard(video)));
+      const fragment = document.createDocumentFragment();
+      data.forEach((video) => fragment.appendChild(createVideoCard(video)));
+      feedEl.appendChild(fragment);
       updateFeedLabels();
     }
 
     function createVideoCard(video) {
       const card = document.createElement("div");
       card.className = "video-card";
-      card.dataset.videoId = String(video.id);
-      const isLiked = likedIds.has(String(video.id));
-      const isSaved = savedIds.has(String(video.id));
+      const idStr = String(video.id);
+      card.dataset.videoId = idStr;
+      const isLiked = likedIds.has(idStr);
+      const isSaved = savedIds.has(idStr);
+      const safeId = escapeHtml(idStr);
+
       card.innerHTML = `
-        <video src="${escapeHtml(video.video_url)}" playsinline loop ${sessionMuted ? "muted" : ""}></video>
+        <video src="${escapeHtml(video.video_url || "")}" playsinline loop ${sessionMuted ? "muted" : ""} preload="metadata"></video>
         <button class="mute-btn" type="button" aria-label="Toggle sound">${sessionMuted ? "🔇" : "🔊"}</button>
         <div class="overlay">
-          <button type="button" class="action like-btn ${isLiked ? "active" : ""}" onclick="toggleLike('${video.id}', this)">
+          <button type="button" class="action like-btn ${isLiked ? "active" : ""}" data-video-id="${safeId}" data-action="like">
             <span class="icon">❤️</span><span class="like-count">${Number(video.likes_count || 0)}</span>
           </button>
-          <button type="button" class="action comment-btn" onclick="openCommentsModal('${video.id}')">
-            <span class="icon">💬</span><span class="comment-count">${Number(video.comments_count || (localComments[video.id]?.length || 0))}</span>
+          <button type="button" class="action comment-btn" data-video-id="${safeId}" data-action="comment">
+            <span class="icon">💬</span><span class="comment-count">${Number(video.comments_count || (localComments[idStr]?.length || 0))}</span>
           </button>
-          <button type="button" class="action save-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${video.id}', this)">
+          <button type="button" class="action save-btn ${isSaved ? "active" : ""}" data-video-id="${safeId}" data-action="save">
             <span class="icon">🔖</span><span class="save-label">${isSaved ? t("saved") : t("save")}</span>
           </button>
         </div>
-        <div class="info"><h3>${escapeHtml(video.title || "")}</h3><p>${escapeHtml(video.description || "")}</p></div>
+        <div class="info">
+          <h3>${escapeHtml(video.title || "")}</h3>
+          <p>${escapeHtml(video.description || "")}</p>
+        </div>
       `;
+
       const vid = card.querySelector("video");
       const muteBtn = card.querySelector(".mute-btn");
-      muteBtn.addEventListener("click", (e) => { e.stopPropagation(); sessionMuted = !sessionMuted; syncFeedMuteState(); if (!sessionMuted) vid.play().catch(() => {}); });
-      vid.addEventListener("click", () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); });
+
+      muteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        sessionMuted = !sessionMuted;
+        syncFeedMuteState();
+        if (!sessionMuted) vid.play().catch(() => {});
+      });
+
+      vid.addEventListener("click", () => {
+        if (vid.paused) vid.play().catch(() => {});
+        else vid.pause();
+      });
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) { vid.muted = sessionMuted; vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); }
-          else vid.pause();
+          if (entry.isIntersecting) {
+            vid.muted = sessionMuted;
+            vid.play().catch(() => {
+              vid.muted = true;
+              vid.play().catch(() => {});
+            });
+          } else {
+            vid.pause();
+          }
         });
       }, { threshold: 0.6 });
       observer.observe(card);
+      activeObservers.add(observer);
       return card;
     }
 
+    /* ============================================================
+     *  LIKE / SAVE / COMMENTS
+     * ============================================================ */
     async function toggleLike(videoId, btn) {
-      const { data: { user } } = await db.auth.getUser();
-      if (!user) { showToast("loginRequiredLike", "error"); return; }
+      if (!currentUser) {
+        try {
+          const { data } = await db.auth.getUser();
+          currentUser = data?.user || null;
+        } catch {}
+      }
+      if (!currentUser) {
+        showToast("loginRequiredLike", "error");
+        return;
+      }
       const idStr = String(videoId);
       const countEl = btn.querySelector(".like-count");
       const count = Number(countEl.textContent || 0);
+
       if (likedIds.has(idStr)) {
-        const { error } = await db.from("likes").delete().eq("user_id", user.id).eq("video_id", videoId);
-        if (error) { showToast(error.message, "error"); return; }
-        likedIds.delete(idStr); btn.classList.remove("active"); countEl.textContent = Math.max(0, count - 1);
-        persistSets(); showToast("unliked"); return;
+        const { error } = await db
+          .from("likes")
+          .delete()
+          .eq("user_id", currentUser.id)
+          .eq("video_id", videoId);
+        if (error) {
+          showToast(error.message, "error");
+          return;
+        }
+        likedIds.delete(idStr);
+        btn.classList.remove("active");
+        countEl.textContent = Math.max(0, count - 1);
+        persistSets();
+        showToast("unliked");
+        return;
       }
-      const { error } = await db.from("likes").insert({ user_id: user.id, video_id: videoId });
-      if (error && !String(error.message).toLowerCase().includes("duplicate")) { showToast(error.message, "error"); return; }
-      likedIds.add(idStr); btn.classList.add("active"); countEl.textContent = count + 1;
-      persistSets(); showToast("liked");
+
+      const { error } = await db
+        .from("likes")
+        .insert({ user_id: currentUser.id, video_id: videoId });
+      if (error && !String(error.message).toLowerCase().includes("duplicate")) {
+        showToast(error.message, "error");
+        return;
+      }
+      likedIds.add(idStr);
+      btn.classList.add("active");
+      countEl.textContent = count + 1;
+      persistSets();
+      showToast("liked");
     }
 
     function toggleSave(videoId, btn) {
       const idStr = String(videoId);
       const labelEl = btn.querySelector(".save-label");
-      if (savedIds.has(idStr)) { savedIds.delete(idStr); btn.classList.remove("active"); labelEl.textContent = t("save"); showToast("unsavedToast"); }
-      else { savedIds.add(idStr); btn.classList.add("active"); labelEl.textContent = t("saved"); showToast("savedToast"); }
+      if (savedIds.has(idStr)) {
+        savedIds.delete(idStr);
+        btn.classList.remove("active");
+        if (labelEl) labelEl.textContent = t("save");
+        showToast("unsavedToast");
+      } else {
+        savedIds.add(idStr);
+        btn.classList.add("active");
+        if (labelEl) labelEl.textContent = t("saved");
+        showToast("savedToast");
+      }
       persistSets();
     }
 
-    async function openCommentsModal(videoId) { activeCommentVideoId = String(videoId); document.getElementById("commentInput").value = ""; openModal("commentsModal"); await renderComments(); }
+    async function openCommentsModal(videoId) {
+      activeCommentVideoId = String(videoId);
+      const input = document.getElementById("commentInput");
+      if (input) input.value = "";
+      openModal("commentsModal");
+      await renderComments();
+    }
 
     async function renderComments() {
+      if (!activeCommentVideoId) return;
       const list = document.getElementById("commentsList");
-      list.innerHTML = `<div class="comment-item"><span>${t("loading")}</span></div>`;
-      const { data, error } = await db.from("comments").select("id, user_id, content, created_at").eq("video_id", activeCommentVideoId).order("created_at", { ascending: false }).limit(40);
+      if (!list) return;
+      list.innerHTML = `<div class="comment-item"><span>${escapeHtml(t("loading"))}</span></div>`;
+
+      const { data, error } = await db
+        .from("comments")
+        .select("id, user_id, content, created_at")
+        .eq("video_id", activeCommentVideoId)
+        .order("created_at", { ascending: false })
+        .limit(40);
+
       if (!error && Array.isArray(data)) {
-        if (data.length === 0) { list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`; return; }
+        if (data.length === 0) {
+          list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`;
+          return;
+        }
         list.innerHTML = data.map((row) => {
           const canDelete = currentUser && row.user_id === currentUser.id;
-          return `<div class="comment-item"><span>${escapeHtml(row.content)}</span>${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${row.id}')">${t("delete")}</button>` : ""}</div>`;
+          const safeRowId = escapeHtml(String(row.id));
+          return `<div class="comment-item">
+            <span>${escapeHtml(row.content)}</span>
+            ${canDelete ? `<button type="button" class="comment-del-btn" data-action="delete-comment" data-comment-id="${safeRowId}">${t("delete")}</button>` : ""}
+          </div>`;
         }).join("");
         return;
       }
+
       const fallbackRows = localComments[activeCommentVideoId] || [];
-      list.innerHTML = fallbackRows.length ? fallbackRows.map((text) => `<div class="comment-item"><span>${escapeHtml(text)}</span></div>`).join("") : `<div class="comment-item"><span>${t("noComments")}</span></div>`;
+      list.innerHTML = fallbackRows.length
+        ? fallbackRows.map((text) => `<div class="comment-item"><span>${escapeHtml(text)}</span></div>`).join("")
+        : `<div class="comment-item"><span>${t("noComments")}</span></div>`;
     }
 
     async function submitComment() {
       const input = document.getElementById("commentInput");
+      if (!input || !activeCommentVideoId) return;
       const content = input.value.trim();
-      if (!content) { showToast("commentRequired", "error"); return; }
-      const { data: { user } } = await db.auth.getUser();
+      if (!content) {
+        showToast("commentRequired", "error");
+        return;
+      }
+
+      let user = currentUser;
+      if (!user) {
+        try {
+          const { data } = await db.auth.getUser();
+          user = data?.user || null;
+          currentUser = user;
+        } catch {}
+      }
+
       if (user) {
-        const { error } = await db.from("comments").insert({ video_id: activeCommentVideoId, user_id: user.id, content });
+        const { error } = await db
+          .from("comments")
+          .insert({ video_id: activeCommentVideoId, user_id: user.id, content });
         if (error) pushLocalComment(activeCommentVideoId, content);
-      } else pushLocalComment(activeCommentVideoId, content);
+      } else {
+        pushLocalComment(activeCommentVideoId, content);
+      }
+
       input.value = "";
-      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
+      const selector = `.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`;
+      const countEl = document.querySelector(selector);
       if (countEl) countEl.textContent = Number(countEl.textContent || 0) + 1;
-      await renderComments(); showToast("commentPosted");
+
+      await renderComments();
+      showToast("commentPosted");
     }
 
     async function deleteComment(commentId) {
       const { error } = await db.from("comments").delete().eq("id", commentId);
-      if (error) { showToast(error.message, "error"); return; }
-      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
-      if (countEl) countEl.textContent = Math.max(0, Number(countEl.textContent || 0) - 1);
-      await renderComments(); showToast("commentDeleted");
+      if (error) {
+        showToast(error.message, "error");
+        return;
+      }
+      if (activeCommentVideoId) {
+        const selector = `.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`;
+        const countEl = document.querySelector(selector);
+        if (countEl) countEl.textContent = Math.max(0, Number(countEl.textContent || 0) - 1);
+      }
+      await renderComments();
+      showToast("commentDeleted");
     }
 
     function pushLocalComment(videoId, content) {
       if (!localComments[videoId]) localComments[videoId] = [];
       localComments[videoId].unshift(content);
-      localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments));
+      if (localComments[videoId].length > MAX_LOCAL_COMMENTS) {
+        localComments[videoId].length = MAX_LOCAL_COMMENTS;
+      }
+      try {
+        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments));
+      } catch {}
     }
 
-    // Live Studio functions
-    async function openLiveModal() { await refreshSessionBadge(); openModal("liveModal"); applyPreferences(); }
+    /* ============================================================
+     *  LIVE STUDIO
+     * ============================================================ */
+    async function openLiveModal() {
+      await refreshSessionBadge();
+      openModal("liveModal");
+      applyPreferences();
+    }
 
     function setLiveLayout(layout) {
+      if (!["spotlight", "grid", "pip"].includes(layout)) return;
       liveLayout = layout;
       renderLiveStage();
     }
 
     function inviteGuest() {
       const input = document.getElementById("guestNameInput");
+      if (!input) return;
       const raw = input.value.trim();
-      if (!raw) { showToast("guestRequired", "error"); return; }
+      if (!raw) {
+        showToast("guestRequired", "error");
+        return;
+      }
+      if (liveParticipants.some((p) => p.name.toLowerCase() === raw.toLowerCase())) {
+        showToast("guestDuplicate", "error");
+        return;
+      }
       liveParticipants.push({
-        id: "guest_" + Date.now(),
+        id: "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
         name: raw,
         isHost: false,
         muted: false
@@ -1268,6 +1645,8 @@
     }
 
     function promoteGuestToHost(id) {
+      const target = liveParticipants.find((p) => p.id === id);
+      if (!target) return;
       liveParticipants = liveParticipants.map((p) => ({ ...p, isHost: p.id === id }));
       renderLiveStage();
       showToast("hostChanged");
@@ -1282,9 +1661,14 @@
 
     function removeGuest(id) {
       if (id === "host") return;
-      const wasHost = liveParticipants.find((p) => p.id === id)?.isHost;
+      const removed = liveParticipants.find((p) => p.id === id);
       liveParticipants = liveParticipants.filter((p) => p.id !== id);
-      if (wasHost && liveParticipants[0]) liveParticipants[0].isHost = true;
+      if (removed?.isHost && liveParticipants[0]) {
+        liveParticipants[0].isHost = true;
+      }
+      if (!liveParticipants.some((p) => p.isHost) && liveParticipants[0]) {
+        liveParticipants[0].isHost = true;
+      }
       renderLiveStage();
     }
 
@@ -1298,12 +1682,14 @@
 
       stage.className = "live-stage layout-" + liveLayout;
       const host = liveParticipants.find((p) => p.isHost) || liveParticipants[0];
+      if (!host) return;
+
       if (hostTag) hostTag.textContent = `👑 ${host.name} (${t("hostBadge")})`;
 
       strip.innerHTML = liveParticipants
         .filter((p) => p.id !== host.id)
         .map((p) => {
-          const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase());
+          const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase() || "?");
           return `
             <div class="live-tile">
               <div class="live-guest-avatar">${initial}</div>
@@ -1312,37 +1698,61 @@
           `;
         }).join("");
 
-      list.innerHTML = liveParticipants.map((p) => `
-        <div class="participant-row">
-          <span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
-          <div class="participant-actions">
-            ${!p.isHost ? `<button type="button" onclick="promoteGuestToHost('${p.id}')">${t("makeHost")}</button>` : ""}
-            <button type="button" class="secondary-btn" onclick="toggleGuestMute('${p.id}')">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
-            ${p.id !== "host" ? `<button type="button" class="danger-btn" onclick="removeGuest('${p.id}')">${t("removeGuest")}</button>` : ""}
+      list.innerHTML = liveParticipants.map((p) => {
+        const safePid = escapeHtml(p.id);
+        return `
+          <div class="participant-row">
+            <span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
+            <div class="participant-actions">
+              ${!p.isHost ? `<button type="button" class="secondary-btn" data-action="promote-host" data-participant-id="${safePid}">${t("makeHost")}</button>` : ""}
+              <button type="button" class="secondary-btn" data-action="toggle-guest-mute" data-participant-id="${safePid}">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
+              ${p.id !== "host" ? `<button type="button" class="danger-btn" data-action="remove-guest" data-participant-id="${safePid}">${t("removeGuest")}</button>` : ""}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function startLiveMedia() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("Camera API is not supported in this browser", "error");
+        showToast("cameraUnsupported", "error");
         return false;
       }
-      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
+      if (liveStream) {
+        liveStream.getTracks().forEach((tr) => tr.stop());
+        liveStream = null;
+      }
       try {
-        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: true });
+        liveStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: liveFacingMode } },
+          audio: true
+        });
       } catch {
         try {
-          liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: false });
-          showToast("Microphone blocked; video preview active", "success");
+          liveStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: liveFacingMode } },
+            audio: false
+          });
+          showToast("micBlocked", "success");
         } catch (err) {
-          showToast(!window.isSecureContext ? "HTTPS is required for camera access" : (err?.message || "Camera permission denied"), "error");
+          if (liveStream) {
+            liveStream.getTracks().forEach((tr) => tr.stop());
+            liveStream = null;
+          }
+          const msg = !window.isSecureContext
+            ? t("cameraInsecure")
+            : (err?.name === "NotAllowedError" ? t("cameraDenied") : (err?.message || t("cameraDenied")));
+          showToast(msg, "error");
           return false;
         }
       }
+
       liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
-      document.getElementById("livePreview").srcObject = liveStream;
+      const preview = document.getElementById("livePreview");
+      if (preview) {
+        preview.srcObject = liveStream;
+        preview.classList.toggle("mirrored", liveMirrored);
+      }
       return true;
     }
 
@@ -1351,24 +1761,33 @@
         const ok = await startLiveMedia();
         if (!ok) return;
         isLiveActive = true;
-      } else stopLiveStream();
+      } else {
+        stopLiveStream();
+      }
       applyPreferences();
     }
 
     async function switchCamera() {
       liveFacingMode = liveFacingMode === "user" ? "environment" : "user";
-      document.getElementById("livePreview")?.classList.toggle("mirrored", liveFacingMode === "user");
+      liveMirrored = liveFacingMode === "user";
+      const preview = document.getElementById("livePreview");
+      if (preview) preview.classList.toggle("mirrored", liveMirrored);
       if (isLiveActive) await startLiveMedia();
     }
 
     function toggleMic() {
       liveMicMuted = !liveMicMuted;
-      if (liveStream) liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
+      if (liveStream) {
+        liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
+      }
       const btn = document.getElementById("micToggleBtn");
       if (btn) btn.textContent = liveMicMuted ? "🔇 Mic Off" : "🎤 Mic On";
     }
 
-    function toggleMirror() { document.getElementById("livePreview")?.classList.toggle("mirrored"); }
+    function toggleMirror() {
+      liveMirrored = !liveMirrored;
+      document.getElementById("livePreview")?.classList.toggle("mirrored", liveMirrored);
+    }
 
     function toggleLiveFullscreen() {
       const card = document.getElementById("liveModalCard");
@@ -1379,102 +1798,211 @@
     }
 
     function stopLiveStream() {
-      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
+      if (liveStream) {
+        liveStream.getTracks().forEach((tr) => tr.stop());
+        liveStream = null;
+      }
       const preview = document.getElementById("livePreview");
-      if (preview) preview.srcObject = null;
+      if (preview) {
+        preview.srcObject = null;
+        try { preview.load(); } catch {}
+      }
       document.getElementById("liveModalCard")?.classList.remove("live-studio-expanded");
       const btn = document.getElementById("expandLiveBtn");
       if (btn) btn.textContent = "⛶ Fullscreen";
       isLiveActive = false;
     }
 
-    function closeLiveModal() { stopLiveStream(); applyPreferences(); closeModal("liveModal"); }
-
-    // Auth & Upload
-    function translateAuthError(msg) {
-      if (msg.includes("Invalid login credentials")) return t("invalidCredentials");
-      if (msg.includes("User already registered")) return t("emailExists");
-      if (msg.includes("Password should be at least")) return t("shortPassword");
-      if (msg.includes("Unable to validate email")) return t("invalidEmail");
-      if (msg.includes("Email not confirmed")) return t("emailNotConfirmed");
-      return msg;
+    function closeLiveModal() {
+      stopLiveStream();
+      applyPreferences();
+      closeModal("liveModal");
     }
 
-    async function signIn() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      if (!email || !password) { showToast("missingCredentials", "error"); return; }
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) showToast(translateAuthError(error.message), "error");
-      else { await refreshSessionBadge(); showToast("signedIn"); closeModal("authModal"); }
-    }
-
-    async function signUp() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      if (!email || !password) { showToast("missingCredentials", "error"); return; }
-      if (password.length < 6) { showToast("shortPassword", "error"); return; }
-      const { error } = await db.auth.signUp({ email, password });
-      if (error) showToast(translateAuthError(error.message), "error");
-      else { await refreshSessionBadge(); showToast("accountCreated"); }
-    }
-
-    async function signOut() {
-      const { error } = await db.auth.signOut();
-      if (error) showToast(error.message, "error");
-      else { await refreshSessionBadge(); showToast("signedOut"); }
-    }
-
-    async function resetPassword() {
-      const email = document.getElementById("emailInput").value.trim();
-      if (!email) { showToast("enterEmailFirst", "error"); return; }
-      const { error } = await db.auth.resetPasswordForEmail(email);
-      if (error) showToast(translateAuthError(error.message), "error");
-      else showToast("resetSent");
-    }
-
+    /* ============================================================
+     *  UPLOAD
+     * ============================================================ */
     async function openUploadModal(kind = "short") {
-      currentUploadKind = kind; applyPreferences();
-      const { data } = await db.auth.getUser();
-      if (!data.user) { showToast("loginRequiredUpload", "error"); await openAuthModal(); }
-      else openModal("uploadModal");
+      currentUploadKind = kind;
+      applyPreferences();
+      let user = currentUser;
+      if (!user) {
+        try {
+          const { data } = await db.auth.getUser();
+          user = data?.user || null;
+          currentUser = user;
+        } catch {}
+      }
+      if (!user) {
+        showToast("loginRequiredUpload", "error");
+        await openAuthModal();
+      } else {
+        openModal("uploadModal");
+      }
     }
 
     async function uploadVideo() {
       if (isUploading) return;
-      const title = document.getElementById("videoTitle").value.trim();
-      const description = document.getElementById("videoDescription").value.trim();
-      const category = document.getElementById("videoCategory").value;
-      const file = document.getElementById("videoFile").files[0];
-      if (!title || !file) { showToast("titleAndFileRequired", "error"); return; }
-      const { data: { user } } = await db.auth.getUser();
-      if (!user) { showToast("loginRequiredUpload", "error"); return; }
+
+      const titleEl = document.getElementById("videoTitle");
+      const descEl = document.getElementById("videoDescription");
+      const catEl = document.getElementById("videoCategory");
+      const fileEl = document.getElementById("videoFile");
+
+      const title = titleEl.value.trim();
+      const description = descEl.value.trim();
+      const category = catEl.value;
+      const file = fileEl.files[0];
+
+      if (!title || !file) {
+        showToast("titleAndFileRequired", "error");
+        return;
+      }
+      if (!file.type || !file.type.startsWith("video/")) {
+        showToast("invalidFileType", "error");
+        return;
+      }
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+        showToast("fileTooLarge", "error");
+        return;
+      }
+
+      let user = currentUser;
+      if (!user) {
+        try {
+          const { data } = await db.auth.getUser();
+          user = data?.user || null;
+          currentUser = user;
+        } catch {}
+      }
+      if (!user) {
+        showToast("loginRequiredUpload", "error");
+        return;
+      }
 
       isUploading = true;
       const uploadBtn = document.getElementById("uploadSubmitBtn");
-      uploadBtn.disabled = true; uploadBtn.textContent = t("uploadingBtn");
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = t("uploadingBtn");
       showToast("uploading");
+
       try {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const prefix = currentUploadKind === "long" ? "long_" : "";
         const fileName = `${Date.now()}_${prefix}${safeName}`;
+
         const { error: uploadError } = await db.storage.from("videos").upload(fileName, file);
-        if (uploadError) { showToast(t("uploadError") + uploadError.message, "error"); return; }
+        if (uploadError) {
+          showToast(t("uploadError") + uploadError.message, "error");
+          return;
+        }
+
         const { data: urlData } = db.storage.from("videos").getPublicUrl(fileName);
-        const { error: dbError } = await db.from("videos").insert({ title, description, category, video_url: urlData.publicUrl, user_id: user.id });
-        if (dbError) { showToast(t("saveError") + dbError.message, "error"); return; }
-        document.getElementById("videoTitle").value = "";
-        document.getElementById("videoDescription").value = "";
-        document.getElementById("videoFile").value = "";
+        if (!urlData || !urlData.publicUrl) {
+          showToast(t("uploadError") + "Failed to get public URL", "error");
+          return;
+        }
+
+        const { error: dbError } = await db.from("videos").insert({
+          title,
+          description,
+          category,
+          video_url: urlData.publicUrl,
+          user_id: user.id
+        });
+        if (dbError) {
+          showToast(t("saveError") + dbError.message, "error");
+          return;
+        }
+
+        titleEl.value = "";
+        descEl.value = "";
+        fileEl.value = "";
         showToast("uploadSuccess");
         closeModal("uploadModal");
         loadFeed(currentCategory === "trending" ? "all" : currentCategory);
       } finally {
-        isUploading = false; uploadBtn.disabled = false; uploadBtn.textContent = t("upload");
+        isUploading = false;
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = t("upload");
       }
     }
 
-    db.auth.onAuthStateChange(() => { refreshSessionBadge(); });
+    /* ============================================================
+     *  EVENT DELEGATION
+     * ============================================================ */
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+
+      switch (action) {
+        case "open-live": openLiveModal(); break;
+        case "upload-long": openUploadModal("long"); break;
+        case "upload-short": openUploadModal("short"); break;
+        case "open-auth": openAuthModal(); break;
+        case "open-settings": openSettingsModal(); break;
+        case "sign-in": signIn(); break;
+        case "sign-up": signUp(); break;
+        case "sign-out": signOut(); break;
+        case "reset-password": resetPassword(); break;
+        case "close-modal":
+          if (target.dataset.modal) closeModal(target.dataset.modal);
+          break;
+        case "upload": uploadVideo(); break;
+        case "submit-comment": submitComment(); break;
+        case "save-settings": saveSettings(); break;
+        case "like":
+          if (target.dataset.videoId) toggleLike(target.dataset.videoId, target);
+          break;
+        case "comment":
+          if (target.dataset.videoId) openCommentsModal(target.dataset.videoId);
+          break;
+        case "save":
+          if (target.dataset.videoId) toggleSave(target.dataset.videoId, target);
+          break;
+        case "delete-comment":
+          if (target.dataset.commentId) deleteComment(target.dataset.commentId);
+          break;
+        case "switch-camera": switchCamera(); break;
+        case "toggle-mic": toggleMic(); break;
+        case "toggle-mirror": toggleMirror(); break;
+        case "toggle-live-fullscreen": toggleLiveFullscreen(); break;
+        case "invite-guest": inviteGuest(); break;
+        case "toggle-live": toggleLiveStream(); break;
+        case "close-live-modal": closeLiveModal(); break;
+        case "promote-host":
+          if (target.dataset.participantId) promoteGuestToHost(target.dataset.participantId);
+          break;
+        case "toggle-guest-mute":
+          if (target.dataset.participantId) toggleGuestMute(target.dataset.participantId);
+          break;
+        case "remove-guest":
+          if (target.dataset.participantId) removeGuest(target.dataset.participantId);
+          break;
+      }
+    });
+
+    document.getElementById("liveLayoutSelect")?.addEventListener("change", (e) => {
+      setLiveLayout(e.target.value);
+    });
+
+    // Close modal when clicking backdrop
+    document.querySelectorAll(".modal").forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal && modal.id !== "liveModal") {
+          modal.classList.remove("show");
+        }
+      });
+    });
+
+    /* ============================================================
+     *  INIT
+     * ============================================================ */
+    db.auth.onAuthStateChange(() => {
+      refreshSessionBadge();
+    });
+
     applyPreferences();
     loadFeed(currentCategory);
   </script>
