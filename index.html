@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -16,6 +16,8 @@
       --text: #ffffff;
       --muted: #9ca3af;
       --danger: #ef4444;
+      --tiktok-red: #fe2c55;
+      --tiktok-cyan: #25f4ee;
     }
 
     body[data-theme="light"] {
@@ -40,30 +42,54 @@
 
     .app { height: 100vh; display: flex; flex-direction: column; }
 
-    /* Top Bar TikTok Style */
+    /* ===== TOP BAR ===== */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 10;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 30%, transparent);
-      padding: 0.9rem 0.9rem 0.5rem;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 35%, transparent);
+      padding: 0.85rem 0.9rem 0.4rem;
       display: flex;
-      justify-content: flex-start;
-      gap: 1rem;
+      align-items: center;
+      gap: 0.9rem;
       overflow-x: auto;
       scrollbar-width: none;
-      align-items: center;
-    }
-    @media (min-width: 640px) {
-      .topbar { justify-content: center; }
     }
     .topbar::-webkit-scrollbar { display: none; }
 
+    .topbar .live-icon {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      cursor: pointer;
+      min-width: 42px;
+      letter-spacing: 0.5px;
+    }
+    .topbar .live-icon::before {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      position: relative;
+    }
+    .topbar .live-icon::after {
+      content: "LIVE";
+      font-size: 0.55rem;
+      font-weight: 900;
+    }
+
     .cat {
       color: rgba(255, 255, 255, 0.65);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       padding: 0.35rem 0.15rem;
@@ -74,12 +100,7 @@
       position: relative;
       transition: color 0.2s ease;
     }
-
-    .cat.active {
-      color: #ffffff;
-      font-weight: 800;
-    }
-
+    .cat.active { color: #fff; font-weight: 800; }
     .cat.active::after {
       content: "";
       position: absolute;
@@ -88,7 +109,15 @@
       right: 25%;
       height: 3px;
       border-radius: 2px;
-      background: var(--accent);
+      background: var(--tiktok-red);
+    }
+
+    .topbar .search-icon {
+      margin-inline-start: auto;
+      font-size: 1.4rem;
+      color: #fff;
+      cursor: pointer;
+      padding: 0 0.2rem;
     }
 
     .feed {
@@ -102,54 +131,9 @@
     .feed.trending-mode {
       scroll-snap-type: none;
       padding: 4.5rem 1rem 5.5rem;
-      background: var(--bg);
     }
 
-    .trending-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .trending-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .trending-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .trend-badge {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-    }
-
-    .trending-card h3 { font-size: 1rem; color: var(--text); }
-    .trending-card video {
-      width: 100%;
-      max-height: 260px;
-      border-radius: 10px;
-      background: #000;
-    }
-
-    /* Video Card */
+    /* ===== VIDEO CARD ===== */
     .video-card {
       position: relative;
       height: 100vh;
@@ -158,43 +142,101 @@
       align-items: center;
       justify-content: center;
       background: #000;
+      overflow: hidden;
     }
-
     .video-card video {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    .mute-btn {
+    /* Floating Link Button */
+    .float-link {
       position: absolute;
       top: 80px;
       inset-inline-end: 1rem;
-      z-index: 6;
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
-      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 6;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .mute-btn {
+      position: absolute;
+      top: 130px;
+      inset-inline-end: 1rem;
+      z-index: 6;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 1.1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      backdrop-filter: blur(6px);
     }
 
-    /* Right Side Overlay */
+    /* ===== RIGHT ACTION BAR ===== */
     .overlay {
       position: absolute;
-      bottom: 90px;
-      inset-inline-end: 0.6rem;
+      bottom: 110px;
+      inset-inline-end: 0.7rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.3rem;
+      gap: 1.05rem;
       z-index: 5;
+    }
+
+    .avatar-action {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 0.3rem;
+    }
+    .avatar-action .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9ca3af, #4b5563);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .avatar-action .avatar-plus {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--tiktok-red);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #000;
+      cursor: pointer;
     }
 
     .action {
@@ -203,151 +245,288 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-      gap: 0.3rem;
-      min-width: 60px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      gap: 0.2rem;
+      min-width: 58px;
       padding: 0;
     }
-
     .action:active { transform: scale(0.92); }
 
     .action .icon {
-      font-size: 2.9rem;
+      font-size: 2.1rem;
       line-height: 1;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65));
     }
-
     .action.active .icon {
       transform: scale(1.15);
-      color: var(--accent);
-      filter: drop-shadow(0 0 10px var(--accent));
+      filter: drop-shadow(0 0 10px var(--tiktok-red));
     }
+    .action.liked .icon { color: var(--tiktok-red); }
+    .action.saved .icon { color: #fbbf24; }
 
     .action .like-count,
     .action .comment-count,
-    .action .save-label {
-      font-size: 0.85rem;
+    .action .save-label,
+    .action .share-label {
+      font-size: 0.72rem;
       font-weight: 700;
       color: #fff;
     }
 
-    /* Bottom Info */
+    /* Sound Disc */
+    .sound-disc {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: conic-gradient(#111, #333, #111, #333, #111);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      margin-top: 0.3rem;
+      animation: spin 6s linear infinite;
+      cursor: pointer;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== BOTTOM INFO ===== */
     .info {
       position: absolute;
-      bottom: 90px;
-      inset-inline-start: 1rem;
-      inset-inline-end: 5.5rem;
+      bottom: 110px;
+      inset-inline-start: 0.9rem;
+      inset-inline-end: 5rem;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       z-index: 5;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
     }
 
-    .info h3 {
-      font-size: 1.1rem;
+    .dots {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.2rem;
+    }
+    .dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .dots span.active { background: #fff; }
+
+    .info .username {
+      font-size: 1rem;
       font-weight: 800;
-      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .info .username .badge-photo {
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      color: #fff;
     }
 
-    .info p {
-      font-size: 0.92rem;
+    .info .description {
+      font-size: 0.9rem;
       font-weight: 500;
-      opacity: 0.95;
-      line-height: 1.4;
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    /* Bottom Bar TikTok Style */
+    .info .ad-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      margin-top: 0.2rem;
+      width: fit-content;
+    }
+
+    /* Product Card */
+    .product-card {
+      position: absolute;
+      bottom: 240px;
+      inset-inline-start: 0.9rem;
+      inset-inline-end: 5rem;
+      background: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #fff;
+      z-index: 6;
+      backdrop-filter: blur(8px);
+    }
+    .product-card .prod-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .product-card .prod-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-card .prod-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-card .prod-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .product-card .prod-btn {
+      background: var(--tiktok-red);
+      color: #fff;
+      border: none;
+      padding: 0.38rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== BOTTOM BAR ===== */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--surface);
+      background: #000;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 0.55rem 0.4rem 0.75rem;
-      border-top: 1px solid var(--border);
+      padding: 0.45rem 0.3rem 0.6rem;
+      border-top: 1px solid #222;
       z-index: 10;
-      backdrop-filter: blur(10px);
     }
 
     .bottom-bar button {
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.68rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.2rem;
       cursor: pointer;
-      padding: 0.25rem 0.5rem;
-      min-width: 62px;
+      padding: 0.25rem 0.35rem;
+      min-width: 58px;
+      position: relative;
+    }
+    .bottom-bar button span:first-child {
+      font-size: 1.45rem;
+      line-height: 1;
     }
 
-    .bottom-bar button:active { transform: scale(0.92); }
+    .bottom-bar button.notif-dot::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-end: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tiktok-red);
+      border: 2px solid #000;
+    }
 
-    .bottom-bar button span:first-child {
-      font-size: 1.9rem;
-      line-height: 1;
+    .bottom-bar button.badge-count::after {
+      content: attr(data-badge);
+      position: absolute;
+      top: -2px;
+      inset-inline-end: 6px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--tiktok-red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid #000;
     }
 
     .bottom-bar .big {
-      background: linear-gradient(135deg, var(--accent), #16a34a);
-      color: var(--accent-ink);
-      border-radius: 14px;
+      background: transparent;
       width: 66px;
-      height: 44px;
+      height: 42px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45);
       position: relative;
+      padding: 0;
+      min-width: 66px;
     }
-
     .bottom-bar .big::before {
       content: "";
       position: absolute;
-      inset: 3px;
-      background: #ffffff;
-      border-radius: 11px;
+      inset: 0;
+      background: #fff;
+      border-radius: 12px;
+      z-index: 0;
     }
-
     .bottom-bar .big::after {
       content: "+";
       position: relative;
+      z-index: 1;
       color: #000;
       font-weight: 900;
-      font-size: 2rem;
+      font-size: 1.8rem;
       line-height: 1;
+      margin-top: -2px;
     }
-
-    .bottom-bar .big span { display: none; }
-
-    .empty {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 75vh;
-      color: var(--muted);
-      text-align: center;
-      padding: 2rem;
-      line-height: 1.6;
+    .bottom-bar .big .left-cyan, .bottom-bar .big .right-red {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      border-radius: 12px;
+      z-index: -1;
     }
+    .bottom-bar .big .left-cyan { left: -4px; background: var(--tiktok-cyan); }
+    .bottom-bar .big .right-red { right: -4px; background: var(--tiktok-red); }
 
-    /* Modals */
+    /* ===== MODALS ===== */
     .modal {
       position: fixed;
       inset: 0;
@@ -358,7 +537,6 @@
       z-index: 100;
       padding: 1rem;
     }
-
     .modal.show { display: flex; }
 
     .modal-content {
@@ -375,7 +553,6 @@
       gap: 0.75rem;
       border: 1px solid var(--border);
     }
-
     .modal-content.live-studio-expanded {
       max-width: 100vw;
       width: 100vw;
@@ -384,7 +561,6 @@
       border-radius: 0;
       justify-content: space-between;
     }
-
     .modal-content h2 { text-align: center; font-size: 1.15rem; }
 
     .session-badge {
@@ -428,25 +604,14 @@
       cursor: pointer;
       font-size: 0.92rem;
     }
-
     .modal-content .secondary-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
-
     .modal-content .danger-btn {
       background: var(--danger);
-      color: #ffffff;
-    }
-
-    .link-btn {
-      background: none !important;
-      color: var(--accent) !important;
-      text-decoration: underline;
-      padding: 0.3rem !important;
-      font-weight: 400 !important;
-      font-size: 0.85rem;
+      color: #fff;
     }
 
     .comments-list {
@@ -456,7 +621,6 @@
       max-height: 250px;
       overflow-y: auto;
     }
-
     .comment-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -469,13 +633,11 @@
       justify-content: space-between;
       gap: 0.6rem;
     }
-
     .comment-del-btn {
       background: none !important;
       color: var(--danger) !important;
       padding: 0.1rem 0.3rem !important;
       font-size: 0.8rem !important;
-      flex-shrink: 0;
     }
 
     /* Live Stage */
@@ -492,7 +654,6 @@
       gap: 0.35rem;
       padding: 0.35rem;
     }
-
     .live-tile {
       position: relative;
       background: #09090b;
@@ -504,34 +665,9 @@
       justify-content: center;
       min-height: 100px;
     }
-
-    .live-tile.is-host {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .live-tile video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .live-tile.is-host { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .live-tile video { width: 100%; height: 100%; object-fit: cover; }
     .live-tile video.mirrored { transform: scaleX(-1); }
-
-    .live-guest-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--accent);
-      border: 2px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-
     .live-tag {
       position: absolute;
       bottom: 0.45rem;
@@ -541,11 +677,7 @@
       font-size: 0.72rem;
       padding: 0.18rem 0.5rem;
       border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
     }
-
     .live-stage.layout-spotlight {
       grid-template-columns: 1fr;
       grid-template-rows: 1fr auto;
@@ -561,25 +693,17 @@
       min-width: 120px;
       flex: 0 0 auto;
     }
-
     .live-stage.layout-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
     }
     .live-stage.layout-grid .live-guests-strip { display: contents; }
-
     .live-stage.layout-pip {
       grid-template-columns: 1fr;
       grid-template-rows: 1fr;
     }
-    .live-stage.layout-pip .live-guests-strip {
-      width: 100%;
-      height: 100%;
-    }
-    .live-stage.layout-pip .live-guests-strip .live-tile {
-      width: 100%;
-      height: 100%;
-    }
+    .live-stage.layout-pip .live-guests-strip { width: 100%; height: 100%; }
+    .live-stage.layout-pip .live-guests-strip .live-tile { width: 100%; height: 100%; }
     .live-stage.layout-pip .live-tile.is-host {
       position: absolute;
       width: 132px;
@@ -595,17 +719,9 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 0.45rem;
     }
+    .live-controls .secondary-btn { padding: 0.55rem; font-size: 0.82rem; }
 
-    .live-controls .secondary-btn {
-      padding: 0.55rem;
-      font-size: 0.82rem;
-    }
-
-    .invite-box {
-      display: flex;
-      gap: 0.45rem;
-    }
-
+    .invite-box { display: flex; gap: 0.45rem; }
     .invite-box input { flex: 1; }
     .invite-box button { width: auto; padding: 0 0.9rem; }
 
@@ -616,7 +732,6 @@
       max-height: 145px;
       overflow-y: auto;
     }
-
     .participant-row {
       display: flex;
       align-items: center;
@@ -628,12 +743,7 @@
       padding: 0.45rem 0.65rem;
       font-size: 0.82rem;
     }
-
-    .participant-actions {
-      display: flex;
-      gap: 0.3rem;
-    }
-
+    .participant-actions { display: flex; gap: 0.3rem; }
     .participant-actions button {
       padding: 0.28rem 0.5rem !important;
       font-size: 0.74rem !important;
@@ -656,33 +766,51 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .toast.show { opacity: 1; }
     .toast.success { background: var(--accent); color: var(--accent-ink); }
-    .toast.error { background: var(--danger); color: #ffffff; }
+    .toast.error { background: var(--danger); color: #fff; }
+
+    .empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75vh;
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body data-theme="dark">
   <div class="app">
-    <div class="topbar" id="categoryBar"></div>
-
-    <div class="feed" id="feed">
-      <div class="empty">Loading videos...</div>
+    <!-- Top Bar -->
+    <div class="topbar" id="categoryBar">
+      <div class="live-icon" onclick="openLiveModal()"></div>
+      <!-- Categories injected by JS -->
+      <div class="search-icon" onclick="openSearchModal()">🔍</div>
     </div>
 
+    <div class="feed" id="feed">
+      <div class="empty">جارٍ تحميل الفيديوهات...</div>
+    </div>
+
+    <!-- Bottom Nav -->
     <div class="bottom-bar">
-      <button type="button" onclick="openLiveModal()">
-        <span>🔴</span><span data-i18n="live">Live</span>
+      <button type="button" onclick="loadFeed('all')">
+        <span>🏠</span><span>الرئيسية</span>
       </button>
-      <button type="button" onclick="openUploadModal('long')">
-        <span>🎬</span><span data-i18n="longVideo">Long Video</span>
+      <button type="button" class="notif-dot" onclick="openFriendsModal()">
+        <span>👥</span><span>الأصدقاء</span>
       </button>
-      <button type="button" class="big" onclick="openUploadModal('short')">+</button>
+      <button type="button" class="big" onclick="openUploadModal('short')">
+        <span class="left-cyan"></span><span class="right-red"></span>
+      </button>
+      <button type="button" class="badge-count" data-badge="3" onclick="openMessagesModal()">
+        <span>💬</span><span>الرسائل</span>
+      </button>
       <button type="button" onclick="openAuthModal()">
-        <span>👤</span><span data-i18n="account">Account</span>
-      </button>
-      <button type="button" onclick="openSettingsModal()">
-        <span>⚙️</span><span data-i18n="settings">Settings</span>
+        <span>👤</span><span>حسابي</span>
       </button>
     </div>
   </div>
@@ -690,57 +818,55 @@
   <!-- Auth Modal -->
   <div class="modal" id="authModal">
     <div class="modal-content">
-      <h2 data-i18n="authTitle">Sign In / Sign Up</h2>
-      <div class="session-badge" id="sessionStatus">Checking session...</div>
-      <input id="emailInput" type="email" data-i18n-placeholder="emailPlaceholder" placeholder="Email" />
-      <input id="passwordInput" type="password" data-i18n-placeholder="passwordPlaceholder" placeholder="Password" />
-      <button type="button" onclick="signIn()" data-i18n="signIn">Sign In</button>
-      <button type="button" onclick="signUp()" data-i18n="signUp">Create Account</button>
-      <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;" data-i18n="signOut">Sign Out</button>
-      <button type="button" class="link-btn" onclick="resetPassword()" data-i18n="forgotPassword">Forgot password?</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('authModal')" data-i18n="close">Close</button>
+      <h2 data-i18n="authTitle">تسجيل الدخول / إنشاء حساب</h2>
+      <div class="session-badge" id="sessionStatus">جارٍ فحص الجلسة...</div>
+      <input id="emailInput" type="email" placeholder="البريد الإلكتروني" />
+      <input id="passwordInput" type="password" placeholder="كلمة المرور" />
+      <button type="button" onclick="signIn()">تسجيل الدخول</button>
+      <button type="button" onclick="signUp()">إنشاء حساب جديد</button>
+      <button type="button" class="danger-btn" id="signOutBtn" onclick="signOut()" style="display:none;">تسجيل الخروج</button>
+      <button type="button" class="link-btn" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('authModal')">إغلاق</button>
     </div>
   </div>
 
   <!-- Upload Modal -->
   <div class="modal" id="uploadModal">
     <div class="modal-content">
-      <h2 id="uploadModalTitle" data-i18n="uploadTitle">Upload Video</h2>
-      <input id="videoTitle" maxlength="120" data-i18n-placeholder="titlePlaceholder" placeholder="Video title" />
-      <textarea id="videoDescription" maxlength="500" rows="3" data-i18n-placeholder="descPlaceholder" placeholder="Video description"></textarea>
+      <h2 id="uploadModalTitle">رفع فيديو جديد</h2>
+      <input id="videoTitle" maxlength="120" placeholder="عنوان الفيديو" />
+      <textarea id="videoDescription" maxlength="500" rows="3" placeholder="وصف الفيديو"></textarea>
       <select id="videoCategory"></select>
       <input id="videoFile" type="file" accept="video/*" />
-      <button type="button" id="uploadSubmitBtn" onclick="uploadVideo()" data-i18n="upload">Upload</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('uploadModal')" data-i18n="close">Close</button>
+      <button type="button" id="uploadSubmitBtn" onclick="uploadVideo()">رفع</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('uploadModal')">إغلاق</button>
     </div>
   </div>
 
   <!-- Comments Modal -->
   <div class="modal" id="commentsModal">
     <div class="modal-content">
-      <h2 data-i18n="commentsTitle">Comments</h2>
+      <h2>التعليقات</h2>
       <div class="comments-list" id="commentsList"></div>
-      <input id="commentInput" maxlength="500" data-i18n-placeholder="commentPlaceholder" placeholder="Write a comment..." />
-      <button type="button" onclick="submitComment()" data-i18n="postComment">Post Comment</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('commentsModal')" data-i18n="close">Close</button>
+      <input id="commentInput" maxlength="500" placeholder="اكتب تعليقاً..." />
+      <button type="button" onclick="submitComment()">نشر التعليق</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('commentsModal')">إغلاق</button>
     </div>
   </div>
 
   <!-- Live Studio Modal -->
   <div class="modal" id="liveModal">
     <div class="modal-content" id="liveModalCard">
-      <h2 data-i18n="liveTitle">Live Studio</h2>
-      <input id="liveTitleInput" maxlength="120" data-i18n-placeholder="liveTitlePlaceholder" placeholder="Stream title" />
-
+      <h2>استوديو البث المباشر</h2>
+      <input id="liveTitleInput" maxlength="120" placeholder="عنوان البث" />
       <div class="row">
-        <label for="liveLayoutSelect" data-i18n="screenLayout">Screen Layout</label>
+        <label for="liveLayoutSelect">تنسيق الشاشة</label>
         <select id="liveLayoutSelect" onchange="setLiveLayout(this.value)">
-          <option value="spotlight" data-i18n="layoutSpotlight">Spotlight (Host Focus)</option>
-          <option value="grid" data-i18n="layoutGrid">Split Grid</option>
-          <option value="pip" data-i18n="layoutPip">Picture-in-Picture</option>
+          <option value="spotlight">إبراز المستضيف</option>
+          <option value="grid">تقسيم شبكي</option>
+          <option value="pip">صورة داخل صورة</option>
         </select>
       </div>
-
       <div class="live-stage layout-spotlight" id="liveStage">
         <div class="live-tile is-host" id="hostTile">
           <video class="mirrored" id="livePreview" autoplay playsinline muted></video>
@@ -748,73 +874,85 @@
         </div>
         <div class="live-guests-strip" id="liveGuestsStrip"></div>
       </div>
-
       <div class="live-controls">
-        <button type="button" class="secondary-btn" id="switchCamBtn" onclick="switchCamera()">🔄 Camera</button>
-        <button type="button" class="secondary-btn" id="micToggleBtn" onclick="toggleMic()">🎤 Mic On</button>
-        <button type="button" class="secondary-btn" id="mirrorToggleBtn" onclick="toggleMirror()">🪞 Mirror</button>
-        <button type="button" class="secondary-btn" id="expandLiveBtn" onclick="toggleLiveFullscreen()">⛶ Fullscreen</button>
+        <button type="button" class="secondary-btn" id="switchCamBtn" onclick="switchCamera()">🔄 الكاميرا</button>
+        <button type="button" class="secondary-btn" id="micToggleBtn" onclick="toggleMic()">🎤 الميكروفون</button>
+        <button type="button" class="secondary-btn" id="mirrorToggleBtn" onclick="toggleMirror()">🪞 المرآة</button>
+        <button type="button" class="secondary-btn" id="expandLiveBtn" onclick="toggleLiveFullscreen()">⛶ ملء الشاشة</button>
       </div>
-
       <div class="invite-box">
-        <input id="guestNameInput" maxlength="60" data-i18n-placeholder="guestPlaceholder" placeholder="Invite user (name or email)" />
-        <button type="button" onclick="inviteGuest()" data-i18n="invite">Invite</button>
+        <input id="guestNameInput" maxlength="60" placeholder="دعوة مستخدم (اسم أو بريد)" />
+        <button type="button" onclick="inviteGuest()">دعوة</button>
       </div>
-
       <div class="participants-list" id="participantsList"></div>
-
-      <div class="session-badge" id="liveStatus" data-i18n="liveOffline">Status: Offline</div>
-      <button type="button" id="liveToggleBtn" onclick="toggleLiveStream()" data-i18n="startLive">Start Live</button>
-      <button type="button" class="secondary-btn" onclick="closeLiveModal()" data-i18n="close">Close</button>
+      <div class="session-badge" id="liveStatus">الحالة: متوقف</div>
+      <button type="button" id="liveToggleBtn" onclick="toggleLiveStream()">بدء البث</button>
+      <button type="button" class="secondary-btn" onclick="closeLiveModal()">إغلاق</button>
     </div>
   </div>
 
   <!-- Settings Modal -->
   <div class="modal" id="settingsModal">
     <div class="modal-content">
-      <h2 data-i18n="settings">Settings</h2>
-
+      <h2>الإعدادات</h2>
       <div class="row">
-        <label for="langSelect" data-i18n="language">Language</label>
+        <label for="langSelect">اللغة</label>
         <select id="langSelect">
+          <option value="ar">العربية</option>
           <option value="en">English</option>
-          <option value="ar">العربية (Arabic)</option>
-          <option value="fr">Français (French)</option>
-          <option value="es">Español (Spanish)</option>
-          <option value="de">Deutsch (German)</option>
-          <option value="tr">Türkçe (Turkish)</option>
-          <option value="ru">Русский (Russian)</option>
-          <option value="zh">中文 (Chinese)</option>
-          <option value="hi">हिन्दी (Hindi)</option>
-          <option value="fa">فارسی (Persian)</option>
+          <option value="fr">Français</option>
         </select>
       </div>
-
       <div class="row">
-        <label for="themeSelect" data-i18n="theme">Interface Theme</label>
+        <label for="themeSelect">مظهر الواجهة</label>
         <select id="themeSelect">
-          <option value="dark" data-i18n="themeDark">Dark</option>
-          <option value="light" data-i18n="themeLight">Light</option>
+          <option value="dark">داكن</option>
+          <option value="light">فاتح</option>
         </select>
       </div>
-
       <div class="row">
-        <label for="accentSelect" data-i18n="accentColor">Accent Color</label>
+        <label for="accentSelect">لون التمييز</label>
         <select id="accentSelect">
-          <option value="#22c55e" data-i18n="colorGreen">Green</option>
-          <option value="#3b82f6" data-i18n="colorBlue">Blue</option>
-          <option value="#f59e0b" data-i18n="colorAmber">Amber</option>
-          <option value="#ec4899" data-i18n="colorRose">Rose</option>
+          <option value="#22c55e">أخضر</option>
+          <option value="#3b82f6">أزرق</option>
+          <option value="#f59e0b">عنبري</option>
+          <option value="#ec4899">وردي</option>
         </select>
       </div>
-
       <div class="row">
-        <label for="soundDefaultCheckbox" data-i18n="unmuteByDefault">Unmute videos on play</label>
+        <label for="soundDefaultCheckbox">تشغيل الصوت تلقائياً</label>
         <input id="soundDefaultCheckbox" type="checkbox" style="width:auto;" />
       </div>
+      <button type="button" onclick="saveSettings()">حفظ الإعدادات</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('settingsModal')">إغلاق</button>
+    </div>
+  </div>
 
-      <button type="button" onclick="saveSettings()" data-i18n="saveSettings">Save Settings</button>
-      <button type="button" class="secondary-btn" onclick="closeModal('settingsModal')" data-i18n="close">Close</button>
+  <!-- Search Modal -->
+  <div class="modal" id="searchModal">
+    <div class="modal-content">
+      <h2>البحث</h2>
+      <input id="searchInput" placeholder="ابحث عن فيديو..." />
+      <button type="button" onclick="performSearch()">بحث</button>
+      <button type="button" class="secondary-btn" onclick="closeModal('searchModal')">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Friends Modal -->
+  <div class="modal" id="friendsModal">
+    <div class="modal-content">
+      <h2>الأصدقاء</h2>
+      <p style="color: var(--muted); text-align:center;">لا يوجد أصدقاء بعد.</p>
+      <button type="button" class="secondary-btn" onclick="closeModal('friendsModal')">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Messages Modal -->
+  <div class="modal" id="messagesModal">
+    <div class="modal-content">
+      <h2>الرسائل</h2>
+      <p style="color: var(--muted); text-align:center;">لا توجد رسائل جديدة.</p>
+      <button type="button" class="secondary-btn" onclick="closeModal('messagesModal')">إغلاق</button>
     </div>
   </div>
 
@@ -825,13 +963,11 @@
 
     const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
-    const PREFS_STORAGE_KEY = "nibra_preferences_v2";
-    const SAVED_STORAGE_KEY = "nibra_saved_videos_v2";
-    const LIKED_STORAGE_KEY = "nibra_liked_videos_v2";
-    const COMMENTS_STORAGE_KEY = "nibra_comments_v2";
+    const PREFS_STORAGE_KEY = "nibra_preferences_v3";
+    const SAVED_STORAGE_KEY = "nibra_saved_videos_v3";
+    const LIKED_STORAGE_KEY = "nibra_liked_videos_v3";
+    const COMMENTS_STORAGE_KEY = "nibra_comments_v3";
     const MAX_UPLOAD_MB = 200;
-    const MAX_LOCAL_COMMENTS = 100;
-    const MAX_LOCAL_VIDEO_IDS = 500;
     const RTL_LANGS = new Set(["ar", "fa", "ur"]);
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -839,229 +975,22 @@
     const toastEl = document.getElementById("toast");
 
     const CATEGORIES = [
-      { id: "all", labels: { en: "All", ar: "الكل", fr: "Tout", es: "Todo", de: "Alle", tr: "Tümü", ru: "Все", zh: "全部", hi: "सभी", fa: "همه" } },
-      { id: "trending", labels: { en: "Trending", ar: "الرائج", fr: "Tendances", es: "Tendencias", de: "Trend", tr: "Trendler", ru: "В тренде", zh: "热门", hi: "ट्रेंडिंग", fa: "داغ‌ترین‌ها" } },
-      { id: "languages", labels: { en: "Languages", ar: "لغات", fr: "Langues", es: "Idiomas", de: "Sprachen", tr: "Diller", ru: "Языки", zh: "语言", hi: "भाषाएँ", fa: "زبان‌ها" } },
-      { id: "skills", labels: { en: "Skills", ar: "مهارات", fr: "Compétences", es: "Habilidades", de: "Fähigkeiten", tr: "Beceriler", ru: "Навыки", zh: "技能", hi: "कौशल", fa: "مهارت‌ها" } },
-      { id: "talents", labels: { en: "Talents", ar: "مواهب", fr: "Talents", es: "Talentos", de: "Talente", tr: "Yetenekler", ru: "Таланты", zh: "才艺", hi: "प्रतिभा", fa: "استعدادها" } },
-      { id: "tips", labels: { en: "Tips", ar: "نصائح", fr: "Conseils", es: "Consejos", de: "Tipps", tr: "İpuçları", ru: "Советы", zh: "技巧", hi: "सुझाव", fa: "نکات" } }
+      { id: "all", labels: { en: "All", ar: "الكل" } },
+      { id: "trending", labels: { en: "Trending", ar: "الرائج" } },
+      { id: "languages", labels: { en: "Languages", ar: "لغات" } },
+      { id: "skills", labels: { en: "Skills", ar: "مهارات" } },
+      { id: "talents", labels: { en: "Talents", ar: "مواهب" } },
+      { id: "tips", labels: { en: "Tips", ar: "نصائح" } }
     ];
 
-    const BASE_EN = {
-      appTitle: "Nibra — Knowledge Feed",
-      loading: "Loading videos...",
-      empty: "No videos yet.<br>Be the first to upload!",
-      emptyTrending: "No trending items yet.<br>Add licensed clips or topic trends to public.trending_items.",
-      loadError: "Failed to load content. Please try again.",
-      live: "Live",
-      longVideo: "Long Video",
-      account: "Account",
-      settings: "Settings",
-      authTitle: "Sign In / Sign Up",
-      signedInAs: "Signed in as: ",
-      notSignedIn: "Not signed in",
-      emailPlaceholder: "Email",
-      passwordPlaceholder: "Password",
-      signIn: "Sign In",
-      signUp: "Create Account",
-      signOut: "Sign Out",
-      forgotPassword: "Forgot password?",
-      uploadTitle: "Upload Video",
-      uploadLongTitle: "Upload Long Video",
-      titlePlaceholder: "Video title",
-      descPlaceholder: "Video description",
-      upload: "Upload",
-      uploadingBtn: "Uploading...",
-      close: "Close",
-      language: "Language",
-      theme: "Interface Theme",
-      themeDark: "Dark",
-      themeLight: "Light",
-      accentColor: "Accent Color",
-      colorGreen: "Green",
-      colorBlue: "Blue",
-      colorAmber: "Amber",
-      colorRose: "Rose",
-      unmuteByDefault: "Unmute videos on play",
-      saveSettings: "Save Settings",
-      save: "Save",
-      saved: "Saved",
-      commentsTitle: "Comments",
-      commentPlaceholder: "Write a comment...",
-      postComment: "Post Comment",
-      delete: "Delete",
-      commentDeleted: "Comment deleted",
-      noComments: "No comments yet.",
-      commentPosted: "Comment posted",
-      commentRequired: "Write a comment first",
-      liveTitle: "Live Studio",
-      liveTitlePlaceholder: "Stream title",
-      screenLayout: "Screen Layout",
-      layoutSpotlight: "Spotlight (Host Focus)",
-      layoutGrid: "Split Grid",
-      layoutPip: "Picture-in-Picture",
-      guestPlaceholder: "Invite user (name or email)",
-      invite: "Invite",
-      liveOffline: "Status: Offline",
-      liveOnline: "Status: Live now",
-      startLive: "Start Live",
-      stopLive: "Stop Live",
-      hostBadge: "Host",
-      makeHost: "Make Host",
-      muteGuest: "Mute",
-      unmuteGuest: "Unmute",
-      removeGuest: "Remove",
-      guestAdded: "Guest added to stage",
-      hostChanged: "Host updated",
-      guestRequired: "Enter a guest name or email",
-      guestDuplicate: "Guest already added",
-      cameraUnsupported: "Camera API is not supported in this browser",
-      cameraInsecure: "HTTPS is required for camera access",
-      cameraDenied: "Camera permission denied",
-      micBlocked: "Microphone blocked; video preview active",
-      loginRequiredLike: "Sign in to like videos",
-      liked: "Liked!",
-      unliked: "Like removed",
-      savedToast: "Saved to bookmarks",
-      unsavedToast: "Removed from bookmarks",
-      loginRequiredUpload: "Sign in first to upload a video",
-      missingCredentials: "Enter email and password",
-      shortPassword: "Password must be at least 6 characters",
-      signedIn: "Signed in",
-      signedOut: "Signed out",
-      accountCreated: "Account created! You can sign in now",
-      enterEmailFirst: "Enter your email first",
-      resetSent: "Reset link sent to your email",
-      titleAndFileRequired: "Title and video file are required",
-      invalidFileType: "Please select a valid video file",
-      fileTooLarge: "File exceeds the maximum size (200 MB)",
-      uploading: "Uploading video...",
-      uploadError: "Upload error: ",
-      saveError: "Save error: ",
-      uploadSuccess: "Video uploaded successfully!",
-      settingsSaved: "Settings saved",
-      invalidCredentials: "Invalid login credentials",
-      emailExists: "Email is already registered",
-      invalidEmail: "Invalid email address",
-      emailNotConfirmed: "Please confirm your email address",
-      scoreLabel: "Score"
+    const BASE_AR = {
+      loading: "جارٍ تحميل الفيديوهات...",
+      empty: "لا توجد فيديوهات بعد.<br>كن أول من يرفع فيديو!",
+      loadError: "فشل تحميل المحتوى. حاول مرة أخرى.",
+      emptyTrending: "لا توجد عناصر رائجة بعد."
     };
 
-    const I18N = {
-      en: BASE_EN,
-      ar: {
-        ...BASE_EN,
-        appTitle: "Nibra — نور المعرفة",
-        loading: "جارٍ تحميل الفيديوهات...",
-        empty: "لا توجد فيديوهات بعد.<br>كن أول من يرفع فيديو!",
-        emptyTrending: "لا توجد عناصر رائجة بعد.<br>أضف مقاطع مرخصة ومؤشرات موضوعات في جدول trending_items.",
-        loadError: "فشل تحميل المحتوى. حاول مرة أخرى.",
-        live: "بث مباشر",
-        longVideo: "فيديو طويل",
-        account: "حسابي",
-        settings: "الإعدادات",
-        authTitle: "تسجيل الدخول / إنشاء حساب",
-        signedInAs: "مسجّل الدخول باسم: ",
-        notSignedIn: "غير مسجّل الدخول",
-        emailPlaceholder: "البريد الإلكتروني",
-        passwordPlaceholder: "كلمة المرور",
-        signIn: "تسجيل الدخول",
-        signUp: "إنشاء حساب جديد",
-        signOut: "تسجيل الخروج",
-        forgotPassword: "نسيت كلمة المرور؟",
-        uploadTitle: "رفع فيديو جديد",
-        uploadLongTitle: "رفع فيديو طويل",
-        titlePlaceholder: "عنوان الفيديو",
-        descPlaceholder: "وصف الفيديو",
-        upload: "رفع",
-        uploadingBtn: "جارٍ الرفع...",
-        close: "إغلاق",
-        language: "اللغة",
-        theme: "مظهر الواجهة",
-        themeDark: "داكن",
-        themeLight: "فاتح",
-        accentColor: "لون التمييز",
-        colorGreen: "أخضر",
-        colorBlue: "أزرق",
-        colorAmber: "عنبري",
-        colorRose: "وردي",
-        unmuteByDefault: "تشغيل الصوت تلقائياً",
-        saveSettings: "حفظ الإعدادات",
-        save: "حفظ",
-        saved: "محفوظ",
-        commentsTitle: "التعليقات",
-        commentPlaceholder: "اكتب تعليقاً...",
-        postComment: "نشر التعليق",
-        delete: "حذف",
-        commentDeleted: "تم حذف التعليق",
-        noComments: "لا توجد تعليقات بعد.",
-        commentPosted: "تم نشر التعليق",
-        commentRequired: "اكتب تعليقاً أولاً",
-        liveTitle: "استوديو البث المباشر",
-        liveTitlePlaceholder: "عنوان البث",
-        screenLayout: "تنسيق الشاشة",
-        layoutSpotlight: "إبراز المستضيف",
-        layoutGrid: "تقسيم شبكي",
-        layoutPip: "صورة داخل صورة",
-        guestPlaceholder: "دعوة مستخدم (اسم أو بريد)",
-        invite: "دعوة",
-        liveOffline: "الحالة: متوقف",
-        liveOnline: "الحالة: مباشر الآن",
-        startLive: "بدء البث",
-        stopLive: "إيقاف البث",
-        hostBadge: "المستضيف",
-        makeHost: "تعيين مستضيف",
-        muteGuest: "كتم",
-        unmuteGuest: "فتح الصوت",
-        removeGuest: "إزالة",
-        guestAdded: "تمت إضافة الضيف للبث",
-        hostChanged: "تم تحديث المستضيف",
-        guestRequired: "أدخل اسم المستخدم أو بريده",
-        guestDuplicate: "الضيف مضاف مسبقاً",
-        cameraUnsupported: "واجهة الكاميرا غير مدعومة في هذا المتصفح",
-        cameraInsecure: "يتطلب HTTPS للوصول إلى الكاميرا",
-        cameraDenied: "تم رفض إذن الكاميرا",
-        micBlocked: "الميكروفون محجوب؛ معاينة الفيديو فقط",
-        loginRequiredLike: "سجّل الدخول للإعجاب بالفيديوهات",
-        liked: "أعجبك!",
-        unliked: "تم إلغاء الإعجاب",
-        savedToast: "تم الحفظ في الإشارات المرجعية",
-        unsavedToast: "تمت الإزالة من الإشارات المرجعية",
-        loginRequiredUpload: "سجّل الدخول أولاً لرفع فيديو",
-        missingCredentials: "أدخل البريد وكلمة المرور",
-        shortPassword: "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
-        signedIn: "تم تسجيل الدخول",
-        signedOut: "تم تسجيل الخروج",
-        accountCreated: "تم إنشاء الحساب! يمكنك تسجيل الدخول الآن",
-        enterEmailFirst: "أدخل بريدك أولاً",
-        resetSent: "تم إرسال رابط إعادة التعيين إلى بريدك",
-        titleAndFileRequired: "العنوان وملف الفيديو مطلوبان",
-        invalidFileType: "اختر ملف فيديو صالحاً",
-        fileTooLarge: "الملف يتجاوز الحجم الأقصى (200 ميجابايت)",
-        uploading: "جارٍ رفع الفيديو...",
-        uploadError: "خطأ في الرفع: ",
-        saveError: "خطأ في الحفظ: ",
-        uploadSuccess: "تم رفع الفيديو بنجاح!",
-        settingsSaved: "تم حفظ الإعدادات",
-        invalidCredentials: "بيانات الدخول غير صحيحة",
-        emailExists: "البريد مسجّل مسبقاً",
-        invalidEmail: "بريد إلكتروني غير صالح",
-        emailNotConfirmed: "يرجى تأكيد بريدك الإلكتروني",
-        scoreLabel: "النقاط"
-      },
-      fr: { ...BASE_EN, liveTitle: "Studio Direct", screenLayout: "Disposition", invite: "Inviter" },
-      es: { ...BASE_EN, liveTitle: "Estudio en vivo", screenLayout: "Diseño", invite: "Invitar" },
-      de: { ...BASE_EN, liveTitle: "Live-Studio", screenLayout: "Layout", invite: "Einladen" },
-      tr: { ...BASE_EN, liveTitle: "Canlı Stüdyo", screenLayout: "Ekran Düzeni", invite: "Davet Et" },
-      ru: { ...BASE_EN, liveTitle: "Студия эфира", screenLayout: "Макет экрана", invite: "Пригласить" },
-      zh: { ...BASE_EN, liveTitle: "直播工作室", screenLayout: "屏幕布局", invite: "邀请" },
-      hi: { ...BASE_EN, liveTitle: "लाइव स्टूडियो", screenLayout: "स्क्रीन लेआउट", invite: "आमंत्रित करें" },
-      fa: { ...BASE_EN, liveTitle: "استودیو زنده", screenLayout: "چیدمان صفحه", invite: "دعوت" }
-    };
-
-    const DEFAULT_PREFS = { lang: "en", theme: "dark", accent: "#22c55e", unmuteByDefault: false };
-
-    let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS, true);
+    let prefs = loadJson(PREFS_STORAGE_KEY, { lang: "ar", theme: "dark", accent: "#22c55e", unmuteByDefault: false }, true);
     let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, [], false));
     let likedIds = new Set(loadJson(LIKED_STORAGE_KEY, [], false));
     let localComments = loadJson(COMMENTS_STORAGE_KEY, {}, true);
@@ -1083,41 +1012,25 @@
     let liveMirrored = true;
     let liveParticipants = [{ id: "host", name: "Host", isHost: true, muted: false }];
 
+    /* ===== UTILS ===== */
     function loadJson(key, fallback, isObject) {
       try {
         const parsed = JSON.parse(localStorage.getItem(key) || "null");
         if (parsed === null) return isObject ? { ...fallback } : (Array.isArray(fallback) ? [] : fallback);
-        if (isObject) {
-          if (typeof parsed !== "object" || Array.isArray(parsed)) return { ...fallback };
-          return { ...fallback, ...parsed };
-        }
+        if (isObject) return (typeof parsed === "object" && !Array.isArray(parsed)) ? { ...fallback, ...parsed } : { ...fallback };
         return Array.isArray(parsed) ? parsed : (Array.isArray(fallback) ? [] : fallback);
-      } catch {
-        return isObject ? { ...fallback } : (Array.isArray(fallback) ? [] : fallback);
-      }
+      } catch { return isObject ? { ...fallback } : (Array.isArray(fallback) ? [] : fallback); }
     }
 
     function persistSets() {
       try {
-        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
-        localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds].slice(0, MAX_LOCAL_VIDEO_IDS)));
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...savedIds].slice(0, 500)));
+        localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedIds].slice(0, 500)));
       } catch {}
     }
 
-    function t(key) {
-      const dict = I18N[prefs.lang];
-      if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-      if (Object.prototype.hasOwnProperty.call(BASE_EN, key)) return BASE_EN[key];
-      return key;
-    }
-
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function cleanupObservers() {
@@ -1125,41 +1038,22 @@
       activeObservers.clear();
     }
 
-    function showToast(keyOrMessage, type = "success") {
-      const dict = I18N[prefs.lang] || BASE_EN;
-      const isKey = Object.prototype.hasOwnProperty.call(dict, keyOrMessage)
-        || Object.prototype.hasOwnProperty.call(BASE_EN, keyOrMessage);
-      toastEl.textContent = isKey ? t(keyOrMessage) : String(keyOrMessage);
+    function showToast(msg, type = "success") {
+      toastEl.textContent = String(msg);
       toastEl.className = "toast show " + type;
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => { toastEl.className = "toast"; }, 3000);
     }
 
-    function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add("show"); }
-    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("show"); }
+    function openModal(id) { document.getElementById(id)?.classList.add("show"); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove("show"); }
 
+    /* ===== PREFERENCES ===== */
     function applyPreferences() {
       document.documentElement.lang = prefs.lang;
       document.documentElement.dir = RTL_LANGS.has(prefs.lang) ? "rtl" : "ltr";
-      document.title = t("appTitle");
       document.body.dataset.theme = prefs.theme;
       document.documentElement.style.setProperty("--accent", prefs.accent);
-      document.documentElement.style.setProperty("--accent-ink", prefs.theme === "light" ? "#ffffff" : "#000000");
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-
-      const uploadTitleEl = document.getElementById("uploadModalTitle");
-      if (uploadTitleEl) uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
-
-      const uploadBtn = document.getElementById("uploadSubmitBtn");
-      if (uploadBtn) uploadBtn.textContent = isUploading ? t("uploadingBtn") : t("upload");
-
-      const liveBtn = document.getElementById("liveToggleBtn");
-      const liveStatus = document.getElementById("liveStatus");
-      if (liveBtn) liveBtn.textContent = isLiveActive ? t("stopLive") : t("startLive");
-      if (liveStatus) liveStatus.textContent = isLiveActive ? t("liveOnline") : t("liveOffline");
-
       renderCategories();
       renderUploadCategoryOptions();
       refreshSessionBadge();
@@ -1170,112 +1064,92 @@
     function renderCategories() {
       const bar = document.getElementById("categoryBar");
       if (!bar) return;
-      bar.innerHTML = "";
+      // Remove only old category elements (keep live-icon and search-icon)
+      bar.querySelectorAll(".cat").forEach((el) => el.remove());
       const fragment = document.createDocumentFragment();
       CATEGORIES.forEach((cat) => {
         const div = document.createElement("div");
         div.className = "cat" + (cat.id === currentCategory ? " active" : "");
         div.textContent = cat.labels[prefs.lang] || cat.labels.en;
-        div.setAttribute("role", "button");
-        div.setAttribute("tabindex", "0");
         div.addEventListener("click", () => {
           if (currentCategory === cat.id) return;
           currentCategory = cat.id;
           renderCategories();
           loadFeed(currentCategory);
         });
-        div.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); div.click(); }
-        });
         fragment.appendChild(div);
       });
-      bar.appendChild(fragment);
+      bar.insertBefore(fragment, bar.querySelector(".search-icon"));
     }
 
     function renderUploadCategoryOptions() {
       const select = document.getElementById("videoCategory");
       if (!select) return;
       const prev = select.value || "languages";
-      select.innerHTML = CATEGORIES
-        .filter((c) => c.id !== "all" && c.id !== "trending")
-        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.labels[prefs.lang] || c.labels.en)}</option>`)
-        .join("");
+      select.innerHTML = CATEGORIES.filter((c) => c.id !== "all" && c.id !== "trending")
+        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.labels[prefs.lang] || c.labels.en)}</option>`).join("");
       if ([...select.options].some((o) => o.value === prev)) select.value = prev;
     }
 
+    /* ===== AUTH ===== */
     async function refreshSessionBadge() {
       const badge = document.getElementById("sessionStatus");
       const signOutBtn = document.getElementById("signOutBtn");
       let user = null;
-      try {
-        const { data } = await db.auth.getUser();
-        user = data?.user || null;
-      } catch {}
+      try { const { data } = await db.auth.getUser(); user = data?.user || null; } catch {}
       currentUser = user;
       if (!badge || !signOutBtn) return;
       if (currentUser) {
-        badge.textContent = t("signedInAs") + (currentUser.email || currentUser.id);
+        badge.textContent = "مسجّل الدخول: " + (currentUser.email || currentUser.id);
         signOutBtn.style.display = "block";
         const host = liveParticipants.find((p) => p.id === "host");
         if (host && currentUser.email) host.name = currentUser.email.split("@")[0];
       } else {
-        badge.textContent = t("notSignedIn");
+        badge.textContent = "غير مسجّل الدخول";
         signOutBtn.style.display = "none";
       }
     }
 
     async function openAuthModal() { await refreshSessionBadge(); openModal("authModal"); }
 
-    function translateAuthError(msg) {
-      const m = String(msg || "");
-      if (m.includes("Invalid login credentials")) return t("invalidCredentials");
-      if (m.includes("User already registered")) return t("emailExists");
-      if (m.includes("Password should be at least")) return t("shortPassword");
-      if (m.includes("Unable to validate email")) return t("invalidEmail");
-      if (m.includes("Email not confirmed")) return t("emailNotConfirmed");
-      return m;
-    }
-
     async function signIn() {
       const email = document.getElementById("emailInput").value.trim();
       const password = document.getElementById("passwordInput").value;
-      if (!email || !password) { showToast("missingCredentials", "error"); return; }
+      if (!email || !password) { showToast("أدخل البريد وكلمة المرور", "error"); return; }
       const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) showToast(translateAuthError(error.message), "error");
-      else { await refreshSessionBadge(); showToast("signedIn"); closeModal("authModal"); }
+      if (error) showToast(error.message, "error");
+      else { await refreshSessionBadge(); showToast("تم تسجيل الدخول", "success"); closeModal("authModal"); }
     }
 
     async function signUp() {
       const email = document.getElementById("emailInput").value.trim();
       const password = document.getElementById("passwordInput").value;
-      if (!email || !password) { showToast("missingCredentials", "error"); return; }
-      if (password.length < 6) { showToast("shortPassword", "error"); return; }
+      if (!email || !password) { showToast("أدخل البريد وكلمة المرور", "error"); return; }
+      if (password.length < 6) { showToast("كلمة المرور 6 أحرف على الأقل", "error"); return; }
       const { error } = await db.auth.signUp({ email, password });
-      if (error) showToast(translateAuthError(error.message), "error");
-      else { await refreshSessionBadge(); showToast("accountCreated"); }
+      if (error) showToast(error.message, "error");
+      else { await refreshSessionBadge(); showToast("تم إنشاء الحساب!", "success"); }
     }
 
     async function signOut() {
       const { error } = await db.auth.signOut();
       if (error) showToast(error.message, "error");
-      else { await refreshSessionBadge(); showToast("signedOut"); }
+      else { await refreshSessionBadge(); showToast("تم تسجيل الخروج", "success"); }
     }
 
     async function resetPassword() {
       const email = document.getElementById("emailInput").value.trim();
-      if (!email) { showToast("enterEmailFirst", "error"); return; }
+      if (!email) { showToast("أدخل بريدك أولاً", "error"); return; }
       const { error } = await db.auth.resetPasswordForEmail(email);
-      if (error) showToast(translateAuthError(error.message), "error");
-      else showToast("resetSent");
+      if (error) showToast(error.message, "error");
+      else showToast("تم إرسال رابط إعادة التعيين", "success");
     }
 
-    function openSettingsModal() {
-      document.getElementById("langSelect").value = prefs.lang;
-      document.getElementById("themeSelect").value = prefs.theme;
-      document.getElementById("accentSelect").value = prefs.accent;
-      document.getElementById("soundDefaultCheckbox").checked = prefs.unmuteByDefault;
-      openModal("settingsModal");
-    }
+    /* ===== SETTINGS ===== */
+    function openSettingsModal() { openModal("settingsModal"); }
+    function openSearchModal() { openModal("searchModal"); }
+    function openFriendsModal() { openModal("friendsModal"); }
+    function openMessagesModal() { openModal("messagesModal"); }
 
     function saveSettings() {
       prefs = {
@@ -1289,7 +1163,7 @@
       applyPreferences();
       syncFeedMuteState();
       closeModal("settingsModal");
-      showToast("settingsSaved");
+      showToast("تم حفظ الإعدادات", "success");
     }
 
     function syncFeedMuteState() {
@@ -1310,12 +1184,11 @@
         if (saveBtn) {
           const isSaved = savedIds.has(vidId);
           saveBtn.classList.toggle("active", isSaved);
-          const label = saveBtn.querySelector(".save-label");
-          if (label) label.textContent = isSaved ? t("saved") : t("save");
         }
       });
     }
 
+    /* ===== FEED LOADING ===== */
     async function loadFeed(category) {
       if (feedAbortController) feedAbortController.abort();
       feedAbortController = new AbortController();
@@ -1327,11 +1200,11 @@
     async function loadTrending(signal) {
       cleanupObservers();
       feedEl.classList.add("trending-mode");
-      feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loading"))}</div>`;
+      feedEl.innerHTML = `<div class="empty">${escapeHtml(BASE_AR.loading)}</div>`;
       const { data, error } = await db.from("trending_items").select("*").eq("is_active", true).order("trend_score", { ascending: false }).limit(30);
       if (signal?.aborted) return;
       if (error || !data || data.length === 0) {
-        feedEl.innerHTML = `<div class="empty">${t("emptyTrending")}</div>`;
+        feedEl.innerHTML = `<div class="empty">${BASE_AR.emptyTrending}</div>`;
         return;
       }
       const grid = document.createElement("div");
@@ -1340,15 +1213,9 @@
         const card = document.createElement("div");
         card.className = "trending-card";
         card.innerHTML = `
-          <div class="trending-meta">
-            <span class="trend-badge">#${escapeHtml(item.topic_tag || "trend")}</span>
-            <span>${escapeHtml(t("scoreLabel"))}: ${Number(item.trend_score || 0)}</span>
-          </div>
+          <div class="trending-meta"><span class="trend-badge">#${escapeHtml(item.topic_tag || "trend")}</span><span>النقاط: ${Number(item.trend_score || 0)}</span></div>
           <h3>${escapeHtml(item.title || "")}</h3>
-          <div class="trending-meta">
-            <span>${escapeHtml(item.source_name || "")}</span>
-            <span>${escapeHtml(item.license_note || "")}</span>
-          </div>
+          <div class="trending-meta"><span>${escapeHtml(item.source_name || "")}</span><span>${escapeHtml(item.license_note || "")}</span></div>
           ${item.video_url ? `<video src="${escapeHtml(item.video_url)}" controls preload="metadata" playsinline></video>` : ""}
         `;
         grid.appendChild(card);
@@ -1361,19 +1228,13 @@
     async function loadVideos(category, signal) {
       cleanupObservers();
       feedEl.classList.remove("trending-mode");
-      feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loading"))}</div>`;
+      feedEl.innerHTML = `<div class="empty">${escapeHtml(BASE_AR.loading)}</div>`;
       let query = db.from("videos").select("*").order("created_at", { ascending: false });
       if (category !== "all") query = query.eq("category", category);
       const { data, error } = await query;
       if (signal?.aborted) return;
-      if (error) {
-        feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loadError"))}</div>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        feedEl.innerHTML = `<div class="empty">${t("empty")}</div>`;
-        return;
-      }
+      if (error) { feedEl.innerHTML = `<div class="empty">${escapeHtml(BASE_AR.loadError)}</div>`; return; }
+      if (!data || data.length === 0) { feedEl.innerHTML = `<div class="empty">${BASE_AR.empty}</div>`; return; }
       feedEl.innerHTML = "";
       const fragment = document.createDocumentFragment();
       data.forEach((video) => fragment.appendChild(createVideoCard(video)));
@@ -1389,24 +1250,44 @@
       const isLiked = likedIds.has(idStr);
       const isSaved = savedIds.has(idStr);
       const safeId = escapeHtml(idStr);
+      const username = "user_" + (video.user_id ? String(video.user_id).slice(0, 6) : "anon");
 
       card.innerHTML = `
         <video src="${escapeHtml(video.video_url || "")}" playsinline loop ${sessionMuted ? "muted" : ""} preload="metadata"></video>
-        <button class="mute-btn" type="button" aria-label="Toggle sound">${sessionMuted ? "🔇" : "🔊"}</button>
+
+        <button class="float-link" type="button" aria-label="رابط الفيديو" onclick="copyVideoLink('${safeId}')">🔗</button>
+        <button class="mute-btn" type="button" aria-label="كتم الصوت">${sessionMuted ? "🔇" : "🔊"}</button>
+
         <div class="overlay">
+          <div class="avatar-action">
+            <div class="avatar-circle">👤</div>
+            <div class="avatar-plus" onclick="openAuthModal()">+</div>
+          </div>
+
           <button type="button" class="action like-btn ${isLiked ? "active" : ""}" onclick="toggleLike('${safeId}', this)">
             <span class="icon">❤️</span><span class="like-count">${Number(video.likes_count || 0)}</span>
           </button>
+
           <button type="button" class="action comment-btn" onclick="openCommentsModal('${safeId}')">
             <span class="icon">💬</span><span class="comment-count">${Number(video.comments_count || (localComments[idStr]?.length || 0))}</span>
           </button>
+
           <button type="button" class="action save-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${safeId}', this)">
-            <span class="icon">🔖</span><span class="save-label">${isSaved ? t("saved") : t("save")}</span>
+            <span class="icon">🔖</span><span class="save-label">${isSaved ? "Saved" : "Save"}</span>
           </button>
+
+          <button type="button" class="action share-btn" onclick="shareVideo('${safeId}')">
+            <span class="icon">↗️</span><span class="share-label">Partager</span>
+          </button>
+
+          <div class="sound-disc">🎵</div>
         </div>
+
         <div class="info">
-          <h3>${escapeHtml(video.title || "")}</h3>
-          <p>${escapeHtml(video.description || "")}</p>
+          <div class="dots"><span class="active"></span><span></span></div>
+          <div class="username">@${escapeHtml(username)} <span class="badge-photo">Photo</span></div>
+          <div class="description">${escapeHtml(video.title || "")} ${escapeHtml(video.description || "")}</div>
+          <span class="ad-badge">Publicité</span>
         </div>
       `;
 
@@ -1430,9 +1311,7 @@
           if (entry.isIntersecting) {
             vid.muted = sessionMuted;
             vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
-          } else {
-            vid.pause();
-          }
+          } else vid.pause();
         });
       }, { threshold: 0.6 });
       observer.observe(card);
@@ -1440,11 +1319,12 @@
       return card;
     }
 
+    /* ===== LIKE / SAVE / COMMENTS ===== */
     async function toggleLike(videoId, btn) {
       if (!currentUser) {
         try { const { data } = await db.auth.getUser(); currentUser = data?.user || null; } catch {}
       }
-      if (!currentUser) { showToast("loginRequiredLike", "error"); return; }
+      if (!currentUser) { showToast("سجّل الدخول للإعجاب", "error"); return; }
       const idStr = String(videoId);
       const countEl = btn.querySelector(".like-count");
       const count = Number(countEl.textContent || 0);
@@ -1456,7 +1336,7 @@
         btn.classList.remove("active");
         countEl.textContent = Math.max(0, count - 1);
         persistSets();
-        showToast("unliked");
+        showToast("تم إلغاء الإعجاب", "success");
         return;
       }
 
@@ -1466,7 +1346,7 @@
       btn.classList.add("active");
       countEl.textContent = count + 1;
       persistSets();
-      showToast("liked");
+      showToast("أعجبك!", "success");
     }
 
     function toggleSave(videoId, btn) {
@@ -1475,21 +1355,35 @@
       if (savedIds.has(idStr)) {
         savedIds.delete(idStr);
         btn.classList.remove("active");
-        if (labelEl) labelEl.textContent = t("save");
-        showToast("unsavedToast");
+        if (labelEl) labelEl.textContent = "Save";
+        showToast("تمت الإزالة من المحفوظات", "success");
       } else {
         savedIds.add(idStr);
         btn.classList.add("active");
-        if (labelEl) labelEl.textContent = t("saved");
-        showToast("savedToast");
+        if (labelEl) labelEl.textContent = "Saved";
+        showToast("تم الحفظ", "success");
       }
       persistSets();
     }
 
+    async function copyVideoLink(videoId) {
+      const url = location.origin + location.pathname + "?v=" + encodeURIComponent(videoId);
+      try { await navigator.clipboard.writeText(url); showToast("تم نسخ الرابط", "success"); }
+      catch { showToast("تعذر النسخ", "error"); }
+    }
+
+    async function shareVideo(videoId) {
+      const url = location.origin + location.pathname + "?v=" + encodeURIComponent(videoId);
+      if (navigator.share) {
+        try { await navigator.share({ title: "Nibra", url }); } catch {}
+      } else {
+        await copyVideoLink(videoId);
+      }
+    }
+
     async function openCommentsModal(videoId) {
       activeCommentVideoId = String(videoId);
-      const input = document.getElementById("commentInput");
-      if (input) input.value = "";
+      document.getElementById("commentInput").value = "";
       openModal("commentsModal");
       await renderComments();
     }
@@ -1497,158 +1391,134 @@
     async function renderComments() {
       if (!activeCommentVideoId) return;
       const list = document.getElementById("commentsList");
-      if (!list) return;
-      list.innerHTML = `<div class="comment-item"><span>${escapeHtml(t("loading"))}</span></div>`;
+      list.innerHTML = `<div class="comment-item"><span>جارٍ التحميل...</span></div>`;
       const { data, error } = await db.from("comments").select("id, user_id, content, created_at").eq("video_id", activeCommentVideoId).order("created_at", { ascending: false }).limit(40);
       if (!error && Array.isArray(data)) {
-        if (data.length === 0) { list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`; return; }
+        if (data.length === 0) { list.innerHTML = `<div class="comment-item"><span>لا توجد تعليقات</span></div>`; return; }
         list.innerHTML = data.map((row) => {
           const canDelete = currentUser && row.user_id === currentUser.id;
           const safeRowId = escapeHtml(String(row.id));
-          return `<div class="comment-item"><span>${escapeHtml(row.content)}</span>${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${safeRowId}')">${t("delete")}</button>` : ""}</div>`;
+          return `<div class="comment-item"><span>${escapeHtml(row.content)}</span>${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${safeRowId}')">حذف</button>` : ""}</div>`;
         }).join("");
         return;
       }
       const fallbackRows = localComments[activeCommentVideoId] || [];
       list.innerHTML = fallbackRows.length
         ? fallbackRows.map((text) => `<div class="comment-item"><span>${escapeHtml(text)}</span></div>`).join("")
-        : `<div class="comment-item"><span>${t("noComments")}</span></div>`;
+        : `<div class="comment-item"><span>لا توجد تعليقات</span></div>`;
     }
 
     async function submitComment() {
       const input = document.getElementById("commentInput");
-      if (!input || !activeCommentVideoId) return;
       const content = input.value.trim();
-      if (!content) { showToast("commentRequired", "error"); return; }
-
+      if (!content) { showToast("اكتب تعليقاً أولاً", "error"); return; }
       let user = currentUser;
       if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
-
       if (user) {
         const { error } = await db.from("comments").insert({ video_id: activeCommentVideoId, user_id: user.id, content });
         if (error) pushLocalComment(activeCommentVideoId, content);
-      } else {
-        pushLocalComment(activeCommentVideoId, content);
-      }
-
+      } else pushLocalComment(activeCommentVideoId, content);
       input.value = "";
-      const selector = `.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`;
-      const countEl = document.querySelector(selector);
+      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
       if (countEl) countEl.textContent = Number(countEl.textContent || 0) + 1;
-
       await renderComments();
-      showToast("commentPosted");
+      showToast("تم نشر التعليق", "success");
     }
 
     async function deleteComment(commentId) {
       const { error } = await db.from("comments").delete().eq("id", commentId);
       if (error) { showToast(error.message, "error"); return; }
-      if (activeCommentVideoId) {
-        const selector = `.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`;
-        const countEl = document.querySelector(selector);
-        if (countEl) countEl.textContent = Math.max(0, Number(countEl.textContent || 0) - 1);
-      }
+      const countEl = document.querySelector(`.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`);
+      if (countEl) countEl.textContent = Math.max(0, Number(countEl.textContent || 0) - 1);
       await renderComments();
-      showToast("commentDeleted");
+      showToast("تم حذف التعليق", "success");
     }
 
     function pushLocalComment(videoId, content) {
       if (!localComments[videoId]) localComments[videoId] = [];
       localComments[videoId].unshift(content);
-      if (localComments[videoId].length > MAX_LOCAL_COMMENTS) localComments[videoId].length = MAX_LOCAL_COMMENTS;
+      if (localComments[videoId].length > 100) localComments[videoId].length = 100;
       try { localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments)); } catch {}
     }
 
-    async function openLiveModal() { await refreshSessionBadge(); openModal("liveModal"); applyPreferences(); }
-
-    function setLiveLayout(layout) {
-      if (!["spotlight", "grid", "pip"].includes(layout)) return;
-      liveLayout = layout;
-      renderLiveStage();
+    /* ===== SEARCH ===== */
+    async function performSearch() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!term) { showToast("أدخل كلمة بحث", "error"); return; }
+      closeModal("searchModal");
+      feedEl.classList.remove("trending-mode");
+      feedEl.innerHTML = `<div class="empty">جارٍ البحث...</div>`;
+      const { data, error } = await db.from("videos").select("*").order("created_at", { ascending: false }).limit(100);
+      if (error) { feedEl.innerHTML = `<div class="empty">فشل البحث</div>`; return; }
+      const filtered = (data || []).filter((v) =>
+        (v.title || "").toLowerCase().includes(term) ||
+        (v.description || "").toLowerCase().includes(term)
+      );
+      if (filtered.length === 0) { feedEl.innerHTML = `<div class="empty">لا نتائج</div>`; return; }
+      feedEl.innerHTML = "";
+      filtered.forEach((v) => feedEl.appendChild(createVideoCard(v)));
+      updateFeedLabels();
     }
 
+    /* ===== LIVE STUDIO ===== */
+    async function openLiveModal() { await refreshSessionBadge(); openModal("liveModal"); applyPreferences(); }
+    function setLiveLayout(layout) { if (!["spotlight", "grid", "pip"].includes(layout)) return; liveLayout = layout; renderLiveStage(); }
     function inviteGuest() {
       const input = document.getElementById("guestNameInput");
-      if (!input) return;
       const raw = input.value.trim();
-      if (!raw) { showToast("guestRequired", "error"); return; }
-      if (liveParticipants.some((p) => p.name.toLowerCase() === raw.toLowerCase())) { showToast("guestDuplicate", "error"); return; }
-      liveParticipants.push({ id: "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), name: raw, isHost: false, muted: false });
+      if (!raw) { showToast("أدخل اسم الضيف", "error"); return; }
+      if (liveParticipants.some((p) => p.name.toLowerCase() === raw.toLowerCase())) { showToast("الضيف مضاف مسبقاً", "error"); return; }
+      liveParticipants.push({ id: "guest_" + Date.now(), name: raw, isHost: false, muted: false });
       input.value = "";
       renderLiveStage();
-      showToast("guestAdded");
+      showToast("تمت إضافة الضيف", "success");
     }
-
-    function promoteGuestToHost(id) {
-      const target = liveParticipants.find((p) => p.id === id);
-      if (!target) return;
-      liveParticipants = liveParticipants.map((p) => ({ ...p, isHost: p.id === id }));
-      renderLiveStage();
-      showToast("hostChanged");
-    }
-
-    function toggleGuestMute(id) {
-      const target = liveParticipants.find((p) => p.id === id);
-      if (!target) return;
-      target.muted = !target.muted;
-      renderLiveStage();
-    }
-
+    function promoteGuestToHost(id) { liveParticipants = liveParticipants.map((p) => ({ ...p, isHost: p.id === id })); renderLiveStage(); showToast("تم تحديث المستضيف", "success"); }
+    function toggleGuestMute(id) { const t = liveParticipants.find((p) => p.id === id); if (!t) return; t.muted = !t.muted; renderLiveStage(); }
     function removeGuest(id) {
       if (id === "host") return;
-      const removed = liveParticipants.find((p) => p.id === id);
       liveParticipants = liveParticipants.filter((p) => p.id !== id);
-      if (removed?.isHost && liveParticipants[0]) liveParticipants[0].isHost = true;
       if (!liveParticipants.some((p) => p.isHost) && liveParticipants[0]) liveParticipants[0].isHost = true;
       renderLiveStage();
     }
 
     function renderLiveStage() {
       const stage = document.getElementById("liveStage");
-      const hostTile = document.getElementById("hostTile");
       const hostTag = document.getElementById("hostTag");
       const strip = document.getElementById("liveGuestsStrip");
       const list = document.getElementById("participantsList");
-      if (!stage || !hostTile || !strip || !list) return;
-
+      if (!stage || !hostTag || !strip || !list) return;
       stage.className = "live-stage layout-" + liveLayout;
       const host = liveParticipants.find((p) => p.isHost) || liveParticipants[0];
       if (!host) return;
-      if (hostTag) hostTag.textContent = `👑 ${host.name} (${t("hostBadge")})`;
-
+      hostTag.textContent = `👑 ${host.name} (المستضيف)`;
       strip.innerHTML = liveParticipants.filter((p) => p.id !== host.id).map((p) => {
-        const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase() || "?");
-        return `<div class="live-tile"><div class="live-guest-avatar">${initial}</div><div class="live-tag">${p.muted ? "🔇" : "🎙️"} ${escapeHtml(p.name)}</div></div>`;
+        const initial = escapeHtml((p.name || "?").charAt(0).toUpperCase());
+        return `<div class="live-tile"><div class="live-tag">${p.muted ? "🔇" : "🎙️"} ${escapeHtml(p.name)}</div></div>`;
       }).join("");
-
       list.innerHTML = liveParticipants.map((p) => {
         const safePid = escapeHtml(p.id);
-        return `
-          <div class="participant-row">
-            <span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
-            <div class="participant-actions">
-              ${!p.isHost ? `<button type="button" class="secondary-btn" onclick="promoteGuestToHost('${safePid}')">${t("makeHost")}</button>` : ""}
-              <button type="button" class="secondary-btn" onclick="toggleGuestMute('${safePid}')">${p.muted ? t("unmuteGuest") : t("muteGuest")}</button>
-              ${p.id !== "host" ? `<button type="button" class="danger-btn" onclick="removeGuest('${safePid}')">${t("removeGuest")}</button>` : ""}
-            </div>
-          </div>
-        `;
+        return `<div class="participant-row"><span>${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.muted ? "🔇" : ""}</span>
+          <div class="participant-actions">
+            ${!p.isHost ? `<button type="button" class="secondary-btn" onclick="promoteGuestToHost('${safePid}')">تعيين مستضيف</button>` : ""}
+            <button type="button" class="secondary-btn" onclick="toggleGuestMute('${safePid}')">${p.muted ? "فتح الصوت" : "كتم"}</button>
+            ${p.id !== "host" ? `<button type="button" class="danger-btn" onclick="removeGuest('${safePid}')">إزالة</button>` : ""}
+          </div></div>`;
       }).join("");
     }
 
     async function startLiveMedia() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("cameraUnsupported", "error"); return false; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("الكاميرا غير مدعومة", "error"); return false; }
       if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
       try {
         liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: true });
       } catch {
         try {
           liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: false });
-          showToast("micBlocked", "success");
+          showToast("الميكروفون محجوب؛ معاينة الفيديو فقط", "success");
         } catch (err) {
           if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
-          const msg = !window.isSecureContext ? t("cameraInsecure") : (err?.name === "NotAllowedError" ? t("cameraDenied") : (err?.message || t("cameraDenied")));
-          showToast(msg, "error");
+          showToast("تم رفض إذن الكاميرا", "error");
           return false;
         }
       }
@@ -1663,119 +1533,94 @@
       else stopLiveStream();
       applyPreferences();
     }
-
     async function switchCamera() {
       liveFacingMode = liveFacingMode === "user" ? "environment" : "user";
       liveMirrored = liveFacingMode === "user";
       document.getElementById("livePreview")?.classList.toggle("mirrored", liveMirrored);
       if (isLiveActive) await startLiveMedia();
     }
-
     function toggleMic() {
       liveMicMuted = !liveMicMuted;
       if (liveStream) liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
-      const btn = document.getElementById("micToggleBtn");
-      if (btn) btn.textContent = liveMicMuted ? "🔇 Mic Off" : "🎤 Mic On";
+      document.getElementById("micToggleBtn").textContent = liveMicMuted ? "🔇 مكتوم" : "🎤 الميكروفون";
     }
-
-    function toggleMirror() {
-      liveMirrored = !liveMirrored;
-      document.getElementById("livePreview")?.classList.toggle("mirrored", liveMirrored);
-    }
-
+    function toggleMirror() { liveMirrored = !liveMirrored; document.getElementById("livePreview")?.classList.toggle("mirrored", liveMirrored); }
     function toggleLiveFullscreen() {
       const card = document.getElementById("liveModalCard");
       const btn = document.getElementById("expandLiveBtn");
       if (!card) return;
       const expanded = card.classList.toggle("live-studio-expanded");
-      if (btn) btn.textContent = expanded ? "🗗 Compact" : "⛶ Fullscreen";
+      if (btn) btn.textContent = expanded ? "🗗 تصغير" : "⛶ ملء الشاشة";
     }
-
     function stopLiveStream() {
       if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
       const preview = document.getElementById("livePreview");
       if (preview) { preview.srcObject = null; try { preview.load(); } catch {} }
       document.getElementById("liveModalCard")?.classList.remove("live-studio-expanded");
-      const btn = document.getElementById("expandLiveBtn");
-      if (btn) btn.textContent = "⛶ Fullscreen";
       isLiveActive = false;
     }
-
     function closeLiveModal() { stopLiveStream(); applyPreferences(); closeModal("liveModal"); }
 
+    /* ===== UPLOAD ===== */
     async function openUploadModal(kind = "short") {
       currentUploadKind = kind;
       applyPreferences();
       let user = currentUser;
       if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
-      if (!user) { showToast("loginRequiredUpload", "error"); await openAuthModal(); }
+      if (!user) { showToast("سجّل الدخول أولاً", "error"); await openAuthModal(); }
       else openModal("uploadModal");
     }
 
     async function uploadVideo() {
       if (isUploading) return;
-
-      const titleEl = document.getElementById("videoTitle");
-      const descEl = document.getElementById("videoDescription");
-      const catEl = document.getElementById("videoCategory");
-      const fileEl = document.getElementById("videoFile");
-
-      const title = titleEl.value.trim();
-      const description = descEl.value.trim();
-      const category = catEl.value;
-      const file = fileEl.files[0];
-
-      if (!title || !file) { showToast("titleAndFileRequired", "error"); return; }
-      if (!file.type || !file.type.startsWith("video/")) { showToast("invalidFileType", "error"); return; }
-      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast("fileTooLarge", "error"); return; }
-
+      const title = document.getElementById("videoTitle").value.trim();
+      const description = document.getElementById("videoDescription").value.trim();
+      const category = document.getElementById("videoCategory").value;
+      const file = document.getElementById("videoFile").files[0];
+      if (!title || !file) { showToast("العنوان والملف مطلوبان", "error"); return; }
+      if (!file.type || !file.type.startsWith("video/")) { showToast("اختر ملف فيديو صالحاً", "error"); return; }
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast("الملف كبير جداً", "error"); return; }
       let user = currentUser;
       if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
-      if (!user) { showToast("loginRequiredUpload", "error"); return; }
+      if (!user) { showToast("سجّل الدخول أولاً", "error"); return; }
 
       isUploading = true;
       const uploadBtn = document.getElementById("uploadSubmitBtn");
       uploadBtn.disabled = true;
-      uploadBtn.textContent = t("uploadingBtn");
-      showToast("uploading");
+      uploadBtn.textContent = "جارٍ الرفع...";
+      showToast("جارٍ رفع الفيديو...", "success");
 
       try {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const prefix = currentUploadKind === "long" ? "long_" : "";
-        const fileName = `${Date.now()}_${prefix}${safeName}`;
-
+        const fileName = `${Date.now()}_${currentUploadKind === "long" ? "long_" : ""}${safeName}`;
         const { error: uploadError } = await db.storage.from("videos").upload(fileName, file);
-        if (uploadError) { showToast(t("uploadError") + uploadError.message, "error"); return; }
-
+        if (uploadError) { showToast("خطأ: " + uploadError.message, "error"); return; }
         const { data: urlData } = db.storage.from("videos").getPublicUrl(fileName);
-        if (!urlData || !urlData.publicUrl) { showToast(t("uploadError") + "Failed to get public URL", "error"); return; }
-
-        const { error: dbError } = await db.from("videos").insert({
-          title, description, category, video_url: urlData.publicUrl, user_id: user.id
-        });
-        if (dbError) { showToast(t("saveError") + dbError.message, "error"); return; }
-
-        titleEl.value = "";
-        descEl.value = "";
-        fileEl.value = "";
-        showToast("uploadSuccess");
+        if (!urlData?.publicUrl) { showToast("فشل الحصول على الرابط", "error"); return; }
+        const { error: dbError } = await db.from("videos").insert({ title, description, category, video_url: urlData.publicUrl, user_id: user.id });
+        if (dbError) { showToast("خطأ: " + dbError.message, "error"); return; }
+        document.getElementById("videoTitle").value = "";
+        document.getElementById("videoDescription").value = "";
+        document.getElementById("videoFile").value = "";
+        showToast("تم الرفع بنجاح!", "success");
         closeModal("uploadModal");
         loadFeed(currentCategory === "trending" ? "all" : currentCategory);
       } finally {
         isUploading = false;
         uploadBtn.disabled = false;
-        uploadBtn.textContent = t("upload");
+        uploadBtn.textContent = "رفع";
       }
     }
 
+    /* ===== MODAL BACKDROP ===== */
     document.querySelectorAll(".modal").forEach((modal) => {
       modal.addEventListener("click", (e) => {
         if (e.target === modal && modal.id !== "liveModal") modal.classList.remove("show");
       });
     });
 
+    /* ===== INIT ===== */
     db.auth.onAuthStateChange(() => { refreshSessionBadge(); });
-
     applyPreferences();
     loadFeed(currentCategory);
   </script>
