@@ -40,18 +40,18 @@
 
     .app { height: 100vh; display: flex; flex-direction: column; }
 
-    /* ===== Top Bar (TikTok Style) ===== */
+    /* Top Bar TikTok Style */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 10;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 40%, transparent);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 30%, transparent);
       padding: 0.9rem 0.9rem 0.5rem;
       display: flex;
       justify-content: flex-start;
-      gap: 0.85rem;
+      gap: 1rem;
       overflow-x: auto;
       scrollbar-width: none;
       align-items: center;
@@ -63,10 +63,10 @@
 
     .cat {
       color: rgba(255, 255, 255, 0.65);
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 0.35rem 0.2rem;
+      padding: 0.35rem 0.15rem;
       white-space: nowrap;
       background: transparent;
       border: none;
@@ -84,8 +84,8 @@
       content: "";
       position: absolute;
       bottom: -2px;
-      left: 20%;
-      right: 20%;
+      left: 25%;
+      right: 25%;
       height: 3px;
       border-radius: 2px;
       background: var(--accent);
@@ -149,7 +149,7 @@
       background: #000;
     }
 
-    /* ===== Video Card ===== */
+    /* Video Card */
     .video-card {
       position: relative;
       height: 100vh;
@@ -166,37 +166,34 @@
       object-fit: contain;
     }
 
-    /* Mute Button */
     .mute-btn {
       position: absolute;
       top: 80px;
       inset-inline-end: 1rem;
       z-index: 6;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
       color: #fff;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease;
     }
-    .mute-btn:active { transform: scale(0.92); }
 
-    /* ===== Right Side Overlay ===== */
+    /* Right Side Overlay */
     .overlay {
       position: absolute;
-      bottom: 96px;
-      inset-inline-end: 0.7rem;
+      bottom: 90px;
+      inset-inline-end: 0.6rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.1rem;
+      gap: 1.3rem;
       z-index: 5;
     }
 
@@ -206,25 +203,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-      user-select: none;
-      gap: 0.25rem;
-      min-width: 56px;
+      gap: 0.3rem;
+      min-width: 60px;
       padding: 0;
-      transition: transform 0.15s ease;
     }
+
     .action:active { transform: scale(0.92); }
 
     .action .icon {
-      font-size: 2.5rem;
+      font-size: 2.9rem;
       line-height: 1;
-      transition: transform 0.15s ease;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
     }
+
     .action.active .icon {
       transform: scale(1.15);
       color: var(--accent);
@@ -234,18 +230,17 @@
     .action .like-count,
     .action .comment-count,
     .action .save-label {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
       color: #fff;
     }
 
-    /* ===== Bottom Info ===== */
+    /* Bottom Info */
     .info {
       position: absolute;
-      bottom: 96px;
+      bottom: 90px;
       inset-inline-start: 1rem;
-      inset-inline-end: 5.2rem;
+      inset-inline-end: 5.5rem;
       color: #fff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       z-index: 5;
@@ -255,24 +250,23 @@
     }
 
     .info h3 {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 800;
       line-height: 1.25;
-      color: #fff;
     }
+
     .info p {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 500;
       opacity: 0.95;
       line-height: 1.4;
-      color: #fff;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    /* ===== Bottom Bar ===== */
+    /* Bottom Bar TikTok Style */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -282,7 +276,7 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 0.55rem 0.4rem 0.7rem;
+      padding: 0.55rem 0.4rem 0.75rem;
       border-top: 1px solid var(--border);
       z-index: 10;
       backdrop-filter: blur(10px);
@@ -292,63 +286,54 @@
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.85);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
       cursor: pointer;
       padding: 0.25rem 0.5rem;
-      min-width: 58px;
-      transition: color 0.15s ease, transform 0.15s ease;
+      min-width: 62px;
     }
+
     .bottom-bar button:active { transform: scale(0.92); }
 
     .bottom-bar button span:first-child {
-      font-size: 1.55rem;
+      font-size: 1.9rem;
       line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .bottom-bar .big {
       background: linear-gradient(135deg, var(--accent), #16a34a);
       color: var(--accent-ink);
-      padding: 0;
       border-radius: 14px;
-      font-weight: 700;
-      font-size: 1.9rem;
-      line-height: 1;
-      width: 62px;
-      height: 42px;
+      width: 66px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45);
       position: relative;
-      overflow: hidden;
     }
 
     .bottom-bar .big::before {
       content: "";
       position: absolute;
-      inset: 2px;
+      inset: 3px;
       background: #ffffff;
       border-radius: 11px;
-      z-index: 0;
     }
+
     .bottom-bar .big::after {
       content: "+";
       position: relative;
-      z-index: 1;
       color: #000;
       font-weight: 900;
-      font-size: 1.8rem;
+      font-size: 2rem;
       line-height: 1;
-      margin-top: -3px;
     }
+
     .bottom-bar .big span { display: none; }
 
     .empty {
@@ -362,7 +347,7 @@
       line-height: 1.6;
     }
 
-    /* ===== Modals ===== */
+    /* Modals */
     .modal {
       position: fixed;
       inset: 0;
@@ -838,9 +823,6 @@
   <script>
     "use strict";
 
-    /* ============================================================
-     * CONSTANTS
-     * ============================================================ */
     const SUPABASE_URL = "https://ylpvommezygqpcynqwaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_58LpF_9Yi_AUuU6vcMExCw_EKw803uU";
     const PREFS_STORAGE_KEY = "nibra_preferences_v2";
@@ -1079,9 +1061,6 @@
 
     const DEFAULT_PREFS = { lang: "en", theme: "dark", accent: "#22c55e", unmuteByDefault: false };
 
-    /* ============================================================
-     * STATE
-     * ============================================================ */
     let prefs = loadJson(PREFS_STORAGE_KEY, DEFAULT_PREFS, true);
     let savedIds = new Set(loadJson(SAVED_STORAGE_KEY, [], false));
     let likedIds = new Set(loadJson(LIKED_STORAGE_KEY, [], false));
@@ -1104,9 +1083,6 @@
     let liveMirrored = true;
     let liveParticipants = [{ id: "host", name: "Host", isHost: true, muted: false }];
 
-    /* ============================================================
-     * UTILITIES
-     * ============================================================ */
     function loadJson(key, fallback, isObject) {
       try {
         const parsed = JSON.parse(localStorage.getItem(key) || "null");
@@ -1145,9 +1121,7 @@
     }
 
     function cleanupObservers() {
-      activeObservers.forEach((obs) => {
-        try { obs.disconnect(); } catch {}
-      });
+      activeObservers.forEach((obs) => { try { obs.disconnect(); } catch {} });
       activeObservers.clear();
     }
 
@@ -1161,19 +1135,9 @@
       showToast._timer = setTimeout(() => { toastEl.className = "toast"; }, 3000);
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("show");
-    }
+    function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add("show"); }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("show"); }
 
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove("show");
-    }
-
-    /* ============================================================
-     * PREFERENCES
-     * ============================================================ */
     function applyPreferences() {
       document.documentElement.lang = prefs.lang;
       document.documentElement.dir = RTL_LANGS.has(prefs.lang) ? "rtl" : "ltr";
@@ -1182,17 +1146,11 @@
       document.documentElement.style.setProperty("--accent", prefs.accent);
       document.documentElement.style.setProperty("--accent-ink", prefs.theme === "light" ? "#ffffff" : "#000000");
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        el.placeholder = t(el.dataset.i18nPlaceholder);
-      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 
       const uploadTitleEl = document.getElementById("uploadModalTitle");
-      if (uploadTitleEl) {
-        uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
-      }
+      if (uploadTitleEl) uploadTitleEl.textContent = currentUploadKind === "long" ? t("uploadLongTitle") : t("uploadTitle");
 
       const uploadBtn = document.getElementById("uploadSubmitBtn");
       if (uploadBtn) uploadBtn.textContent = isUploading ? t("uploadingBtn") : t("upload");
@@ -1227,10 +1185,7 @@
           loadFeed(currentCategory);
         });
         div.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            div.click();
-          }
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); div.click(); }
         });
         fragment.appendChild(div);
       });
@@ -1248,9 +1203,6 @@
       if ([...select.options].some((o) => o.value === prev)) select.value = prev;
     }
 
-    /* ============================================================
-     * AUTH
-     * ============================================================ */
     async function refreshSessionBadge() {
       const badge = document.getElementById("sessionStatus");
       const signOutBtn = document.getElementById("signOutBtn");
@@ -1272,10 +1224,7 @@
       }
     }
 
-    async function openAuthModal() {
-      await refreshSessionBadge();
-      openModal("authModal");
-    }
+    async function openAuthModal() { await refreshSessionBadge(); openModal("authModal"); }
 
     function translateAuthError(msg) {
       const m = String(msg || "");
@@ -1290,61 +1239,36 @@
     async function signIn() {
       const email = document.getElementById("emailInput").value.trim();
       const password = document.getElementById("passwordInput").value;
-      if (!email || !password) {
-        showToast("missingCredentials", "error");
-        return;
-      }
+      if (!email || !password) { showToast("missingCredentials", "error"); return; }
       const { error } = await db.auth.signInWithPassword({ email, password });
       if (error) showToast(translateAuthError(error.message), "error");
-      else {
-        await refreshSessionBadge();
-        showToast("signedIn");
-        closeModal("authModal");
-      }
+      else { await refreshSessionBadge(); showToast("signedIn"); closeModal("authModal"); }
     }
 
     async function signUp() {
       const email = document.getElementById("emailInput").value.trim();
       const password = document.getElementById("passwordInput").value;
-      if (!email || !password) {
-        showToast("missingCredentials", "error");
-        return;
-      }
-      if (password.length < 6) {
-        showToast("shortPassword", "error");
-        return;
-      }
+      if (!email || !password) { showToast("missingCredentials", "error"); return; }
+      if (password.length < 6) { showToast("shortPassword", "error"); return; }
       const { error } = await db.auth.signUp({ email, password });
       if (error) showToast(translateAuthError(error.message), "error");
-      else {
-        await refreshSessionBadge();
-        showToast("accountCreated");
-      }
+      else { await refreshSessionBadge(); showToast("accountCreated"); }
     }
 
     async function signOut() {
       const { error } = await db.auth.signOut();
       if (error) showToast(error.message, "error");
-      else {
-        await refreshSessionBadge();
-        showToast("signedOut");
-      }
+      else { await refreshSessionBadge(); showToast("signedOut"); }
     }
 
     async function resetPassword() {
       const email = document.getElementById("emailInput").value.trim();
-      if (!email) {
-        showToast("enterEmailFirst", "error");
-        return;
-      }
+      if (!email) { showToast("enterEmailFirst", "error"); return; }
       const { error } = await db.auth.resetPasswordForEmail(email);
       if (error) showToast(translateAuthError(error.message), "error");
       else showToast("resetSent");
     }
 
-    /* ============================================================
-     * SETTINGS
-     * ============================================================ */
     function openSettingsModal() {
       document.getElementById("langSelect").value = prefs.lang;
       document.getElementById("themeSelect").value = prefs.theme;
@@ -1361,9 +1285,7 @@
         unmuteByDefault: document.getElementById("soundDefaultCheckbox").checked
       };
       sessionMuted = !prefs.unmuteByDefault;
-      try {
-        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
-      } catch {}
+      try { localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs)); } catch {}
       applyPreferences();
       syncFeedMuteState();
       closeModal("settingsModal");
@@ -1394,9 +1316,6 @@
       });
     }
 
-    /* ============================================================
-     * FEED LOADING
-     * ============================================================ */
     async function loadFeed(category) {
       if (feedAbortController) feedAbortController.abort();
       feedAbortController = new AbortController();
@@ -1409,12 +1328,7 @@
       cleanupObservers();
       feedEl.classList.add("trending-mode");
       feedEl.innerHTML = `<div class="empty">${escapeHtml(t("loading"))}</div>`;
-      const { data, error } = await db
-        .from("trending_items")
-        .select("*")
-        .eq("is_active", true)
-        .order("trend_score", { ascending: false })
-        .limit(30);
+      const { data, error } = await db.from("trending_items").select("*").eq("is_active", true).order("trend_score", { ascending: false }).limit(30);
       if (signal?.aborted) return;
       if (error || !data || data.length === 0) {
         feedEl.innerHTML = `<div class="empty">${t("emptyTrending")}</div>`;
@@ -1515,10 +1429,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             vid.muted = sessionMuted;
-            vid.play().catch(() => {
-              vid.muted = true;
-              vid.play().catch(() => {});
-            });
+            vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
           } else {
             vid.pause();
           }
@@ -1529,34 +1440,18 @@
       return card;
     }
 
-    /* ============================================================
-     * LIKE / SAVE / COMMENTS
-     * ============================================================ */
     async function toggleLike(videoId, btn) {
       if (!currentUser) {
-        try {
-          const { data } = await db.auth.getUser();
-          currentUser = data?.user || null;
-        } catch {}
+        try { const { data } = await db.auth.getUser(); currentUser = data?.user || null; } catch {}
       }
-      if (!currentUser) {
-        showToast("loginRequiredLike", "error");
-        return;
-      }
+      if (!currentUser) { showToast("loginRequiredLike", "error"); return; }
       const idStr = String(videoId);
       const countEl = btn.querySelector(".like-count");
       const count = Number(countEl.textContent || 0);
 
       if (likedIds.has(idStr)) {
-        const { error } = await db
-          .from("likes")
-          .delete()
-          .eq("user_id", currentUser.id)
-          .eq("video_id", videoId);
-        if (error) {
-          showToast(error.message, "error");
-          return;
-        }
+        const { error } = await db.from("likes").delete().eq("user_id", currentUser.id).eq("video_id", videoId);
+        if (error) { showToast(error.message, "error"); return; }
         likedIds.delete(idStr);
         btn.classList.remove("active");
         countEl.textContent = Math.max(0, count - 1);
@@ -1565,13 +1460,8 @@
         return;
       }
 
-      const { error } = await db
-        .from("likes")
-        .insert({ user_id: currentUser.id, video_id: videoId });
-      if (error && !String(error.message).toLowerCase().includes("duplicate")) {
-        showToast(error.message, "error");
-        return;
-      }
+      const { error } = await db.from("likes").insert({ user_id: currentUser.id, video_id: videoId });
+      if (error && !String(error.message).toLowerCase().includes("duplicate")) { showToast(error.message, "error"); return; }
       likedIds.add(idStr);
       btn.classList.add("active");
       countEl.textContent = count + 1;
@@ -1609,30 +1499,16 @@
       const list = document.getElementById("commentsList");
       if (!list) return;
       list.innerHTML = `<div class="comment-item"><span>${escapeHtml(t("loading"))}</span></div>`;
-
-      const { data, error } = await db
-        .from("comments")
-        .select("id, user_id, content, created_at")
-        .eq("video_id", activeCommentVideoId)
-        .order("created_at", { ascending: false })
-        .limit(40);
-
+      const { data, error } = await db.from("comments").select("id, user_id, content, created_at").eq("video_id", activeCommentVideoId).order("created_at", { ascending: false }).limit(40);
       if (!error && Array.isArray(data)) {
-        if (data.length === 0) {
-          list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`;
-          return;
-        }
+        if (data.length === 0) { list.innerHTML = `<div class="comment-item"><span>${t("noComments")}</span></div>`; return; }
         list.innerHTML = data.map((row) => {
           const canDelete = currentUser && row.user_id === currentUser.id;
           const safeRowId = escapeHtml(String(row.id));
-          return `<div class="comment-item">
-            <span>${escapeHtml(row.content)}</span>
-            ${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${safeRowId}')">${t("delete")}</button>` : ""}
-          </div>`;
+          return `<div class="comment-item"><span>${escapeHtml(row.content)}</span>${canDelete ? `<button type="button" class="comment-del-btn" onclick="deleteComment('${safeRowId}')">${t("delete")}</button>` : ""}</div>`;
         }).join("");
         return;
       }
-
       const fallbackRows = localComments[activeCommentVideoId] || [];
       list.innerHTML = fallbackRows.length
         ? fallbackRows.map((text) => `<div class="comment-item"><span>${escapeHtml(text)}</span></div>`).join("")
@@ -1643,24 +1519,13 @@
       const input = document.getElementById("commentInput");
       if (!input || !activeCommentVideoId) return;
       const content = input.value.trim();
-      if (!content) {
-        showToast("commentRequired", "error");
-        return;
-      }
+      if (!content) { showToast("commentRequired", "error"); return; }
 
       let user = currentUser;
-      if (!user) {
-        try {
-          const { data } = await db.auth.getUser();
-          user = data?.user || null;
-          currentUser = user;
-        } catch {}
-      }
+      if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
 
       if (user) {
-        const { error } = await db
-          .from("comments")
-          .insert({ video_id: activeCommentVideoId, user_id: user.id, content });
+        const { error } = await db.from("comments").insert({ video_id: activeCommentVideoId, user_id: user.id, content });
         if (error) pushLocalComment(activeCommentVideoId, content);
       } else {
         pushLocalComment(activeCommentVideoId, content);
@@ -1677,10 +1542,7 @@
 
     async function deleteComment(commentId) {
       const { error } = await db.from("comments").delete().eq("id", commentId);
-      if (error) {
-        showToast(error.message, "error");
-        return;
-      }
+      if (error) { showToast(error.message, "error"); return; }
       if (activeCommentVideoId) {
         const selector = `.video-card[data-video-id="${CSS.escape(activeCommentVideoId)}"] .comment-count`;
         const countEl = document.querySelector(selector);
@@ -1693,22 +1555,11 @@
     function pushLocalComment(videoId, content) {
       if (!localComments[videoId]) localComments[videoId] = [];
       localComments[videoId].unshift(content);
-      if (localComments[videoId].length > MAX_LOCAL_COMMENTS) {
-        localComments[videoId].length = MAX_LOCAL_COMMENTS;
-      }
-      try {
-        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments));
-      } catch {}
+      if (localComments[videoId].length > MAX_LOCAL_COMMENTS) localComments[videoId].length = MAX_LOCAL_COMMENTS;
+      try { localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(localComments)); } catch {}
     }
 
-    /* ============================================================
-     * LIVE STUDIO
-     * ============================================================ */
-    async function openLiveModal() {
-      await refreshSessionBadge();
-      openModal("liveModal");
-      applyPreferences();
-    }
+    async function openLiveModal() { await refreshSessionBadge(); openModal("liveModal"); applyPreferences(); }
 
     function setLiveLayout(layout) {
       if (!["spotlight", "grid", "pip"].includes(layout)) return;
@@ -1720,20 +1571,9 @@
       const input = document.getElementById("guestNameInput");
       if (!input) return;
       const raw = input.value.trim();
-      if (!raw) {
-        showToast("guestRequired", "error");
-        return;
-      }
-      if (liveParticipants.some((p) => p.name.toLowerCase() === raw.toLowerCase())) {
-        showToast("guestDuplicate", "error");
-        return;
-      }
-      liveParticipants.push({
-        id: "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        name: raw,
-        isHost: false,
-        muted: false
-      });
+      if (!raw) { showToast("guestRequired", "error"); return; }
+      if (liveParticipants.some((p) => p.name.toLowerCase() === raw.toLowerCase())) { showToast("guestDuplicate", "error"); return; }
+      liveParticipants.push({ id: "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), name: raw, isHost: false, muted: false });
       input.value = "";
       renderLiveStage();
       showToast("guestAdded");
@@ -1774,20 +1614,12 @@
       stage.className = "live-stage layout-" + liveLayout;
       const host = liveParticipants.find((p) => p.isHost) || liveParticipants[0];
       if (!host) return;
-
       if (hostTag) hostTag.textContent = `👑 ${host.name} (${t("hostBadge")})`;
 
-      strip.innerHTML = liveParticipants
-        .filter((p) => p.id !== host.id)
-        .map((p) => {
-          const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase() || "?");
-          return `
-            <div class="live-tile">
-              <div class="live-guest-avatar">${initial}</div>
-              <div class="live-tag">${p.muted ? "🔇" : "🎙️"} ${escapeHtml(p.name)}</div>
-            </div>
-          `;
-        }).join("");
+      strip.innerHTML = liveParticipants.filter((p) => p.id !== host.id).map((p) => {
+        const initial = escapeHtml((p.name || "?").trim().charAt(0).toUpperCase() || "?");
+        return `<div class="live-tile"><div class="live-guest-avatar">${initial}</div><div class="live-tag">${p.muted ? "🔇" : "🎙️"} ${escapeHtml(p.name)}</div></div>`;
+      }).join("");
 
       list.innerHTML = liveParticipants.map((p) => {
         const safePid = escapeHtml(p.id);
@@ -1805,72 +1637,43 @@
     }
 
     async function startLiveMedia() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("cameraUnsupported", "error");
-        return false;
-      }
-      if (liveStream) {
-        liveStream.getTracks().forEach((tr) => tr.stop());
-        liveStream = null;
-      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast("cameraUnsupported", "error"); return false; }
+      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
       try {
-        liveStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: liveFacingMode } },
-          audio: true
-        });
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: true });
       } catch {
         try {
-          liveStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: liveFacingMode } },
-            audio: false
-          });
+          liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: liveFacingMode } }, audio: false });
           showToast("micBlocked", "success");
         } catch (err) {
-          if (liveStream) {
-            liveStream.getTracks().forEach((tr) => tr.stop());
-            liveStream = null;
-          }
-          const msg = !window.isSecureContext
-            ? t("cameraInsecure")
-            : (err?.name === "NotAllowedError" ? t("cameraDenied") : (err?.message || t("cameraDenied")));
+          if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
+          const msg = !window.isSecureContext ? t("cameraInsecure") : (err?.name === "NotAllowedError" ? t("cameraDenied") : (err?.message || t("cameraDenied")));
           showToast(msg, "error");
           return false;
         }
       }
-
       liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
       const preview = document.getElementById("livePreview");
-      if (preview) {
-        preview.srcObject = liveStream;
-        preview.classList.toggle("mirrored", liveMirrored);
-      }
+      if (preview) { preview.srcObject = liveStream; preview.classList.toggle("mirrored", liveMirrored); }
       return true;
     }
 
     async function toggleLiveStream() {
-      if (!isLiveActive) {
-        const ok = await startLiveMedia();
-        if (!ok) return;
-        isLiveActive = true;
-      } else {
-        stopLiveStream();
-      }
+      if (!isLiveActive) { const ok = await startLiveMedia(); if (!ok) return; isLiveActive = true; }
+      else stopLiveStream();
       applyPreferences();
     }
 
     async function switchCamera() {
       liveFacingMode = liveFacingMode === "user" ? "environment" : "user";
       liveMirrored = liveFacingMode === "user";
-      const preview = document.getElementById("livePreview");
-      if (preview) preview.classList.toggle("mirrored", liveMirrored);
+      document.getElementById("livePreview")?.classList.toggle("mirrored", liveMirrored);
       if (isLiveActive) await startLiveMedia();
     }
 
     function toggleMic() {
       liveMicMuted = !liveMicMuted;
-      if (liveStream) {
-        liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
-      }
+      if (liveStream) liveStream.getAudioTracks().forEach((tr) => { tr.enabled = !liveMicMuted; });
       const btn = document.getElementById("micToggleBtn");
       if (btn) btn.textContent = liveMicMuted ? "🔇 Mic Off" : "🎤 Mic On";
     }
@@ -1889,47 +1692,24 @@
     }
 
     function stopLiveStream() {
-      if (liveStream) {
-        liveStream.getTracks().forEach((tr) => tr.stop());
-        liveStream = null;
-      }
+      if (liveStream) { liveStream.getTracks().forEach((tr) => tr.stop()); liveStream = null; }
       const preview = document.getElementById("livePreview");
-      if (preview) {
-        preview.srcObject = null;
-        try { preview.load(); } catch {}
-      }
+      if (preview) { preview.srcObject = null; try { preview.load(); } catch {} }
       document.getElementById("liveModalCard")?.classList.remove("live-studio-expanded");
       const btn = document.getElementById("expandLiveBtn");
       if (btn) btn.textContent = "⛶ Fullscreen";
       isLiveActive = false;
     }
 
-    function closeLiveModal() {
-      stopLiveStream();
-      applyPreferences();
-      closeModal("liveModal");
-    }
+    function closeLiveModal() { stopLiveStream(); applyPreferences(); closeModal("liveModal"); }
 
-    /* ============================================================
-     * UPLOAD
-     * ============================================================ */
     async function openUploadModal(kind = "short") {
       currentUploadKind = kind;
       applyPreferences();
       let user = currentUser;
-      if (!user) {
-        try {
-          const { data } = await db.auth.getUser();
-          user = data?.user || null;
-          currentUser = user;
-        } catch {}
-      }
-      if (!user) {
-        showToast("loginRequiredUpload", "error");
-        await openAuthModal();
-      } else {
-        openModal("uploadModal");
-      }
+      if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
+      if (!user) { showToast("loginRequiredUpload", "error"); await openAuthModal(); }
+      else openModal("uploadModal");
     }
 
     async function uploadVideo() {
@@ -1945,31 +1725,13 @@
       const category = catEl.value;
       const file = fileEl.files[0];
 
-      if (!title || !file) {
-        showToast("titleAndFileRequired", "error");
-        return;
-      }
-      if (!file.type || !file.type.startsWith("video/")) {
-        showToast("invalidFileType", "error");
-        return;
-      }
-      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-        showToast("fileTooLarge", "error");
-        return;
-      }
+      if (!title || !file) { showToast("titleAndFileRequired", "error"); return; }
+      if (!file.type || !file.type.startsWith("video/")) { showToast("invalidFileType", "error"); return; }
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast("fileTooLarge", "error"); return; }
 
       let user = currentUser;
-      if (!user) {
-        try {
-          const { data } = await db.auth.getUser();
-          user = data?.user || null;
-          currentUser = user;
-        } catch {}
-      }
-      if (!user) {
-        showToast("loginRequiredUpload", "error");
-        return;
-      }
+      if (!user) { try { const { data } = await db.auth.getUser(); user = data?.user || null; currentUser = user; } catch {} }
+      if (!user) { showToast("loginRequiredUpload", "error"); return; }
 
       isUploading = true;
       const uploadBtn = document.getElementById("uploadSubmitBtn");
@@ -1983,28 +1745,15 @@
         const fileName = `${Date.now()}_${prefix}${safeName}`;
 
         const { error: uploadError } = await db.storage.from("videos").upload(fileName, file);
-        if (uploadError) {
-          showToast(t("uploadError") + uploadError.message, "error");
-          return;
-        }
+        if (uploadError) { showToast(t("uploadError") + uploadError.message, "error"); return; }
 
         const { data: urlData } = db.storage.from("videos").getPublicUrl(fileName);
-        if (!urlData || !urlData.publicUrl) {
-          showToast(t("uploadError") + "Failed to get public URL", "error");
-          return;
-        }
+        if (!urlData || !urlData.publicUrl) { showToast(t("uploadError") + "Failed to get public URL", "error"); return; }
 
         const { error: dbError } = await db.from("videos").insert({
-          title,
-          description,
-          category,
-          video_url: urlData.publicUrl,
-          user_id: user.id
+          title, description, category, video_url: urlData.publicUrl, user_id: user.id
         });
-        if (dbError) {
-          showToast(t("saveError") + dbError.message, "error");
-          return;
-        }
+        if (dbError) { showToast(t("saveError") + dbError.message, "error"); return; }
 
         titleEl.value = "";
         descEl.value = "";
@@ -2019,23 +1768,13 @@
       }
     }
 
-    /* ============================================================
-     * MODAL BACKDROP CLOSE
-     * ============================================================ */
     document.querySelectorAll(".modal").forEach((modal) => {
       modal.addEventListener("click", (e) => {
-        if (e.target === modal && modal.id !== "liveModal") {
-          modal.classList.remove("show");
-        }
+        if (e.target === modal && modal.id !== "liveModal") modal.classList.remove("show");
       });
     });
 
-    /* ============================================================
-     * INIT
-     * ============================================================ */
-    db.auth.onAuthStateChange(() => {
-      refreshSessionBadge();
-    });
+    db.auth.onAuthStateChange(() => { refreshSessionBadge(); });
 
     applyPreferences();
     loadFeed(currentCategory);
